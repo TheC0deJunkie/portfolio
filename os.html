@@ -141,6 +141,7 @@ background:#008080;color:#000;font:12px/1.35 Tahoma,"Segoe UI",Geneva,Verdana,sa
 #os button,#os input,#os select,#os textarea{font:inherit}
 #os.wp-clouds{background:radial-gradient(60px 26px at 18% 22%,#fff 60%,transparent 62%),radial-gradient(90px 34px at 24% 26%,#f2f6ff 60%,transparent 62%),radial-gradient(70px 26px at 70% 16%,#fff 60%,transparent 62%),radial-gradient(110px 36px at 78% 20%,#eef3ff 60%,transparent 62%),radial-gradient(80px 28px at 52% 58%,#fff 60%,transparent 62%),radial-gradient(120px 40px at 60% 62%,#f2f6ff 60%,transparent 62%),radial-gradient(70px 24px at 12% 74%,#fff 60%,transparent 62%),linear-gradient(#2f6fbf,#7fb0e8)}
 #os.wp-blueprint{background:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px) 0 0/24px 24px,#0b3a75}
+#os.wp-durban{background:url(img/wall-durban.jpg) 60% 62%/cover no-repeat,#05070d}
 #os.wp-night{background:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1px 1px at 45% 70%,#ccd,transparent),radial-gradient(1px 1px at 85% 60%,#fff,transparent),radial-gradient(1px 1px at 10% 85%,#bbc,transparent),#000018}
 #os.wp-black{background:#000}
 
@@ -1357,7 +1358,7 @@ Type <span class="y">help</span> for commands, or try <span class="y">open roadq
 
 /* ---- storage: icon spots, your text files, the bin, display settings ---- */
 const LS={get(k,d){try{const v=localStorage.getItem("sos-"+k);return v?JSON.parse(v):d}catch(_){return d}},set(k,v){try{localStorage.setItem("sos-"+k,JSON.stringify(v))}catch(_){}}};
-let FILES_U=LS.get("files",[]),BIN=LS.get("bin",[]),IPOS=LS.get("ipos",{}),DISP=LS.get("disp",{wp:"teal",saver:"none",wait:3});
+let FILES_U=LS.get("files",[]),BIN=LS.get("bin",[]),IPOS=LS.get("ipos",{}),DISP=LS.get("disp",{wp:"durban",saver:"none",wait:3});
 const saveFiles=()=>{LS.set("files",FILES_U);LS.set("bin",BIN)};
 
 /* ---- window manager ---- */
@@ -1669,8 +1670,8 @@ APPS.shut={t:"Shut Down ShaunOS",i:G.power,w:380,dlg:1,r:b=>{
   b.querySelector("#sok").onclick=()=>{const v=b.querySelector("input:checked").value;close("shut");
     if(v==="desk")shutdown();else if(v==="classic")location.href="index.html";
     else{Object.keys(wins).forEach(close);const os=$("#os");os.classList.remove("vis");setTimeout(()=>{os.classList.add("vis");toast("ShaunOS restarted.")},still?0:700)}}}};
-const WP=[["teal","Teal (default)"],["clouds","Clouds"],["blueprint","Blueprint"],["night","Night sky"],["black","(None)"]];
-const WPC={teal:"#008080",clouds:"#5d93d6",blueprint:"#0b3a75",night:"#000018",black:"#000"};
+const WP=[["durban","Durban at night (default)"],["teal","Teal"],["clouds","Clouds"],["blueprint","Blueprint"],["night","Night sky"],["black","(None)"]];
+const WPC={durban:"#14213d",teal:"#008080",clouds:"#5d93d6",blueprint:"#0b3a75",night:"#000018",black:"#000"};
 function applyDisp(){const os=$("#os");WP.forEach(([k])=>os.classList.toggle("wp-"+k,k===DISP.wp&&k!=="teal"));idleReset()}
 APPS.disp={t:"Display Properties",i:G.display,w:360,dlg:1,r:b=>{
   let wp=DISP.wp,sv=DISP.saver,wt=DISP.wait;
