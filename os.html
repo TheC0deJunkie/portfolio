@@ -233,8 +233,8 @@ background:radial-gradient(circle at 50% 30%,#8fd0ff 0%,#2f8fe0 45%,#0a4f94 100%
 .addr .u svg{width:13px;height:13px;flex:none;fill:none;stroke:#16824a;stroke-width:2}
 .btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:6px;background:#17181b;color:#fff;text-decoration:none;font-size:13px;font-weight:500;border:0;white-space:nowrap}
 .btn:hover{background:#2c2d31}
-.btn.g{background:#fff;color:#17181b;border:1px solid #d2d2cd}
-.btn.g:hover{background:#eeeeeb}
+.btn.sec2{background:#fff;color:#17181b;border:1px solid #d2d2cd}
+.btn.sec2:hover{background:#eeeeeb}
 .btn.off{background:#e2e2de;color:#55565d;cursor:default}
 .shot{display:block;width:100%;border-bottom:1px solid #e2e2de;background:#ddd}
 .mute{color:#7c7d84}
@@ -534,7 +534,7 @@ function photos(b){
 function stack(b){b.innerHTML=`<div class="st">${STACK.map(([h,c,d,l])=>`<div><h4>${h} <code>${c}</code></h4><p>${d}</p><div class="chips">${l.split(",").map(chip).join("")}</div></div>`).join("")}</div>`}
 function contact(b){
   b.innerHTML=`<div class="ct"><span class="av">SM</span><h2>Shaun Madondo</h2><p>Open to senior engineering, product design and founding-team roles: full-stack, payments and AI agents.</p>
-  <div class="row"><a class="btn" href="https://www.linkedin.com/in/khulekani-shaun-mpanza1" target="_blank" rel="noopener">Message me on LinkedIn</a><a class="btn g" href="https://github.com/TheC0deJunkie" target="_blank" rel="noopener">GitHub</a></div>
+  <div class="row"><a class="btn" href="https://www.linkedin.com/in/khulekani-shaun-mpanza1" target="_blank" rel="noopener">Message me on LinkedIn</a><a class="btn sec2" href="https://github.com/TheC0deJunkie" target="_blank" rel="noopener">GitHub</a></div>
   <dl><dt>Based in</dt><dd>Durban, KwaZulu-Natal, South Africa</dd><dt>Time zone</dt><dd>SAST, UTC+2</dd><dt>Building since</dt><dd>2017</dd></dl></div>`;
 }
 
