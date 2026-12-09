@@ -1022,7 +1022,18 @@ for(const s of[-1,1]){
   add(new THREE.TorusGeometry(.03,.0025,8,32),glowM("#4fb0ff",1.6),s*.135,-.012,.01,head).rotation.y=Math.PI/2;
 }
 add(new THREE.SphereGeometry(.017,16,12),skin,0,-.014,-.104,head).scale.set(.9,.8,1);
-const mouth=add(new THREE.TorusGeometry(.016,.0028,6,20,Math.PI),M("#3b2219"),0,-.05,-.094,head);mouth.rotation.z=Math.PI;
+// the smile: a closed one while he works, an open grin with teeth when he turns to you
+const mouth=add(new THREE.TorusGeometry(.022,.0032,6,24,Math.PI),M("#5a2e24"),0,-.044,-.0965,head);mouth.rotation.z=Math.PI;mouth.scale.y=.75;
+const grin=new THREE.Group();grin.position.set(0,-.04,-.1015);grin.rotation.set(-.12,Math.PI,0);head.add(grin);
+const lipM=M("#7a3a2e",{side:THREE.DoubleSide});
+add(new THREE.CircleGeometry(.03,32,Math.PI,Math.PI),M("#2a0f0c",{side:THREE.DoubleSide}),0,0,0,grin).scale.y=.7;
+add(new THREE.PlaneGeometry(.043,.0068),M("#f1ece2",{roughness:.35,emissive:"#d8d2c8",emissiveIntensity:.12,side:THREE.DoubleSide}),0,-.0042,.0007,grin);
+add(new THREE.CircleGeometry(.014,20,Math.PI,Math.PI),M("#c2564b",{side:THREE.DoubleSide}),0,-.014,.0005,grin).scale.y=.42;
+add(new THREE.TorusGeometry(.03,.0026,6,32,Math.PI),lipM,0,0,.0009,grin).scale.y=.7;grin.children.at(-1).rotation.z=Math.PI;
+grin.scale.setScalar(.001);
+// cheeks lift with the grin
+const cheeks=[-1,1].map(s=>{const c=add(new THREE.SphereGeometry(.016,16,12),skin,s*.048,-.026,-.084,head);c.scale.set(1,.7,.55);return c});
+for(const s of[-1,1])add(new THREE.TorusGeometry(.004,.0012,4,10,Math.PI*.8),M("#6e3b2c"),s*.03,-.041,-.096,head).rotation.z=s>0?-.3:Math.PI+.3;
 add(new THREE.TorusGeometry(.12,.011,10,40,Math.PI),hpM,0,-.008,.01,head).scale.set(.98,1.02,1);
 // arms: two-bone IK every frame, hands on the keyboard and the mouse
 const L1=.29,L2=.27;
@@ -1234,7 +1245,7 @@ const BACK=["start","Someone else","bk"];
 // every answer is a branch: what he says next, and what the desktop opens with
 function answer(id){
   if(id==="start"){
-    sayLine("Hey, I'm Shaun. Welcome to my desk. Who am I talking to?",[["hire","I'm hiring"],["hr","I'm in HR"],["dev","I'm a developer"],["build","I've got something to build"],["look","Just looking around","bk"]]);
+    sayLine("Hey, I'm Shaun. Welcome to my desk. Who am I talking to?",[["hire","I'm hiring"],["founder","I'm a founder"],["client","I need work done"],["hr","I'm in HR"],["dev","I'm a developer"],["look","Just looking around","bk"]]);
   }else if(id==="hire"){
     sayLine("Good to meet you. Short version: I've built five products end to end. Four are live and the fifth is with its first customer. I'd start with Road Quest.",[["go:hire","Show me the work","p"],["hire2","Give me the one-liner"],BACK]);
   }else if(id==="hire2"){
@@ -1245,8 +1256,14 @@ function answer(id){
     sayLine("Then you'll want the terminal. Try neofetch, ls and cat stack.json. A few commands aren't in help.",[["go:dev","Open the terminal","p"],["dev3d","How is this room made?"],BACK]);
   }else if(id==="dev3d"){
     sayLine("All code. No 3D models, and the only images are the two screenshots on the wall. My arms are solved with two-bone IK every frame, and the whole city is one merged mesh.",[["go:dev","Okay, the terminal","p"],["look","I'll look around first"]]);
-  }else if(id==="build"){
-    sayLine("Nice. I take products from the first sketch to paying users. Road Quest and Kept In Print both take real payments, and callCash is the payments package I wrote along the way.",[["go:build","Show me what's live","p"],["go:contact","Let's talk"],BACK]);
+  }else if(id==="founder"){
+    sayLine("Ah, a fellow founder. I've taken my own products from a sketch to paying users, so I know what an early team actually needs. I can join you, or build one specific piece with you.",[["founder2","What can you take on?","p"],["go:founder","Show me what you've shipped"],BACK]);
+  }else if(id==="founder2"){
+    sayLine("Usually one of three: an MVP from zero to first payment, a hard piece inside your product like payments, AI agents or maps and 3D, or a design pass that makes it feel enterprise-grade. Tell me which and I'll say honestly if I'm the right fit.",[["go:contact","Let's talk","p"],["go:founder","Show me the work first"],BACK]);
+  }else if(id==="client"){
+    sayLine("Happy to help. I do freelance and contract work: web apps, dashboards, payments, AI agents and product design. Everything on this desktop is live or with a real customer, so you can judge the quality first.",[["go:client","Show me the work","p"],["client2","How would we work together?"],BACK]);
+  }else if(id==="client2"){
+    sayLine("You tell me the problem and the deadline, I come back with a scope and a price. You see working software early, on a link you can click, not mock-ups. Contact has the quickest ways to reach me.",[["go:contact","Get in touch","p"],["go:client","Show me the work"],BACK]);
   }else if(id==="look"){
     sayLine("Fair enough. Drag to look around, the view's not bad. When you're ready, click the big screen.",[["done","Got it","p"]]);
   }else if(id==="done"){
@@ -1264,7 +1281,12 @@ const PLANS={
   contact:{open:["contact"]},
   hr:{open:["about","contact"],steps:[{el:'.ico[data-id="projects"]',h:"The work, when you want it",p:"Every project, with its real numbers, is in Projects."}]},
   dev:{open:["terminal"],run:"neofetch",steps:[{el:'.ico[data-id="stack"]',h:"The stack, by layer",p:"Everything in there has run in production. And try sudo in the terminal."}]},
-  build:{open:["projects"],steps:[{el:'.ico[data-id="contact"]',h:"Let's talk",p:"LinkedIn is the quickest way to reach me."}]}
+  founder:{open:["roadquest"],steps:[
+    {el:'.ico[data-id="keptinprint"]',h:"Shipped and selling",p:"Kept In Print went from idea to paying customers in six weeks. callCash is the payments package behind Road Quest."},
+    {el:'.ico[data-id="contact"]',h:"Tell me what you're building",p:"LinkedIn is the quickest way to reach me."}]},
+  client:{open:["projects"],steps:[
+    {el:'.ico[data-id="keptinprint"]',h:"Real products, real customers",p:"Each one has its numbers and screenshots inside. Kept In Print and Road Quest both take payments."},
+    {el:'.ico[data-id="contact"]',h:"When you're ready",p:"Send me the problem and a rough deadline."}]}
 };
 function endTalk(){talkOn=false;talking=false;clearInterval(typer);talk.classList.remove("on");seatT=0}
 function greet(){
@@ -1306,7 +1328,10 @@ function frame(){
   KBH.set(KB.x-.06+.025*Math.sin(t*1.3),KB.y+.036+(typing?.006*Math.max(0,Math.sin(t*19)):0),KB.z+.018);
   MSH.set(.33+.008*Math.sin(t*.9),.776,-.195+.007*Math.sin(t*1.4));mouse.position.set(MSH.x,.751,MSH.z-.005);
   if(wave>0)wave-=dt;
-  mouth.scale.y=talking?1+1.4*Math.abs(Math.sin(t*13)):1;
+  // grin when he faces you, open and close it while he talks, closed smile at the desk
+  const g=THREE.MathUtils.smoothstep(away,.35,.85),gt=talking?.75+.45*Math.abs(Math.sin(t*13)):1;
+  grin.scale.set(Math.max(.001,g),Math.max(.001,g*gt),Math.max(.001,g));mouth.visible=g<.5;
+  for(const c of cheeks)c.position.y=-.028+.006*g;
   for(const A of arms){
     // everything in chair space, so the hands go wherever the chair goes
     const S=A.sh.clone().applyMatrix4(body.matrix);
