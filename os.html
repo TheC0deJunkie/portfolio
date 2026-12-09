@@ -49,6 +49,12 @@ a{color:inherit}
 #talk{position:absolute;left:0;top:0;width:min(340px,calc(100vw - 24px));padding:14px 16px 14px;border-radius:14px;background:#f7f7f5;color:#17181b;box-shadow:0 18px 50px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:3}
 #talk.on{opacity:1;pointer-events:auto}
 #talk .who{display:flex;align-items:center;gap:8px;font-size:12px;color:#6b6e76;margin-bottom:6px}
+#talk #vo{margin-left:auto;width:28px;height:28px;border:0;border-radius:8px;background:none;color:#6b6e76;display:grid;place-items:center;cursor:pointer}
+#talk #vo:hover{background:#e9e9e6;color:#17181b}
+#talk #vo svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#talk #vo svg path:first-child{fill:currentColor}
+#talk #vo .m,#talk #vo[aria-pressed=false] .w{display:none}
+#talk #vo[aria-pressed=false] .m{display:inline}
 #talk .av{width:22px;height:22px;border-radius:50%;background:var(--ac);color:#06121c;font-weight:700;font-size:10px;display:grid;place-items:center}
 #tline{margin:0 0 12px;font-size:15px;line-height:1.5;min-height:3em}
 #topts{display:flex;flex-wrap:wrap;gap:6px}
@@ -465,7 +471,7 @@ select.f98{padding:1px}
 <canvas id="gl"></canvas>
 <div id="vig"></div>
 <svg id="harrow" aria-hidden="true"><path id="hp" pathLength="1" d=""/><path id="hk" d=""/></svg>
-<div id="talk" role="dialog" aria-label="Shaun" aria-live="polite"><div class="who"><span class="av">SM</span>Shaun</div><p id="tline"></p><div id="topts"></div></div>
+<div id="talk" role="dialog" aria-label="Shaun" aria-live="polite"><div class="who"><span class="av">SM</span>Shaun<button id="vo" type="button" aria-pressed="true" title="Mute Shaun's voice" aria-label="Mute Shaun's voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="m" d="M16 9l5 6M21 9l-5 6"/></svg></button></div><p id="tline"></p><div id="topts"></div></div>
 <div id="hint" aria-hidden="true"><b>click here</b><span>everything I've built is on it</span></div>
 
 <section id="hello" aria-labelledby="hh">
@@ -1935,6 +1941,24 @@ function placeHint(){
 const talk=document.getElementById("talk"),tline=document.getElementById("tline"),topts=document.getElementById("topts");
 const GREET={p:V(.5,1.38,1.5),t:V(0,1.02,.3),n:"hi"};
 let talkOn=false,typer=0;
+/* ---------- his voice: ElevenLabs takes made by tools/voice.mjs. It plays once the visitor has
+   clicked something (browsers block sound before that); otherwise the line types out as before. */
+let VO=null,voA=null,voAC=null,voAn=null,voBuf=null,mouthLv=0,gestured=false,voOn=true;
+try{voOn=localStorage.getItem("sos-voice")!=="0"}catch(_){}
+fetch("audio/lines.json").then(r=>r.ok?r.json():null).then(j=>{VO=j}).catch(()=>{});
+addEventListener("pointerdown",()=>{gestured=true},{capture:true});
+addEventListener("keydown",()=>{gestured=true},{capture:true});
+const voBtn=document.getElementById("vo");
+function voUi(){voBtn.setAttribute("aria-pressed",String(voOn));const l=(voOn?"Mute":"Unmute")+" Shaun's voice";voBtn.title=l;voBtn.setAttribute("aria-label",l)}
+voUi();
+voBtn.addEventListener("click",e=>{e.stopPropagation();voOn=!voOn;try{localStorage.setItem("sos-voice",voOn?"1":"0")}catch(_){}voUi();if(!voOn)voStop()});
+function voStop(){if(voA){voA.onended=null;voA.pause();voA=null}mouthLv=0}
+function voPlay(text){voStop();const v=VO&&VO[text];if(!voOn||!v||!gestured||still)return null;
+  const a=new Audio("audio/"+v.f);
+  try{voAC=voAC||new (window.AudioContext||window.webkitAudioContext)();
+    if(!voAn){voAn=voAC.createAnalyser();voAn.fftSize=512;voAn.connect(voAC.destination);voBuf=new Uint8Array(voAn.fftSize)}
+    voAC.createMediaElementSource(a).connect(voAn);voAC.resume()}catch(_){}
+  voA=a;return a}
 function sayLine(text,opts){
   talkOn=true;talk.classList.add("on");topts.classList.remove("in");topts.innerHTML="";tline.textContent="";clearInterval(typer);
   const done=()=>{talking=false;
@@ -1942,7 +1966,17 @@ function sayLine(text,opts){
     topts.querySelectorAll("button").forEach(b=>b.onclick=()=>answer(b.dataset.a));
     requestAnimationFrame(()=>topts.classList.add("in"))};
   if(still){tline.textContent=text;done();return}
-  talking=true;let i=0;typer=setInterval(()=>{i+=2;tline.textContent=text.slice(0,i);if(i>=text.length){clearInterval(typer);done()}},28);
+  talking=true;
+  const type=()=>{let i=0;clearInterval(typer);typer=setInterval(()=>{i+=2;tline.textContent=text.slice(0,i);if(i>=text.length){clearInterval(typer);done()}},28)};
+  const a=voPlay(text),v=a&&VO[text];
+  if(!a){type();return}
+  let shown=false;
+  a.play().then(()=>{typer=setInterval(()=>{if(voA!==a){clearInterval(typer);return}
+      const ct=a.currentTime;let n=0;if(v.t){while(n<v.t.length&&v.t[n]<=ct+.05)n++}else n=Math.floor(text.length*ct/v.d);
+      tline.textContent=text.slice(0,n);
+      if(n>=text.length||a.ended){clearInterval(typer);tline.textContent=text;shown=true;done();if(!a.ended)talking=true}},40)})
+    .catch(()=>{voA=null;type()});
+  a.onended=()=>{if(voA===a){voA=null;talking=false;mouthLv=0;if(!shown){clearInterval(typer);tline.textContent=text;done()}}};
 }
 const BACK=["start","Someone else","bk"];
 // every answer is a branch: what he says next, and what the desktop opens with
@@ -1991,7 +2025,7 @@ const PLANS={
     {el:'.ico[data-id="keptinprint"]',h:"Real products, real customers",p:"Each one has its numbers and screenshots inside. Kept In Print and Road Quest both take payments."},
     {el:'.ico[data-id="contact"]',h:"When you're ready",p:"Send me the problem and a rough deadline."}]}
 };
-function endTalk(){talkOn=false;talking=false;clearInterval(typer);talk.classList.remove("on");seatT=0}
+function endTalk(){voStop();talkOn=false;talking=false;clearInterval(typer);talk.classList.remove("on");seatT=0}
 function greet(){
   if(diving)return;showHint(false);endTalk();
   const d=V().subVectors(GREET.p,seat.position);
@@ -2032,7 +2066,9 @@ function frame(){
   MSH.set(.33+.008*Math.sin(t*.9),.776,-.195+.007*Math.sin(t*1.4));mouse.position.set(MSH.x,.751,MSH.z-.005);
   if(wave>0)wave-=dt;
   // grin when he faces you, open and close it while he talks, closed smile at the desk
-  const g=THREE.MathUtils.smoothstep(away,.35,.85),gt=talking?.75+.45*Math.abs(Math.sin(t*13)):1;
+  if(voA&&voAn&&!voA.paused){voAn.getByteTimeDomainData(voBuf);let q=0;for(let i=0;i<voBuf.length;i++){const d=(voBuf[i]-128)/128;q+=d*d}
+    mouthLv+=(Math.min(1,Math.sqrt(q/voBuf.length)*5)-mouthLv)*.45}else mouthLv*=.6;
+  const g=THREE.MathUtils.smoothstep(away,.35,.85),gt=talking?(voA&&!voA.paused?.6+mouthLv*.75:.75+.45*Math.abs(Math.sin(t*13))):1;
   grin.scale.set(Math.max(.001,g),Math.max(.001,g*gt),Math.max(.001,g));mouth.visible=g<.5;
   for(const c of cheeks)c.position.y=-.028+.006*g;
   for(const A of arms){
