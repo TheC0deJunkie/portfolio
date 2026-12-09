@@ -15,6 +15,13 @@
 <title>Shaun Madondo | Desktop edition</title>
 <meta name="description" content="Part two of Shaun Madondo's portfolio: a desktop in a car on the Durban beachfront, with windows, a terminal and the real product screenshots.">
 <meta name="theme-color" content="#070d1f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shaun Madondo | Desktop edition">
+<meta property="og:description" content="Pull up a chair at my desk on the Durban beachfront. Three screens, a working desktop and five products I designed, built and shipped.">
+<meta property="og:url" content="https://thec0dejunkie.github.io/portfolio/os.html">
+<meta property="og:image" content="https://thec0dejunkie.github.io/portfolio/img/og-desk.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234fb0ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -234,7 +241,21 @@ select.f98{padding:1px}
 #tray button{width:20px;height:20px;padding:0;border:0;background:none;display:grid;place-items:center}
 #tray button .g{width:16px;height:16px}
 #clock{padding:0 6px 0 4px;cursor:default;white-space:nowrap}
-@media(max-width:700px){.task>span:last-child{display:none}.task{flex:0 0 32px;justify-content:center}}
+@media(max-width:700px){.task>span:last-child{display:none}.task{flex:0 0 44px;justify-content:center}}
+/* phones and tablets: fingers, not cursors */
+@media(max-width:700px),(pointer:coarse){
+#tbar{height:calc(42px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+#start{height:34px;padding:0 10px 0 8px;font-size:14px}#start .g{width:20px;height:20px}
+.task{height:34px}.task .g{width:20px;height:20px}
+#tray{height:34px}#tray button{width:34px;height:34px}
+#smenu{bottom:calc(40px + env(safe-area-inset-bottom))}
+.menu button,.menu a{min-height:40px;font-size:14px}
+.tb{height:36px;font-size:14px;padding:0 3px}.tb .ti .g{width:20px;height:20px}
+.wc button{width:44px;height:30px}.wc button.x{margin-left:4px}.wc svg{width:12px;height:12px}
+.mbar button{padding:8px 12px}
+}
+@media(max-width:700px){.wc .mx{display:none}.win.max .sbar{display:none}.win.max{padding:0}}
+.snap{position:absolute;z-index:8999;border:2px dotted #fff;outline:2px dotted #000;outline-offset:-2px;background:rgba(255,255,255,.08);pointer-events:none;display:none}
 
 /* menus */
 .menu{position:absolute;z-index:9500;background:var(--face);box-shadow:var(--raise);padding:3px;display:none;min-width:170px;color:#000}
@@ -478,7 +499,7 @@ select.f98{padding:1px}
   <p class="cmd" aria-hidden="true"><span>C:\SHAUN&gt;</span> whoami</p>
   <div class="id"><i aria-hidden="true">SM</i><div><h1 id="hh">Shaun Madondo</h1><p class="r">Full-stack developer and product designer</p></div></div>
   <p class="what">I build and ship production systems end to end: payments on npm, multi-tenant AI agents, a 3D driving game on real roads. Drag to look around; the work is on the big screen.</p>
-  <dl class="fx"><div><dt>5</dt><dd>products shipped</dd></div><div><dt>85k</dt><dd>lines in Road Quest</dd></div><div><dt>2017</dt><dd>building since</dd></div></dl>
+  <dl class="fx"><div><dt>5</dt><dd>products shipped</dd></div><div><dt>6 wks</dt><dd>to build Kept In Print and launch it</dd></div><div><dt>2017</dt><dd>building since</dd></div></dl>
   <ul class="stk" aria-label="Main stack"><li>TypeScript</li><li>Next.js</li><li>Python</li><li>Postgres</li><li>Three.js</li></ul>
   <p class="nogl" hidden>The 3D room didn&#39;t load on this device, so the button goes straight to the desktop.</p>
   <div class="acts"><button class="go" id="boot">Skip to the desktop</button><a class="gh" href="https://github.com/TheC0deJunkie" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span>GitHub</span></a></div>
@@ -600,7 +621,7 @@ function pjIcon(p,ab){const light=/^#(f|e|d)/i.test(p.c);return px(`<rect x="3.5
 const P=[
 {id:"roadquest",name:"Road Quest",c:"#f2b632",img:"img/roadquest.png",url:"https://roadquest.riverrr.co.za",tag:"Founder, solo build",
  lead:"A South African K53 learner's licence app. It teaches signs, rules and controls, then lets you practise on a 3D copy of Pietermaritzburg's real roads, in a phone browser with no install.",
- facts:[["Built","11 Oct 2026 to today"],["Codebase","85k lines, 485 files"],["Commits","360+"],["Status","Live, taking payments"]],
+ facts:[["Status","Live, taking payments"],["Lessons","760 cards, plus past test papers"],["Runs on","Any phone browser, no install"],["Built","11 Oct 2026 to today"]],
  pts:["<b>A world built from open data.</b> OpenStreetMap roads, Overture buildings, Mapillary sign detections and real ground heights. My own terrain solver grades every road, bridge and interchange to the ground.",
   "<b>Signs to the regulations.</b> Placed and drawn to SARTSM, including a South African traffic light (\"robot\") built to SARTSM Vol 3.",
   "<b>Phone-first driving.</b> Touch pedals, tilt steering, a manual gearbox on a touchscreen, mirrors, taxis, pedestrians and drivers who hoot.",
@@ -609,7 +630,7 @@ const P=[
  stack:"nextdotjs,react,typescript,threedotjs,openstreetmap,blender,vercel,ffmpeg,elevenlabs,whatsapp"},
 {id:"agents",name:"Construction Agents",full:"Construction Agent Platform",c:"#ffcc00",img:"img/agents.png",url:"",host:"app.agents.omnideskhr.com",tag:"B2B AI agents",
  lead:"Back-office agents for a South African construction company that work like staff. Email one, WhatsApp it a voice note, or type in the app. It reads, applies the company's rules, does the work, and waits for a person to press Send.",
- facts:[["Customer","SmartQS / Ascent Construction"],["Built","2 Nov to 7 Dec 2026"],["Status","Invite-only testing"],["Role","Product, eng, infra, QA"]],
+ facts:[["Customer","SmartQS / Ascent Construction"],["Tender review","46 min down to 7–17 min"],["Reliability","0 failures in 135 real-model runs"],["Status","Invite-only testing"]],
  pts:["<b>The model reads, code decides.</b> Models turn messy documents into structured facts; every date, number and deadline is worked out in tested code.",
   "<b>The Tender Officer</b> reads government tender packs and checks them against the company's tax clearance, CIDB grade, B-BBEE and CSD docs before closing.",
   "<b>The Site Clerk</b> turns notes, photos and voice notes into a signed daily site diary, flags possible delay claims, and warns about heavy rain the afternoon before.",
@@ -618,7 +639,7 @@ const P=[
  stack:"python,fastapi,postgresql,sqlalchemy,nextdotjs,tailwindcss,docker,githubactions,caddy,whatsapp,resend,playwright,pytest"},
 {id:"callcash",name:"callCash()",c:"#ff5a1f",img:"img/callcash.png",url:"https://callcash.riverrr.co.za",tag:"npm package and SaaS",
  lead:"One function call for South African payments. It opens a checkout on Yoco, Netcash, Paystack or Peach Payments, and every result comes back as the same verified event.",
- facts:[["Built","11 Nov to 4 Dec 2026"],["Package","callcash on npm, MIT"],["Releases","0.1.0 to 0.5.1"],["Tests","76 passing"]],
+ facts:[["In production","Takes Road Quest's payments"],["Gateways","Yoco, Netcash, Paystack, Peach"],["Package","callcash on npm, MIT"],["Tests","76 passing"]],
  pts:["<b>No callCash server in the money path.</b> It runs inside the merchant's server on their own keys.",
   "<b>Only believes the gateway:</b> signature and age checks, or the gateway's own status call, before anything is marked paid.",
   "<b>Exactly-once events</b>, one payment per order under a double click, failover, and refunds that can't exceed what was paid.",
@@ -626,7 +647,7 @@ const P=[
  stack:"typescript,nodedotjs,npm,nextdotjs,supabase,postgresql,vercel"},
 {id:"givvy",name:"Givvy",c:"#e5007e",img:"img/givvy.png",url:"https://begivvy.ai",tag:"WhatsApp bot and web",
  lead:"Birthday reminders inside WhatsApp, each one carrying what that person actually wants, from a wishlist they wrote in their own words.",
- facts:[["Commits","1 513"],["Tests passing","3 247"],["Prisma models","46"],["Meta templates","20/20 approved in 6 days"]],
+ facts:[["Meta templates","20/20 approved in 6 days"],["Sign-up","Three WhatsApp messages"],["Tests passing","3 247"],["Provider switch","Twilio to Meta in one job"]],
  pts:["<b>Sign-up in three messages</b>, a two-sided friend graph, and time-zone-aware reminders with an idempotency key so a retried run never sends twice.",
   "<b>Wishlists in plain language:</b> Gemini turns a sentence into a clean list that merges, never replaces.",
   "<b>Moved off Twilio</b> to Meta's Cloud API in one contained job, because the core never knew which provider it spoke to.",
@@ -634,7 +655,7 @@ const P=[
  stack:"typescript,express,prisma,postgresql,react,vite,tailwindcss,googlegemini,whatsapp,vitest,sentry,vercel"},
 {id:"keptinprint",name:"Kept In Print",c:"#e8c57e",img:"img/keptinprint.webp",url:"https://keptinprint.co.za",tag:"Print product, solo build",
  lead:"Upload a WhatsApp chat export and Kept In Print lays it out the way it looked on the phone: bubbles, voice notes, photos and replies, on A5 pages ready for a press. Most people order one as an anniversary gift.",
- facts:[["Built","5 Aug to 15 Sep 2026"],["Commits","308"],["Editions","Free preview, Keepsake, Heirloom"],["Status","Live and selling"]],
+ facts:[["Status","Live and selling"],["Build to launch","6 weeks"],["Output","Press-ready PDF, straight to the printer"],["Editions","Free preview, Keepsake, Heirloom"]],
  pts:["<b>WhatsApp's export is several formats, not one.</b> The parser handles iOS and Android layouts, 12- and 24-hour clocks, edited and deleted messages and system events, and matches every photo in the ZIP back to its message.",
   "<b>It still looks like WhatsApp.</b> Both themes, the doodle wallpaper, read receipts, reply quotes, and voice notes drawn as waveforms with their real durations.",
   "<b>Rendering runs as a job, not a request.</b> Headless Chromium on a serverless function renders the pages; pdf-lib imposes them into printer signatures so the PDF goes straight to a press.",
@@ -915,7 +936,9 @@ const saveFiles=()=>{LS.set("files",FILES_U);LS.set("bin",BIN)};
 /* ---- window manager ---- */
 const wins={},layer=$("#wins");let zTop=10,cascade=0;
 const small=()=>innerWidth<700;
-const TB=30,vw=()=>innerWidth,vh=()=>innerHeight-TB;
+let TB=30;const vw=()=>innerWidth,vh=()=>innerHeight-TB;
+const fitTB=()=>{const h=$("#tbar").offsetHeight;if(h){TB=h;Object.values(wins).forEach(o=>{if(o.max)o.el.style.height=`calc(100% - ${TB}px)`})}};
+addEventListener("resize",fitTB);setTimeout(fitTB,0);
 const GL={
   min:`<svg viewBox="0 0 9 9"><path d="M1 7h6v2H1z"/></svg>`,
   max:`<svg viewBox="0 0 9 9"><path d="M0 0h9v9H0zM1 2v6h7V2z" fill-rule="evenodd"/></svg>`,
@@ -953,8 +976,14 @@ function open(id){
     const r=el.getBoundingClientRect();let ox=e.clientX-r.left,oy=e.clientY-r.top;
     if(w.max){toggleMax(id);const nr=el.getBoundingClientRect();ox=Math.min(ox,nr.width/2);oy=9}
     tb.setPointerCapture(e.pointerId);
-    const mv=ev=>{el.style.left=Math.max(-el.offsetWidth+60,Math.min(vw()-60,ev.clientX-ox))+"px";el.style.top=Math.max(0,Math.min(vh()-20,ev.clientY-oy))+"px"};
-    const end=()=>{tb.removeEventListener("pointermove",mv);tb.removeEventListener("pointerup",end)};
+    const sn=$("#snap")||Object.assign($("#os").appendChild(document.createElement("div")),{id:"snap",className:"snap"});let zone=null;
+    const zoneAt=ev=>ev.clientY<=2?"top":ev.clientX<=3?"left":ev.clientX>=vw()-4?"right":null;
+    const mv=ev=>{el.style.left=Math.max(-el.offsetWidth+60,Math.min(vw()-60,ev.clientX-ox))+"px";el.style.top=Math.max(0,Math.min(vh()-20,ev.clientY-oy))+"px";
+      zone=zoneAt(ev);if(zone){const h=vw()/2;Object.assign(sn.style,{display:"block",left:(zone==="right"?h:0)+"px",top:"0",width:(zone==="top"?vw():h)+"px",height:vh()+"px"})}else sn.style.display="none"};
+    const end=()=>{tb.removeEventListener("pointermove",mv);tb.removeEventListener("pointerup",end);sn.style.display="none";
+      if(zone==="top")toggleMax(id);
+      else if(zone){const h=Math.floor(vw()/2),s=el.style;w.prev={l:s.left,t:"16px",w:s.width,h:s.height};Object.assign(s,{left:(zone==="right"?vw()-h:0)+"px",top:"0",width:h+"px",height:vh()+"px"})}
+      zone=null};
     tb.addEventListener("pointermove",mv);tb.addEventListener("pointerup",end);
   });
   // resize from any edge or corner
@@ -970,6 +999,7 @@ function open(id){
     const end=()=>{h.removeEventListener("pointermove",mv);h.removeEventListener("pointerup",end)};
     h.addEventListener("pointermove",mv);h.addEventListener("pointerup",end)}));
   if(small()&&!A_.dlg)toggleMax(id);
+  if(small()){w.hist=true;try{history.pushState({sosw:id},"",location.href)}catch(_){}}
   focus(id);
   const f=el.querySelector("[autofocus]");f&&f.focus();
 }
@@ -991,7 +1021,12 @@ function minimise(id){const w=wins[id];if(!w)return;const a=w.el.querySelector("
   const t=topWin();t?focus(t.id):tasks();zoom(a,taskRect(id))}
 function restore(id){const w=wins[id];if(!w)return;const b=taskRect(id);w.min=false;w.el.hidden=false;const a=w.el.querySelector(".tb").getBoundingClientRect();w.el.hidden=true;
   zoom(b,a,()=>{w.el.hidden=false;focus(id)})}
-function close(id){const w=wins[id];if(!w)return;w.onClose&&w.onClose();w.el.remove();delete wins[id];const t=topWin();t?focus(t.id):tasks()}
+function close(id,fromBack){const w=wins[id];if(!w)return;w.onClose&&w.onClose();w.el.remove();delete wins[id];const t=topWin();t?focus(t.id):tasks();
+  if(w.hist&&!fromBack){skipPop++;history.back()}}
+let skipPop=0;
+addEventListener("popstate",()=>{if(skipPop){skipPop--;return}
+  if($(".menu.on")){closeMenus();return}
+  const t=topWin()||Object.values(wins).find(o=>o.hist);if(t)close(t.id,true)});
 function toggleMax(id){
   const w=wins[id],s=w.el.style;if(APPS[id].dlg)return;
   if(!w.max){w.prev={l:s.left,t:s.top,w:s.width,h:s.height};Object.assign(s,{left:"0",top:"0",width:"100%",height:`calc(100% - ${TB}px)`})}
@@ -1367,7 +1402,7 @@ addEventListener("keydown",e=>{
     return;
   }
   if(e.ctrlKey&&e.altKey&&e.key.toLowerCase()==="t"){e.preventDefault();open("terminal");return}
-  if(e.key==="Escape"){if(gi>=0)endGuide();else if($(".menu.on"))closeMenus();return}
+  if(e.key==="Escape"){if(gi>=0)endGuide();else if($(".menu.on"))closeMenus();else{const t=topWin();if(t&&APPS[t.id].dlg)close(t.id)}return}
 });
 
 /* ---- go ---- */
