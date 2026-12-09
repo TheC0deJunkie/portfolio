@@ -1598,11 +1598,11 @@ $("#icons").addEventListener("pointerdown",e=>{
   if(e.target!==e.currentTarget||e.button||touch)return;
   const add=e.ctrlKey||e.metaKey,sx=e.clientX,sy=e.clientY,prev=new Set(add?selIds():[]);
   if(!add)$$(".ico").forEach(x=>x.classList.remove("sel"));
-  e.currentTarget.setPointerCapture(e.pointerId);
+  const ct=e.currentTarget;ct.setPointerCapture(e.pointerId);
   const mv=ev=>{const l=Math.min(sx,ev.clientX),t=Math.min(sy,ev.clientY),r=Math.max(sx,ev.clientX),bt=Math.max(sy,ev.clientY);
     Object.assign(marq.style,{display:"block",left:l+"px",top:t+"px",width:r-l+"px",height:bt-t+"px"});
     $$(".ico").forEach(x=>{const q=x.getBoundingClientRect(),hit=q.left<r&&q.right>l&&q.top<bt&&q.bottom>t;x.classList.toggle("sel",hit||prev.has(x.dataset.id))})};
-  const end=()=>{marq.style.display="none";e.currentTarget.removeEventListener("pointermove",mv);e.currentTarget.removeEventListener("pointerup",end)};
+  const end=()=>{marq.style.display="none";ct.removeEventListener("pointermove",mv);ct.removeEventListener("pointerup",end)};
   e.currentTarget.addEventListener("pointermove",mv);e.currentTarget.addEventListener("pointerup",end);
 });
 // arrows walk the icons, Enter opens, Delete bins, F2 renames, Ctrl+A selects all
