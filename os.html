@@ -562,6 +562,10 @@ select.f98{padding:1px}
 .ico[data-id="code"] span{white-space:nowrap;margin:0 -8px}
 .ico.dance{animation:dance .5s steps(4) 3}
 @keyframes dance{50%{transform:translateY(-10px) rotate(-6deg)}}
+#sharrow{position:absolute;z-index:2;display:flex;flex-direction:row-reverse;align-items:center;gap:0;padding:0;border:0;background:none;cursor:pointer;animation:nudge 1.1s ease-in-out infinite}
+#sharrow i{width:0;height:0;border:9px solid transparent;border-left:11px solid #ffffe1;border-right:0;filter:drop-shadow(1px 0 0 #000)}
+#sharrow span{padding:4px 9px;background:#ffffe1;color:#000;border:1px solid #000;border-right:0;font:700 12px Tahoma,Verdana,sans-serif;white-space:nowrap;box-shadow:2px 2px 0 rgba(0,0,0,.35)}
+@keyframes nudge{50%{transform:translateX(-7px)}}
 #confetti{position:absolute;inset:0;z-index:9850;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -805,7 +809,7 @@ const APPS={
   welcome:{t:"Welcome",i:G.logo,w:600,dlg:1,r:(b,w)=>welcome(b,w)}
 };
 P.forEach(p=>APPS[p.id]={t:p.full||p.name,i:p.icon,w:800,h:600,r:b=>project(b,p),st:"Done",st2:p.host});
-const DESK=["roadquest","agents","callcash","givvy","keptinprint","web","code","projects","photos","terminal","about","stack","contact","classic"];
+const DESK=["welcome","roadquest","agents","callcash","givvy","keptinprint","web","code","projects","photos","terminal","about","stack","contact","classic"];
 
 function project(b,p){
   b.innerHTML=`<div class="addr"><span class="u"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>${esc(p.host)}</span>${p.url?EMBED[p.id]?`<button class="btn" data-web="${p.id}">View live</button><a class="btn" href="${p.url}" target="_blank" rel="noopener">New tab</a>`:`<a class="btn" href="${p.url}" target="_blank" rel="noopener">Open live site</a>`:`<span class="btn off" title="Customer platform, invite-only">Invite-only</span>`}</div>
@@ -1503,15 +1507,17 @@ const CW=76,CH=72;
 const binId="bin";
 const deskIds=()=>[...DESK,...FILES_U.map(f=>f.id),binId];
 const fileOf=id=>FILES_U.find(f=>f.id===id);
-const iconFor=id=>id==="classic"?G.classic:id===binId?(BIN.length?G.binFull:G.bin):fileOf(id)?G.doc:APPS[id].i;
-const labelFor=id=>{const f=fileOf(id);if(f)return f.name;return id==="web"?"Web Browser":id==="code"?"ShaunPad⁠+⁠+":id==="classic"?"Classic site":id==="about"?"about.txt":id===binId?"Recycle Bin":(P.find(p=>p.id===id)||{}).name||APPS[id].t};
+const iconFor=id=>id==="welcome"?G.help:id==="classic"?G.classic:id===binId?(BIN.length?G.binFull:G.bin):fileOf(id)?G.doc:APPS[id].i;
+const labelFor=id=>{const f=fileOf(id);if(f)return f.name;return id==="welcome"?"Start here":id==="web"?"Web Browser":id==="code"?"ShaunPad⁠+⁠+":id==="classic"?"Classic site":id==="about"?"about.txt":id===binId?"Recycle Bin":(P.find(p=>p.id===id)||{}).name||APPS[id].t};
 const rows=()=>Math.max(1,Math.floor((vh()-6)/CH));
 const cellXY=i=>({x:4+Math.floor(i/rows())*CW,y:4+(i%rows())*CH});
 function freeCell(taken){for(let i=0;i<400;i++){const c=cellXY(i);if(!taken.some(t=>t.x===c.x&&t.y===c.y))return c}return cellXY(0)}
 function layoutIcons(reset){
   const ids=deskIds(),out={},taken=[];
   if(!reset)ids.forEach(id=>{const p=IPOS[id];if(p&&p.x<vw()-40&&p.y<vh()-40){out[id]=p;taken.push(p)}});
-  ids.forEach((id,i)=>{if(!out[id]){const c=reset?cellXY(i):freeCell(taken);out[id]=c;taken.push(c)}});
+  // "Start here" lives in the top-right corner, where its arrow has room
+  if(!out.welcome&&ids.includes("welcome")){const c={x:4+Math.max(1,Math.floor((vw()-8)/CW)-1)*CW,y:4};out.welcome=c;taken.push(c)}
+  ids.filter(id=>id!=="welcome").forEach((id,i)=>{if(!out[id]){const c=reset?cellXY(i):freeCell(taken);out[id]=c;taken.push(c)}});
   IPOS=out;LS.set("ipos",IPOS);
 }
 function renderIcons(){
@@ -1519,10 +1525,19 @@ function renderIcons(){
   const sel=new Set($$(".ico.sel").map(x=>x.dataset.id));
   $("#icons").innerHTML=deskIds().map(id=>`<div class="ico${sel.has(id)?" sel":""}" tabindex="0" role="option" data-id="${id}" style="left:${IPOS[id].x}px;top:${IPOS[id].y}px">${iconFor(id)}<span>${esc(labelFor(id))}</span></div>`).join("");
   $$(".ico").forEach(wireIcon);
+  startArrow();
+}
+function startArrow(){
+  let a=$("#sharrow");const ic=$('.ico[data-id="welcome"]');
+  if(LS.get("starthere",false)||!ic){a&&a.remove();return}
+  if(!a){a=document.createElement("button");a.id="sharrow";a.type="button";a.innerHTML=`<i aria-hidden="true"></i><span>Start here</span>`;a.title="Not sure what to do? Start here";
+    a.onclick=()=>openIcon("welcome");$("#icons").appendChild(a)}
+  const r=ic.getBoundingClientRect(),p=$("#icons").getBoundingClientRect();
+  a.style.left=r.left-p.left-a.offsetWidth-2+"px";a.style.top=r.top-p.top+14+"px";
 }
 const selIds=()=>$$(".ico.sel").map(x=>x.dataset.id);
 function selectOnly(b){$$(".ico").forEach(x=>x.classList.toggle("sel",x===b))}
-function openIcon(id){if(id===binId)open("binw");else if(fileOf(id))openFile(id);else open(id)}
+function openIcon(id){if(id==="welcome"&&!LS.get("starthere",false)){LS.set("starthere",true);startArrow()}if(id===binId)open("binw");else if(fileOf(id))openFile(id);else open(id)}
 function wireIcon(b){
   const id=b.dataset.id;
   b.addEventListener("dblclick",()=>{if(!touch)openIcon(id)});
