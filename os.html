@@ -1515,8 +1515,8 @@ function freeCell(taken){for(let i=0;i<400;i++){const c=cellXY(i);if(!taken.some
 function layoutIcons(reset){
   const ids=deskIds(),out={},taken=[];
   if(!reset)ids.forEach(id=>{const p=IPOS[id];if(p&&p.x<vw()-40&&p.y<vh()-40){out[id]=p;taken.push(p)}});
-  // "Start here" lives in the top-right corner, where its arrow has room
-  if(!out.welcome&&ids.includes("welcome")){const c={x:4+Math.max(1,Math.floor((vw()-8)/CW)-1)*CW,y:4};out.welcome=c;taken.push(c)}
+  // "Start here" sits in the middle of the desktop, where nobody can miss it
+  if(ids.includes("welcome")){if(out.welcome)taken.splice(taken.indexOf(out.welcome),1);const c={x:4+Math.max(2,Math.round((vw()/2-CW/2-4)/CW))*CW,y:4+Math.max(0,Math.round((vh()/2-CH-4)/CH))*CH};out.welcome=c;taken.push(c)}
   ids.filter(id=>id!=="welcome").forEach((id,i)=>{if(!out[id]){const c=reset?cellXY(i):freeCell(taken);out[id]=c;taken.push(c)}});
   IPOS=out;LS.set("ipos",IPOS);
 }
