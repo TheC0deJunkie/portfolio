@@ -1,5 +1,5 @@
 // Shaun's lines in the room, spoken: one ElevenLabs take per line -> audio/*.mp3 and audio/lines.json
-//   node tools/voice.mjs [voice id] [model]      (defaults: Sizwe, eleven_v4)
+//   node tools/voice.mjs [voice id] [model]      (defaults: Shaun's own voice clone, eleven_v4)
 // The lines are read from os.html (every sayLine("...")), so the audio can't drift from the text.
 // The key is loaded by the K53 pipeline's el.mjs, read by that process only and never printed or committed.
 // A take is reused when its text, voice and model haven't changed, so re-running only pays for edited lines.
@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, unlink
 import { createHash } from "node:crypto";
 import { el, KEY_OK } from "../../k53-ar/marketing/video/pipeline/el.mjs";
 
-const [voiceId = "qp5KnBkVXn1iOyKYgIDA", model = "eleven_v4"] = process.argv.slice(2);
+const [voiceId = "rEd9xmzROpOja94iBshp", model = "eleven_v4"] = process.argv.slice(2);
 if (!KEY_OK) throw new Error("no ElevenLabs key found by k53-ar/marketing/video/pipeline/el.mjs");
 const root = new URL("../", import.meta.url), dir = new URL("audio/", root);
 mkdirSync(dir, { recursive: true });
