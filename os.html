@@ -400,10 +400,66 @@ select.f98{padding:1px}
 #toast{position:absolute;right:6px;left:auto;bottom:34px;transform:none;z-index:9800;padding:8px 12px;max-width:280px;border-radius:0;background:#ffffe1;color:#000;font-size:12px;border:1px solid #000;box-shadow:2px 2px 0 rgba(0,0,0,.35);display:none}
 #toast.on{display:block}
 
+/* start-up screen while the room loads */
+#post{position:fixed;inset:0;z-index:60;background:#000;color:#c0c0c0;font:15px/1.7 "Lucida Console","Courier New",monospace;padding:28px 32px;transition:opacity .35s;cursor:default}
+#post b{color:#fff}
+#post .pl{opacity:0;animation:pl 0s var(--d,0s) forwards}
+#post .pd{animation:pd 1s steps(4) infinite;display:inline-block;width:3ch;overflow:hidden;vertical-align:bottom}
+#post .pf{position:absolute;left:32px;bottom:24px;color:#808080}
+#post.done{opacity:0;pointer-events:none}
+@keyframes pl{to{opacity:1}}
+@keyframes pd{from{width:0}to{width:4ch}}
+@media(max-width:620px){#post{font-size:12px;padding:20px}}
+/* hover tip for the side screens in the room */
+.scrtip{position:fixed;z-index:30;pointer-events:none;padding:5px 9px;border-radius:6px;background:rgba(14,16,20,.92);color:#fff;font:500 12px/1.2 var(--f,system-ui);opacity:0;transition:opacity .15s}
+.scrtip.on{opacity:1}
+/* bug squash */
+.wb.bugs{display:flex;flex-direction:column;gap:6px;padding:6px;background:var(--face);overflow:hidden}
+.bgtop{display:flex;align-items:center;justify-content:space-between;padding:4px;box-shadow:var(--sink)}
+.bgc{font:700 22px/1 "Lucida Console","Courier New",monospace;color:#3ddc84;background:#000;padding:3px 6px;letter-spacing:2px}
+.bgrid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;box-shadow:var(--sink);background:#000}
+.bgcell{position:relative;border:0;background:#0b0b0b;color:#4c8a5c;font:11px "Lucida Console",monospace;padding:4px;overflow:hidden;cursor:crosshair;text-align:left;display:flex;align-items:flex-end}
+.bgcell code{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bgcell.bug::after{content:"";position:absolute;inset:18% 24%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='18' rx='7' ry='9' fill='%23e5484d' stroke='%23000'/%3E%3Cpath d='M16 9v18' stroke='%23000'/%3E%3Ccircle cx='16' cy='8' r='3.5' fill='%23000'/%3E%3Cpath d='M9 13 4 10M9 18H3M9 23l-5 3M23 13l5-3M23 18h6M23 23l5 3' stroke='%23e5484d' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat;animation:bgin .12s steps(2)}
+.bgcell.bug{background:#1a0d0d;color:#e5484d}
+.bgcell.hit{background:#0f2a17}
+.bgcell.hit::after{content:"squashed";position:absolute;inset:0;display:grid;place-items:center;color:#3ddc84;font:700 11px "Lucida Console",monospace}
+@keyframes bgin{from{transform:scale(.4)}}
+.wb .rain{position:absolute;inset:0;width:100%;height:100%;background:#000;cursor:pointer}
+/* web browser */
+.wb.web{display:flex;flex-direction:column;overflow:hidden}
+.wb .wtool{display:flex;gap:4px;align-items:center;padding:4px;background:var(--face);border-bottom:1px solid #808080;box-shadow:0 1px #fff}
+.wb .wtool .b98{min-width:0;padding:2px 10px}
+.wb .wlogo{margin-left:auto;width:30px;height:30px;display:grid;place-items:center;box-shadow:var(--sink);background:#000}
+.wb .wlogo svg{width:24px;height:24px}
+.wb .addr .wurl{flex:1;min-width:0;font:12px Tahoma,Verdana,sans-serif}
+.wb .wlinks{display:flex;gap:2px;align-items:center;padding:2px 4px;background:var(--face);border-bottom:1px solid #808080;overflow-x:auto;font-size:12px}
+.wb .wlinks>span{padding:0 6px 0 2px;color:#000}
+.wb .wlinks button{display:flex;align-items:center;gap:4px;padding:2px 6px;border:0;background:none;font:12px Tahoma,Verdana,sans-serif;color:#000;white-space:nowrap}
+.wb .wlinks button svg{width:16px;height:16px}
+.wb .wlinks button:hover{box-shadow:var(--thin)}
+.wb .wlinks button.on{box-shadow:var(--sink);background:#fff}
+.wb .wpage{flex:1;position:relative;min-height:0;background:#fff;box-shadow:var(--sink);margin:2px}
+.wb .wpage iframe{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);border:0;background:#fff}
+.wb .wload{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--face);box-shadow:var(--raise);font-size:12px}
+.wb .wload span{width:120px;height:14px;box-shadow:var(--sink);background:repeating-linear-gradient(90deg,#000080 0 10px,transparent 10px 13px) 0 0/26px 100% no-repeat;animation:wload 1.6s steps(10) infinite}
+@keyframes wload{to{background-size:100% 100%}}
+.wb .wblock{position:absolute;inset:2px;overflow:auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,1fr);gap:16px;padding:16px;font-size:13px;line-height:1.5}
+.wb .wblock img{width:100%;box-shadow:var(--sink);display:block}
+.wb .wblock b{font-size:15px}
+.wb .wblock .b98{text-decoration:none;color:#000;display:inline-block}
+@media(max-width:700px){.wb .wblock{grid-template-columns:1fr}.wb .wtool [data-k=home],.wb .wlogo{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="post" aria-hidden="true"><div class="pl"><b>ShaunOS</b> Setup BIOS v4.02, Durban<br>(C) 2017-2026 Shaun Madondo</div>
+<div class="pl" style="--d:.15s">Main processor : full-stack developer, product designer</div>
+<div class="pl" style="--d:.3s">Memory test : <span id="pmem">0</span>K</div>
+<div class="pl" style="--d:.9s">Detecting products ... 5 shipped</div>
+<div class="pl" style="--d:1.15s">Detecting window ... Durban beachfront, night</div>
+<div class="pl" style="--d:1.4s">Loading room<span class="pd">...</span></div>
+<div class="pf">Press <b>Esc</b> to skip</div></div>
 
 <div id="scene" aria-label="Shaun's desk at night: an ultrawide monitor, an editor full of code, a browser showing the shipped apps and a big window over the Durban beachfront. Shaun sits at the desk in headphones, typing.">
 <canvas id="gl"></canvas>
@@ -413,7 +469,7 @@ select.f98{padding:1px}
 <div id="hint" aria-hidden="true"><b>click here</b><span>everything I've built is on it</span></div>
 
 <section id="hello" aria-labelledby="hh">
-  <p class="cmd" aria-hidden="true"><span>shaun@durban</span>:~$ whoami</p>
+  <p class="cmd" aria-hidden="true"><span>C:\SHAUN&gt;</span> whoami</p>
   <div class="id"><i aria-hidden="true">SM</i><div><h1 id="hh">Shaun Madondo</h1><p class="r">Full-stack developer and product designer</p></div></div>
   <p class="what">I build and ship production systems end to end: payments on npm, multi-tenant AI agents, a 3D driving game on real roads. Drag to look around; the work is on the big screen.</p>
   <dl class="fx"><div><dt>5</dt><dd>products shipped</dd></div><div><dt>85k</dt><dd>lines in Road Quest</dd></div><div><dt>2017</dt><dd>building since</dd></div></dl>
@@ -456,6 +512,7 @@ select.f98{padding:1px}
     <span class="tsep" aria-hidden="true"></span>
     <div id="tasks"></div>
     <div id="tray">
+      <button id="snd" title="Sound: off" aria-label="Sound off" aria-pressed="false"></button>
       <button id="gbtn" title="Show the guide" aria-label="Show the guide"></button>
       <div id="clock" title="Durban (SAST)"><span id="ct">--:--</span><span id="cd" hidden></span></div>
     </div>
@@ -486,7 +543,7 @@ function enter(){
   room()?room().dive(show):show();
 }
 function shutdown(){
-  closeMenus();endGuide(false);
+  SFX.off&&SFX.off();closeMenus();endGuide(false);
   const os=$("#os");os.classList.remove("vis");inScene=true;scene.classList.remove("gone");
   history.replaceState(null,"",location.pathname+location.search);
   room()&&room().resume();
@@ -494,6 +551,12 @@ function shutdown(){
 }
 $("#boot").addEventListener("click",enter);
 window.__os={enter,get inScene(){return inScene}};
+// the start-up screen: counts memory, then gets out of the way at the room's first frame
+function postDone(){const p=$("#post");if(!p||p.classList.contains("done"))return;p.classList.add("done");setTimeout(()=>p.remove(),400)}
+window.__postDone=postDone;
+{const m=$("#pmem"),t0=performance.now(),tick=()=>{const k=Math.min(1,(performance.now()-t0)/600);if(m)m.textContent=Math.round(65536*k)+(k===1?"K OK":"");if(k<1&&!still)requestAnimationFrame(tick);else if(m)m.textContent="65536K OK"};tick()}
+addEventListener("keydown",e=>{if(e.key==="Escape")postDone()});$("#post").addEventListener("click",postDone);
+setTimeout(postDone,9000);
 // no WebGL, or the CDN is unreachable: say so; the button still opens the desktop
 setTimeout(()=>{if(!room()){$("#cam").hidden=true;$("#hello .nogl").hidden=false}},10000);
 
@@ -508,6 +571,10 @@ const G={
   photos:px(`<rect x="3.5" y="5.5" width="25" height="21" fill="#c0c0c0" stroke="#000"/><rect x="6" y="8" width="20" height="16" fill="#5fa8e8"/><path d="M6 24l6-8 4 5 3-3 7 6z" fill="#2e8b2e"/><rect x="20" y="10" width="3" height="3" fill="#ffe14d"/>`),
   stack:px(`<rect x="4.5" y="4.5" width="23" height="23" fill="#23238a" stroke="#000"/><rect x="9" y="5" width="13" height="8" fill="#c0c0c0"/><rect x="17" y="6" width="3" height="6" fill="#23238a"/><rect x="8" y="17" width="16" height="10" fill="#fff"/><path d="M10 20h12M10 23h12" stroke="#808080"/>`),
   contact:px(`<rect x="3.5" y="8.5" width="25" height="16" fill="#fff" stroke="#000"/><path d="M4 9l12 9 12-9" fill="none" stroke="#000"/><rect x="22" y="10" width="4" height="4" fill="#c01818"/>`),
+  bug:px(`<ellipse cx="16" cy="18" rx="7" ry="9" fill="#3ddc84" stroke="#000"/><path d="M16 9v18" stroke="#000"/><circle cx="16" cy="8" r="3.5" fill="#000"/><path d="M9 13 4 10M9 18H3M9 23l-5 3M23 13l5-3M23 18h6M23 23l5 3M14 5l-2-3M18 5l2-3" stroke="#000" stroke-width="1.5"/>`),
+  spk:px(`<path d="M5 12h5l7-6v20l-7-6H5z" fill="#c0c0c0" stroke="#000"/><path d="M6 13h4v6H6z" fill="#fff"/><path d="M21 11q3 5 0 10M24 8q5 8 0 16" fill="none" stroke="#000" stroke-width="1.6"/>`),
+  mute:px(`<path d="M5 12h5l7-6v20l-7-6H5z" fill="#c0c0c0" stroke="#000"/><path d="M6 13h4v6H6z" fill="#fff"/><path d="M21 12l7 8M28 12l-7 8" stroke="#c00" stroke-width="2.2"/>`),
+  web:px(`<rect x="2.5" y="4.5" width="27" height="23" fill="#c0c0c0" stroke="#000"/><rect x="3" y="5" width="26" height="4" fill="#000080"/><rect x="4.5" y="10.5" width="23" height="15" fill="#fff" stroke="#808080"/><circle cx="16" cy="18" r="6" fill="#2f6fd0" stroke="#000"/><path d="M12 16h3v2h2v3h-3v2h-1l-2-4zM17 13h3l1 3h-3z" fill="#2e9e3e"/>`),
   classic:px(`<circle cx="16" cy="16" r="11.5" fill="#2f6fd0" stroke="#000"/><path d="M8 11h5v3h3v5h-4v4H9l-2-6zM18 7h5l2 4h-4v3h-3z" fill="#2e9e3e"/><path d="M6 20h20" stroke="#9cc8ff"/>`),
   bin:px(`<path d="M8.5 10.5h15l-2 18h-11z" fill="#dcdcdc" stroke="#000"/><path d="M7.5 7.5h17v3h-17z" fill="#a8a8a8" stroke="#000"/><path d="M12 13l1 13M16 13v13M20 13l-1 13" stroke="#808080"/>`),
   binFull:px(`<path d="M8.5 10.5h15l-2 18h-11z" fill="#dcdcdc" stroke="#000"/><path d="M10 6h5l3 3h-9zM17 4h6v5h-6z" fill="#fff" stroke="#000" stroke-width=".8"/><path d="M7.5 8.5h17v2h-17z" fill="#a8a8a8" stroke="#000"/><path d="M12 13l1 13M16 13v13M20 13l-1 13" stroke="#808080"/>`),
@@ -615,19 +682,62 @@ const APPS={
   terminal:{t:"Terminal",i:G.term,w:700,h:440,r:terminal,dark:1},
   about:{t:"about.txt - Notepad",i:G.doc,w:620,h:520,file:w=>npFile(w),r:(b,w)=>notepad(b,w,{text:ABOUT,ro:1})},
   stack:{t:"Stack",i:G.stack,w:780,h:540,r:stack},
-  contact:{t:"Contact",i:G.contact,w:460,h:430,r:contact}
+  contact:{t:"Contact",i:G.contact,w:460,h:430,r:contact},
+  bugs:{t:"Bug Squash",i:G.bug,w:470,h:440,r:(b,w)=>bugs(b,w),st:"Press New game"},
+  web:{t:"Web Browser",i:G.web,w:980,h:660,r:(b,w)=>web(b,w),st:"Done",st2:"Internet"}
 };
 P.forEach(p=>APPS[p.id]={t:p.full||p.name,i:p.icon,w:800,h:600,r:b=>project(b,p),st:"Done",st2:p.host});
-const DESK=["roadquest","agents","callcash","givvy","keptinprint","projects","photos","terminal","about","stack","contact","classic"];
+const DESK=["roadquest","agents","callcash","givvy","keptinprint","web","projects","photos","terminal","about","stack","contact","classic"];
 
 function project(b,p){
-  b.innerHTML=`<div class="addr"><span class="u"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>${esc(p.host)}</span>${p.url?`<a class="btn" href="${p.url}" target="_blank" rel="noopener">Open live site</a>`:`<span class="btn off" title="Customer platform, invite-only">Invite-only</span>`}</div>
+  b.innerHTML=`<div class="addr"><span class="u"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>${esc(p.host)}</span>${p.url?EMBED[p.id]?`<button class="btn" data-web="${p.id}">View live</button><a class="btn" href="${p.url}" target="_blank" rel="noopener">New tab</a>`:`<a class="btn" href="${p.url}" target="_blank" rel="noopener">Open live site</a>`:`<span class="btn off" title="Customer platform, invite-only">Invite-only</span>`}</div>
   <img class="shot" src="${p.img}" alt="${esc(p.name)} screenshot">
   <div class="doc" style="--p:${p.c}"><span class="tag">${p.tag}</span><h2>${esc(p.full||p.name)}</h2><p class="lead">${esc(p.lead)}</p>
   <dl class="facts">${p.facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
   <ul class="pts">${p.pts.map(x=>`<li>${x}</li>`).join("")}</ul>
   <div class="chips">${p.stack.split(",").map(chip).join("")}</div></div>`;
+  b.querySelector("[data-web]")?.addEventListener("click",()=>openWeb(p.id));
 }
+/* ---- Web Browser: the live sites, framed where the site allows it.
+   Checked 9 Dec 2026: Road Quest, callCash and Givvy send no frame headers; Kept In Print
+   sends X-Frame-Options: DENY (worth keeping), and the agent platform is invite-only. */
+const EMBED={roadquest:1,callcash:1,givvy:1};
+function web(b,w){
+  b.classList.add("web");
+  b.innerHTML=`<div class="wtool"><button class="b98" data-k="back" disabled>&larr; Back</button><button class="b98" data-k="fwd" disabled>Forward &rarr;</button><button class="b98" data-k="re">Refresh</button><button class="b98" data-k="home">Home</button><span class="wlogo">${G.web}</span></div>
+  <div class="addr"><input class="f98 wurl" aria-label="Address" spellcheck="false" autocomplete="off"><button class="b98" data-k="go">Go</button></div>
+  <div class="wlinks"><span>Links</span>${P.map(p=>`<button data-s="${p.id}">${p.icon}<span>${esc(p.name)}</span></button>`).join("")}</div>
+  <div class="wpage"></div>`;
+  const page=b.querySelector(".wpage"),url=b.querySelector(".wurl"),hist=[],fw=[];let cur=null;
+  const show=(id,push=true)=>{const p=P.find(x=>x.id===id);if(!p)return;
+    if(push&&cur&&cur!==id){hist.push(cur);fw.length=0}cur=id;
+    url.value=p.url||"https://"+p.host;
+    b.querySelectorAll(".wlinks button").forEach(x=>x.classList.toggle("on",x.dataset.s===id));
+    APPS.web.t=p.name+" - Web Browser";w.el.querySelector(".tb .t").textContent=APPS.web.t;w.el.setAttribute("aria-label",APPS.web.t);tasks();
+    if(EMBED[id]&&p.url){
+      page.innerHTML=`<iframe src="${p.url}" title="${esc(p.name)}, live" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock" allow="fullscreen; gamepad; accelerometer; gyroscope" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="wload"><span></span>Opening ${esc(p.host)}...</div>`;
+      w.status("Opening page "+p.url+"...","Internet");
+      page.querySelector("iframe").onload=()=>{w.status("Done","Internet");page.querySelector(".wload")?.remove()}}
+    else{
+      page.innerHTML=`<div class="wblock"><img src="${p.img}" alt="${esc(p.name)} screenshot"><div><b>${esc(p.name)} can't be shown inside another page.</b><p>${p.url?"The site tells browsers not to put it in a frame. That's a security setting worth keeping, so here's a screenshot instead.":"It's a customer platform and invite-only, so here's a screenshot instead."}</p><p>${p.url?`<a class="b98" href="${p.url}" target="_blank" rel="noopener">Open in a new tab</a> `:""}<button class="b98" data-o="${p.id}">Read about it</button></p></div></div>`;
+      w.status("Done","Internet");page.querySelector("[data-o]").onclick=()=>open(p.id)}
+    b.querySelector('[data-k="back"]').disabled=!hist.length;b.querySelector('[data-k="fwd"]').disabled=!fw.length};
+  const go=()=>{const v=url.value.trim().toLowerCase().replace(/^https?:\/\//,"").replace(/\/.*$/,"");
+    const p=P.find(x=>x.host===v||x.id===v||x.name.toLowerCase()===v);
+    if(p)show(p.id);else if(/^[\w-]+(\.[\w-]+)+$/.test(v)){window.open("https://"+v,"_blank","noopener");w.status("Opened "+v+" in a new tab","Internet")}
+    else w.status("Try one of the Links above","Internet")};
+  b.addEventListener("click",e=>{const s=e.target.closest("[data-s]");if(s){show(s.dataset.s);return}
+    const k=e.target.closest("[data-k]")?.dataset.k;
+    if(k==="back"&&hist.length){fw.push(cur);show(hist.pop(),false)}
+    else if(k==="fwd"&&fw.length){hist.push(cur);show(fw.pop(),false)}
+    else if(k==="re"){const c=cur;cur=null;show(c,false)}
+    else if(k==="home")show("roadquest");
+    else if(k==="go")go()});
+  url.addEventListener("keydown",e=>{if(e.key==="Enter")go()});
+  w.nav=show;show(window.__web||"roadquest");window.__web=null;
+  w.onClose=()=>{APPS.web.t="Web Browser"};
+}
+function openWeb(id){if(wins.web){wins.web.min?restore("web"):focus("web");wins.web.nav(id)}else{window.__web=id;open("web")}}
 function explorer(b){
   b.innerHTML=`<div class="addr"><span class="u" style="color:#17181b">~/projects</span><span class="mute">${P.length} items</span></div>
   <div class="xp">${P.map(p=>`<button data-o="${p.id}" style="--p:${p.c}"><img src="${p.img}" alt=""><b><i></i>${esc(p.full||p.name)}</b><small>${p.tag}</small></button>`).join("")}</div>
@@ -656,20 +766,59 @@ function contact(b){
 const FILES={"about.txt":ABOUT,
 "contact.vcf":`BEGIN:VCARD\nVERSION:4.0\nFN:Shaun Madondo\nTITLE:Developer and product designer\nADR:;;;Durban;KwaZulu-Natal;;South Africa\nURL:https://github.com/TheC0deJunkie\nURL:https://www.linkedin.com/in/khulekani-shaun-mpanza1\nEND:VCARD`,
 "stack.json":JSON.stringify(Object.fromEntries(STACK.map(([h,,,l])=>[h,l.split(",").map(s=>NM[s]||s)])),null,2)};
-const CMDS=["help","about","ls","cd","cat","open","projects","photos","stack","contact","neofetch","whoami","date","uptime","history","clear","echo","pwd","classic","exit"];
-const TARGETS=[...P.map(p=>p.id),"projects","photos","stack","contact","about","terminal"];
+const CMDS=["help","about","ls","dir","cd","cls","ver","play","cat","open","projects","photos","stack","contact","neofetch","whoami","date","uptime","history","clear","echo","pwd","classic","exit"];
+const TARGETS=[...P.map(p=>p.id),"web","projects","photos","stack","contact","about","terminal"];
+/* Bug Squash: bugs crawl out of the code, squash them before they ship. 30 seconds. */
+function bugs(b,w){
+  b.classList.add("bugs");
+  const best=()=>+LS.get("bugs",0)||0;
+  b.innerHTML=`<div class="bgtop"><span class="bgc" aria-label="Score">000</span><button class="b98 bgo">New game</button><span class="bgc bgt" aria-label="Seconds left">030</span></div><div class="bgrid" role="grid" aria-label="Squash the bugs"></div>`;
+  const grid=b.querySelector(".bgrid"),sc=b.querySelector(".bgc"),tm=b.querySelector(".bgt"),LINES=["const total=sum(cart)","if(user.isAdmin)","await db.save(order)","return price*qty","road.grade=clamp(g)","agent.run(task)","send(reminder)","print(book)","for(const s of segs)","fetch(api+'/rate')","cache.set(k,v)","log.info(event)","route('/pay')","new Agent(tools)","retry(fn,3)","deploy('prod')"];
+  grid.innerHTML=LINES.map((l,i)=>`<button class="bgcell" data-i="${i}"><code>${esc(l)}</code></button>`).join("");
+  const cells=[...grid.children];let score=0,left=30,live=new Map(),timer=0,spawn=0,on=false;
+  const pad=n=>String(Math.max(0,n)).padStart(3,"0");
+  const draw=()=>{sc.textContent=pad(score);tm.textContent=pad(left)};
+  const hide=i=>{cells[i].classList.remove("bug","hit");clearTimeout(live.get(i));live.delete(i)};
+  const pop=()=>{if(!on)return;const free=cells.map((_,i)=>i).filter(i=>!live.has(i));if(free.length){const i=free[Math.random()*free.length|0];cells[i].classList.add("bug");live.set(i,setTimeout(()=>hide(i),Math.max(520,1150-score*18)))}
+    spawn=setTimeout(pop,Math.max(260,720-score*12))};
+  const end=()=>{on=false;clearInterval(timer);clearTimeout(spawn);[...live.keys()].forEach(hide);
+    const nb=score>best();if(nb)LS.set("bugs",score);
+    w.status(`Final score ${score}. ${nb?"New best!":"Best: "+best()}`,"Bugs shipped: 0");
+    msgBox("Bug Squash",`<b>${score} bug${score===1?"":"s"} squashed.</b><br><br>${nb?"That's a new best on this computer.":"Best on this computer: "+best()+"."}<br>No bugs reached production.`,"info")};
+  const start=()=>{clearInterval(timer);clearTimeout(spawn);[...live.keys()].forEach(hide);score=0;left=30;on=true;draw();w.status("Squash them before they ship","Best: "+best());
+    timer=setInterval(()=>{left--;draw();if(left<=0)end()},1000);pop()};
+  grid.addEventListener("pointerdown",e=>{const c=e.target.closest(".bgcell");if(!c||!on)return;const i=+c.dataset.i;
+    if(live.has(i)){score++;SFX.squash();clearTimeout(live.get(i));live.delete(i);c.classList.remove("bug");c.classList.add("hit");setTimeout(()=>c.classList.remove("hit"),220);draw()}});
+  b.querySelector(".bgo").onclick=start;
+  w.onClose=()=>{on=false;clearInterval(timer);clearTimeout(spawn)};
+  draw();w.status("Press New game","Best: "+best());
+}
+function codeRain(b,win){
+  if(b.querySelector(".rain"))return;
+  const c=document.createElement("canvas");c.className="rain";b.appendChild(c);
+  const g=c.getContext("2d"),W=c.width=b.clientWidth,H=c.height=b.clientHeight,fs=15,cols=Math.ceil(W/fs),y=Array.from({length:cols},()=>Math.random()*-40|0);
+  const CH="01{}[]()=>;constletasyncawaitreturn$#*+-/<>".split("");
+  let t=0,raf;
+  const step=()=>{g.fillStyle="rgba(0,0,0,.12)";g.fillRect(0,0,W,H);g.font=fs+"px 'Lucida Console',monospace";
+    for(let i=0;i<cols;i++){const ch=CH[Math.random()*CH.length|0];g.fillStyle=Math.random()<.04?"#fff":"#3ddc84";g.fillText(ch,i*fs,y[i]*fs);
+      if(y[i]*fs>H&&Math.random()>.975)y[i]=0;y[i]++}
+    if(++t<(still?1:260))raf=requestAnimationFrame(step);else stop()};
+  const stop=()=>{cancelAnimationFrame(raf);c.remove();removeEventListener("keydown",stop,true);b.querySelector("input")?.focus()};
+  addEventListener("keydown",stop,true);c.addEventListener("click",stop);step();
+}
 function terminal(b,win){
   b.innerHTML=`<div class="term"><div class="o"></div><label class="ln"><span class="ps"></span><input spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Terminal input"></label></div>`;
   const out=b.querySelector(".o"),inp=b.querySelector("input"),ps=b.querySelector(".ps");
   let cwd="~",hist=[],hi=0;
-  const prompt=()=>`<span class="u">visitor@shaunos</span>:<span class="p">${cwd}</span>$ `;
+  const dos=()=>"C:\\SHAUN"+(cwd==="~"?"":"\\"+cwd.slice(2).toUpperCase());
+  const prompt=()=>`<span class="p">${dos()}&gt;</span> `;
   const say=h=>{out.insertAdjacentHTML("beforeend",h+"\n");b.scrollTop=b.scrollHeight};
   const setPs=()=>ps.innerHTML=prompt();
   const up=()=>{const s=Math.floor((Date.now()-T0)/1000);return `${Math.floor(s/60)}m ${s%60}s`};
   const sast=()=>new Date().toLocaleString("en-ZA",{timeZone:"Africa/Johannesburg",dateStyle:"full",timeStyle:"medium"});
   const pname=a=>{a=(a||"").toLowerCase().replace(/\/$/,"").replace(/^~?\/?projects\//,"").replace(/\(\)$/,"");return P.find(p=>p.id===a||p.name.toLowerCase().replace("()","")===a)};
   const run={
-    help:()=>say(`<b>commands</b>
+    help:()=>say(`<b>commands</b> <span class="d">(there are a couple of hidden ones too)</span>
   <span class="y">about</span>        who I am            <span class="y">projects</span>     list what I've built
   <span class="y">open</span> <span class="d">&lt;app&gt;</span>   open a window       <span class="y">ls</span>, <span class="y">cd</span>, <span class="y">cat</span>   look around the files
   <span class="y">stack</span>        what I ship with    <span class="y">contact</span>      how to reach me
@@ -679,13 +828,20 @@ function terminal(b,win){
 <span class="d">Tab completes. Up and down walk your history. There may be one or two you're not told about.</span>`),
     about:()=>say(esc(ABOUT)),
     whoami:()=>say(`visitor <span class="d">(that's you). Looking for me? Type</span> <span class="y">about</span>`),
-    pwd:()=>say(cwd==="~"?"/home/visitor":"/home/visitor/"+cwd.slice(2)),
+    pwd:()=>say(dos()),
+    cls:()=>run.clear(),
+    dir:a=>run.ls(a),
+    ver:()=>say(`ShaunOS [Version 4.02.2026]\n<span class="d">(C) 2017-2026 Shaun Madondo. Built by hand, no framework.</span>`),
+    rain:()=>codeRain(b,win),
+    matrix:()=>codeRain(b,win),
+    play:()=>{say(`<span class="d">starting Bug Squash...</span>`);open("bugs")},
+    bugs:()=>run.play(),
     ls:a=>{const d=(a.find(x=>!x.startsWith("-"))||"").replace(/\/$/,"");const w=d?(d==="projects"||d==="~/projects"?"~/projects":d==="photos"?"~/photos":d):cwd;
       if(w==="~")say(`<span class="p">projects/</span>  <span class="p">photos/</span>  about.txt  contact.vcf  stack.json`);
       else if(w==="~/projects")say(P.map(p=>`<span class="p">${p.id}/</span>`).join("  "));
       else if(w==="~/photos")say(PH.map(([s])=>s.replace("img/","")).join("\n"));
       else say(`<span class="e">ls: ${esc(d)}: no such directory</span>`)},
-    cd:a=>{const d=(a[0]||"~").replace(/\/$/,"");if(d==="~"||d===".."||d==="/")cwd="~";else if(["projects","photos","~/projects","~/photos"].includes(d))cwd="~/"+d.replace("~/","");else if(pname(d))say(`<span class="d">${esc(d)} is a project. Try</span> <span class="y">open ${esc(d)}</span>`);else say(`<span class="e">cd: ${esc(d)}: no such directory</span>`);setPs()},
+    cd:a=>{let d=(a[0]||"~").replace(/\\/g,"/").toLowerCase().replace(/^c:\/shaun\/?/,"~/").replace(/^~\/$/,"~").replace(/\/$/,"");if(d==="c:"||d==="c:/")d="~";if(d==="~"||d===".."||d==="/")cwd="~";else if(["projects","photos","~/projects","~/photos"].includes(d))cwd="~/"+d.replace("~/","");else if(pname(d))say(`<span class="d">${esc(d)} is a project. Try</span> <span class="y">open ${esc(d)}</span>`);else say(`<span class="e">cd: ${esc(d)}: no such directory</span>`);setPs()},
     cat:a=>{const f=(a[0]||"").replace("~/","");if(!f)return say(`<span class="e">cat: name a file. Try</span> <span class="y">cat about.txt</span>`);
       if(FILES[f])return say(esc(FILES[f]));const p=pname(f);
       if(p)return say(`<b>${esc(p.full||p.name)}</b>  <span class="d">${p.tag}</span>\n${esc(p.lead)}\n${p.facts.map(([k,v])=>`  <span class="d">${k.padEnd(14)}</span>${v}`).join("\n")}\n${p.url?`  <a href="${p.url}" target="_blank" rel="noopener">${p.host}</a>`:`  <span class="d">${p.host} (invite-only)</span>`}`);
@@ -869,7 +1025,7 @@ function closeMenus(){$$(".menu").forEach(m=>{m.classList.remove("on");m.style.z
 /* ---- message boxes ---- */
 let msgN=0;
 function msgBox(title,text,icon="info",buttons=[["OK"]]){
-  const id="msg"+(++msgN);
+  const id="msg"+(++msgN);SFX.ding();
   APPS[id]={t:title,i:G[icon]||G.info,w:340,h:150,dlg:1,r:(b,w)=>{
     b.innerHTML=`<div class="dlgb"><div class="msg">${G[icon]||G.info}<div>${text}</div></div><div class="row">${buttons.map(([l],i)=>`<button class="b98${i?"":" def"}" data-i="${i}"${i?"":" autofocus"}>${l}</button>`).join("")}</div></div>`;
     b.querySelectorAll("[data-i]").forEach(x=>x.onclick=()=>{close(id);const f=buttons[x.dataset.i][1];f&&f()});
@@ -884,7 +1040,7 @@ const binId="bin";
 const deskIds=()=>[...DESK,...FILES_U.map(f=>f.id),binId];
 const fileOf=id=>FILES_U.find(f=>f.id===id);
 const iconFor=id=>id==="classic"?G.classic:id===binId?(BIN.length?G.binFull:G.bin):fileOf(id)?G.doc:APPS[id].i;
-const labelFor=id=>{const f=fileOf(id);if(f)return f.name;return id==="classic"?"Classic site":id==="about"?"about.txt":id===binId?"Recycle Bin":(P.find(p=>p.id===id)||{}).name||APPS[id].t};
+const labelFor=id=>{const f=fileOf(id);if(f)return f.name;return id==="web"?"Web Browser":id==="classic"?"Classic site":id==="about"?"about.txt":id===binId?"Recycle Bin":(P.find(p=>p.id===id)||{}).name||APPS[id].t};
 const rows=()=>Math.max(1,Math.floor((vh()-6)/CH));
 const cellXY=i=>({x:4+Math.floor(i/rows())*CW,y:4+(i%rows())*CH});
 function freeCell(taken){for(let i=0;i<400;i++){const c=cellXY(i);if(!taken.some(t=>t.x===c.x&&t.y===c.y))return c}return cellXY(0)}
@@ -1062,7 +1218,18 @@ let toastT=0;function toast(t){const e=$("#toast");e.textContent=t;e.classList.a
 /* ---- Start menu ---- */
 $("#start").innerHTML=`${G.logo}<span>Start</span>`;
 $("#gbtn").innerHTML=G.help;
-const PROG=["roadquest","agents","callcash","givvy","keptinprint",null,"projects","photos","stack","contact",null,"terminal","about"];
+/* sound: off unless the visitor turns it on. Synthesised, no audio files. */
+let SND=LS.get("snd",false),AC_=null;
+function tone(seq){if(!SND)return;try{AC_=AC_||new (window.AudioContext||window.webkitAudioContext)();const t0=AC_.currentTime+.02;
+  seq.forEach(([f,at,dur,type="sine",vol=.12])=>{const o=AC_.createOscillator(),g=AC_.createGain();o.type=type;o.frequency.value=f;
+    g.gain.setValueAtTime(0,t0+at);g.gain.linearRampToValueAtTime(vol,t0+at+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+at+dur);o.connect(g).connect(AC_.destination);o.start(t0+at);o.stop(t0+at+dur+.05)})}catch(_){}}
+const SFX={boot:()=>tone([[392,0,1.6,"triangle",.09],[523.3,.12,1.5,"triangle",.08],[659.3,.24,1.4,"triangle",.07],[784,.36,1.6,"sine",.08],[1046.5,.5,1.8,"sine",.05]]),
+  ding:()=>tone([[880,0,.5,"sine",.1],[1318.5,.06,.6,"sine",.05]]),
+  off:()=>tone([[784,0,.8,"triangle",.08],[587.3,.18,.9,"triangle",.07],[392,.36,1.3,"triangle",.07]]),
+  squash:()=>tone([[180,0,.09,"square",.05],[90,.03,.12,"square",.04]])};
+function setSnd(v,quiet){SND=v;LS.set("snd",v);const b=$("#snd");b.innerHTML=v?G.spk:G.mute;b.title="Sound: "+(v?"on":"off");b.setAttribute("aria-label","Sound "+(v?"on":"off"));b.setAttribute("aria-pressed",String(v));if(v&&!quiet)SFX.ding()}
+setSnd(SND,1);$("#snd").onclick=()=>setSnd(!SND);
+const PROG=["roadquest","agents","callcash","givvy","keptinprint",null,"web","projects","photos","stack","contact",null,"terminal","about","bugs"];
 const item=(id,t)=>`<button role="menuitem" data-id="${id}">${iconFor(id)}<span>${esc(t||APPS[id].t)}</span></button>`;
 function fillProg(){$("#sprog").innerHTML=PROG.map(id=>id?item(id,id==="about"?"Notepad":labelFor(id)):"<hr>").join("");
   $$("#sprog button").forEach(b=>b.onclick=()=>{closeMenus();open(b.dataset.id)})}
@@ -1170,7 +1337,7 @@ function showStep(){
 $("#gbtn").onclick=startGuide;
 addEventListener("resize",()=>{if(gi>=0)showStep()});
 
-function booted(){renderIcons();idleReset();
+function booted(){postDone();renderIcons();idleReset();SFX.boot();
   history.replaceState(null,"","#desktop");
   // a plan comes from the conversation in the room: which windows to open, which guide to run
   const plan=window.__plan;window.__plan=null;
@@ -1333,13 +1500,14 @@ const scr=add(new THREE.PlaneGeometry(SW,SH),new THREE.MeshBasicMaterial({map:sc
 
 // two 16:10 side monitors angled in: an editor on the right, the shipped apps on the left
 const S2W=.56,S2H=.35;
+const sideScr=[];
 function sideMon(x,ry,canvas,dim,tint){
   const g=new THREE.Group();g.position.set(x,1.17,-.5);g.rotation.y=ry;scene.add(g);
   add(rbox(S2W+.018,S2H+.022,.022,.006),plast,0,0,-.012,g);
   add(rbox(.04,.3,.025,.008),metal,0,-.2,-.05,g);
   add(rbox(.2,.012,.15,.006),metal,0,.747-1.17+.006,-.05,g);
   const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
-  add(new THREE.PlaneGeometry(S2W,S2H),new THREE.MeshBasicMaterial({map:t,toneMapped:false,color:new THREE.Color(dim,dim,dim)}),0,0,.0006,g).castShadow=false;
+  const m=add(new THREE.PlaneGeometry(S2W,S2H),new THREE.MeshBasicMaterial({map:t,toneMapped:false,color:new THREE.Color(dim,dim,dim)}),0,0,.0006,g);m.castShadow=false;m.userData.dim=dim;sideScr.push(m);
   g.updateMatrixWorld();
   const l=new THREE.RectAreaLight(tint,1.6,S2W,S2H);l.position.copy(g.localToWorld(V(0,0,.02)));l.lookAt(g.localToWorld(V(0,0,1)));scene.add(l);
   return t}
@@ -1446,16 +1614,16 @@ function drawCode(t){
   vcT.needsUpdate=true;
 }
 /* the left screen: a browser cycling through the shipped products */
-const APPS=[["img/roadquest.png","roadquest.riverrr.co.za","Road Quest","#f2b632"],["img/keptinprint.webp","keptinprint.co.za","Kept In Print","#e8c57e"],["img/callcash.png","callcash.riverrr.co.za","callCash()","#ff5a1f"],["img/givvy.png","begivvy.ai","Givvy","#e5007e"],["img/agents.png","app.agents.omnideskhr.com","Construction Agents","#ffcc00"]]
-  .map(([s,h,n,c])=>{const i=new Image();i.onload=()=>{lastApp=-1};i.src=s;return{i,h,n,c}});
+const SITES=[["img/roadquest.png","roadquest.riverrr.co.za","Road Quest","#f2b632","roadquest"],["img/keptinprint.webp","keptinprint.co.za","Kept In Print","#e8c57e","keptinprint"],["img/callcash.png","callcash.riverrr.co.za","callCash()","#ff5a1f","callcash"],["img/givvy.png","begivvy.ai","Givvy","#e5007e","givvy"],["img/agents.png","app.agents.omnideskhr.com","Construction Agents","#ffcc00","agents"]]
+  .map(([s,h,n,c,id])=>{const i=new Image();i.onload=()=>{lastApp=-1};i.src=s;return{i,h,n,c,id}});
 let lastApp=-1;
 function drawApp(k){
-  const g=ag,W=1280,H=800,UI="'Segoe UI',Tahoma,sans-serif",a=APPS[k];
+  const g=ag,W=1280,H=800,UI="'Segoe UI',Tahoma,sans-serif",a=SITES[k];
   g.textBaseline="middle";g.textAlign="left";
   g.fillStyle="#dee1e6";g.fillRect(0,0,W,44);
-  APPS.forEach((p,i)=>{const x=10+i*200,on=i===k;if(on){g.fillStyle="#fff";g.beginPath();g.roundRect(x,6,196,38,[10,10,0,0]);g.fill()}
+  SITES.forEach((p,i)=>{const x=10+i*200,on=i===k;if(on){g.fillStyle="#fff";g.beginPath();g.roundRect(x,6,196,38,[10,10,0,0]);g.fill()}
     g.fillStyle=p.c;g.fillRect(x+14,18,14,14);g.fillStyle=on?"#202124":"#5f6368";g.font=`14px ${UI}`;g.fillText(p.n,x+38,26);
-    if(!on&&i!==k-1&&i<APPS.length-1){g.fillStyle="#a0a4a8";g.fillRect(x+197,16,1,20)}});
+    if(!on&&i!==k-1&&i<SITES.length-1){g.fillStyle="#a0a4a8";g.fillRect(x+197,16,1,20)}});
   g.fillStyle="#fff";g.fillRect(0,44,W,48);
   g.strokeStyle="#5f6368";g.lineWidth=2.4;g.beginPath();g.moveTo(32,68);g.lineTo(20,68);g.moveTo(26,62);g.lineTo(20,68);g.lineTo(26,74);
   g.moveTo(56,68);g.lineTo(68,68);g.moveTo(62,62);g.lineTo(68,68);g.lineTo(62,74);g.stroke();g.beginPath();g.arc(100,68,8,.6,5.6);g.stroke();
@@ -1633,7 +1801,7 @@ const carPA=carW.geometry.attributes.position.array,carPB=carR.geometry.attribut
  const a=[];for(let i=0;i<220;i++){const u=rnd()*Math.PI*2,r=Math.sqrt(rnd())*.85;const x=Math.cos(u)*r,z=Math.sin(u)*r;a.push(2300+x*900,G0-10+95*Math.sqrt(Math.max(0,1-x*x-z*z))+2,-1150+z*520)}pts(a,"#ffc070",5,1.6)}
 
 /* ---------- the main screen: a tiny ShaunOS with a terminal typing ---------- */
-const TERM=[["$","whoami"],[">","shaun madondo, developer and product designer, durban"],["$","ls ~/projects"],[">","roadquest   callcash   givvy   construction-agents"],["$","./boot --desktop"],["!","ready. click the screen to open it"]];
+const TERM=[["$","whoami"],[">","shaun madondo, developer and product designer, durban"],["$","dir projects"],[">","roadquest   callcash   givvy   construction-agents"],["$","boot /desktop"],["!","ready. click the screen to open it"]];
 let tType=0,lastDraw=-1;
 function rr(x,y,w,h,r){sg.beginPath();sg.roundRect(x,y,w,h,r)}
 function drawScreen(t){
@@ -1659,7 +1827,7 @@ function drawScreen(t){
   g.font="500 26px 'Lucida Console','Courier New',monospace";
   let budget=Math.max(0,t-tType)*16,y=Y+96,cx=X+30,cy=y;
   for(const [k,s] of TERM){
-    if(k==="$"){g.fillStyle="#3ddc84";g.fillText("shaun@durban",X+30,y);let px=X+30+g.measureText("shaun@durban").width;g.fillStyle="#9a9a9a";g.fillText(":~$ ",px,y);px+=g.measureText(":~$ ").width;
+    if(k==="$"){g.fillStyle="#c0c0c0";g.fillText("C:\\SHAUN> ",X+30,y);let px=X+30+g.measureText("C:\\SHAUN> ").width;
       const n=Math.min(s.length,Math.floor(budget));g.fillStyle="#fff";g.fillText(s.slice(0,n),px,y);cx=px+g.measureText(s.slice(0,n)).width;cy=y;
       if(budget<s.length+6){break}budget-=s.length+6}
     else{g.fillStyle=k==="!"?"#f2f2a0":"#c0c0c0";g.fillText(s,X+30,y);cx=X+30+g.measureText(s).width+8;cy=y;budget-=4;if(budget<0)break}
@@ -1725,10 +1893,20 @@ controls.addEventListener("end",()=>cvs.classList.remove("drag"));
 
 /* ---------- click the screen ---------- */
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null,hot=false;
-function onScreen(e){ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ndc,camera);return ray.intersectObject(scr).length>0}
+// three screens, three doors: the big one boots the desktop, the browser opens that site in ShaunOS, the editor opens the source
+const HITS=[scr,...sideScr];
+function onScreen(e){ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ndc,camera);const h=ray.intersectObjects(HITS,false)[0];return h?h.object:null}
+function useScreen(o){if(!window.__os)return;
+  if(o===scr)window.__os.enter();
+  else if(o===sideScr[1]){window.__plan={open:["web"]};window.__web=SITES[Math.max(0,lastApp)].id;window.__os.enter()}
+  else if(o===sideScr[0])window.open("https://github.com/TheC0deJunkie/portfolio","_blank","noopener")}
+const tip=document.createElement("div");tip.className="scrtip";document.body.appendChild(tip);
 cvs.addEventListener("pointerdown",e=>{down={x:e.clientX,y:e.clientY}});
-cvs.addEventListener("pointerup",e=>{if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<6&&onScreen(e))window.__os&&window.__os.enter();down=null});
-cvs.addEventListener("pointermove",e=>{if(e.buttons||diving)return;const h=onScreen(e);if(h!==hot){hot=h;cvs.classList.toggle("hot",h);scr.material.color.setScalar(h?1.12:.9)}});
+cvs.addEventListener("pointerup",e=>{let o;if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<6&&(o=onScreen(e)))useScreen(o);down=null});
+cvs.addEventListener("pointermove",e=>{if(e.buttons||diving){tip.classList.remove("on");return}const h=onScreen(e);
+  if(h!==hot){if(hot)hot.material.color.setScalar(hot===scr?.9:hot.userData.dim);hot=h;cvs.classList.toggle("hot",!!h);if(h)h.material.color.setScalar(h===scr?1.12:h.userData.dim*1.2)}
+  if(h&&h!==scr){tip.textContent=h===sideScr[0]?"Open this room's source on GitHub":"Open "+SITES[Math.max(0,lastApp)].n+" in ShaunOS";tip.style.left=e.clientX+14+"px";tip.style.top=e.clientY+16+"px";tip.classList.add("on")}else tip.classList.remove("on")});
+cvs.addEventListener("pointerleave",()=>tip.classList.remove("on"));
 
 /* ---------- the "click here" label follows the screen ---------- */
 const hint=document.getElementById("hint"),har=document.getElementById("harrow"),hp=document.getElementById("hp"),hk=document.getElementById("hk"),hello=document.getElementById("hello");
@@ -1875,9 +2053,9 @@ function frame(){
   carW.geometry.attributes.position.needsUpdate=carR.geometry.attributes.position.needsUpdate=true;
   aviation.material.opacity=Math.sin(t*2.4)>.2?1:.15;
   const k=Math.floor(t*10);if(k!==lastScr){lastScr=k;drawScreen(t);drawCode(t)}
-  const ak=Math.floor(t/6)%APPS.length;if(ak!==lastApp){lastApp=ak;drawApp(ak)}
+  const ak=Math.floor(t/6)%SITES.length;if(ak!==lastApp){lastApp=ak;drawApp(ak)}
   comp.render();placeHint();placeTalk();
-  if(first){first=false;cvs.classList.add("on");camBar.classList.remove("ld")}
+  if(first){first=false;cvs.classList.add("on");camBar.classList.remove("ld");window.__postDone&&window.__postDone()}
   raf=requestAnimationFrame(frame);
 }
 function start(){if(!running){running=true;clock.getDelta()}if(!raf)raf=requestAnimationFrame(frame)}
