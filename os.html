@@ -588,6 +588,8 @@ select.f98{padding:1px}
 #sh .sho button.p{font-weight:bold}
 #sh .sho button.q{background:none;box-shadow:none;text-decoration:underline;color:#000080;min-height:20px;padding:0 2px}
 #shb.zz{opacity:.5}
+#ink{position:absolute;inset:0;width:100%;height:100%;z-index:9650;pointer-events:none;overflow:visible}
+#ink path{fill:none;stroke:#ff3d2e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.92;filter:drop-shadow(0 0 1px rgba(0,0,0,.5))}
 @media(max-width:700px),(pointer:coarse){#sh{font-size:14px;width:auto;left:6px}#sh .sho button{min-height:36px}}
 </style>
 </head>
@@ -1852,7 +1854,7 @@ function booted(){postDone();renderIcons();idleReset();SFX.boot();
   if(plan){
     try{localStorage.setItem("os-guided","1")}catch(_){}
     plan.open.forEach((id,i)=>setTimeout(()=>{open(id);if(plan.run&&id==="terminal"&&wins.terminal&&wins.terminal.run)wins.terminal.run(plan.run)},still?0:200+i*280));
-    if(plan.steps&&!small())setTimeout(()=>startGuide(plan.steps),still?0:700+plan.open.length*280);
+    if(false)setTimeout(()=>startGuide(plan.steps),still?0:700+plan.open.length*280);
     shStart(LS.get("role",""),true);
     return;
   }
@@ -1877,6 +1879,9 @@ const pName=id=>{const p=P.find(x=>x.id===id);return p?p.name:id};
 const unseen=()=>{const r=shRole(),o=r==="founder"?["roadquest","keptinprint","givvy","callcash","agents"]:r==="client"?["keptinprint","agents","callcash","roadquest","givvy"]:SHP;return o.filter(id=>!shSeen.has(id))};
 const EXPLORE=["quiet","Explore by myself","q"],MENU=["menu","Ask something else"],LATER=["close","Not now","q"];
 const TEASE={roadquest:"It's the widest thing I've built: a 3D world from open data, 760 lessons and live payments.",keptinprint:"Six weeks from idea to selling, and it turns a WhatsApp chat into a printed book.",agents:"AI agents that do back-office work for a construction company, with a person pressing Send.",callcash:"My payments package. It takes Road Quest's money in production.",givvy:"Birthday reminders inside WhatsApp. Meta banned it once, and it came back."};
+const W=(id,sel)=>()=>{const w=wins[id];return w&&!w.min?(sel?w.el.querySelector(sel):w.el):null};
+const ICO=id=>`.ico[data-id="${id}"]`,OPEN=id=>()=>open(id);
+let shSelf=0;
 const STORIES=[
   "Google refuses to load inside other websites. There is exactly one parameter it allows for that, and it's how the browser on this desktop opens Google.",
   "There are no 3D models in the room. The chair, the city and me are all boxes and cylinders placed in code, and my arms are solved with two-bone IK every frame so they reach where they should.",
@@ -1889,45 +1894,46 @@ const STORIES=[
 const D={
   menu:()=>{const t=topWin(),pid=t&&SHP.includes(t.id)?t.id:null;
     return["What would you like to know?",[...(pid?[["p:"+pid,"Tell me about "+pName(pid),"p"]]:[]),["next","What should I look at?"],["work","How do you work?"],["avail","Are you available?"],["hard","Tell me about something that went wrong"],["site","How was this site built?"],EXPLORE]]},
-  next:()=>{const u=unseen();if(!u.length)return["You've opened all five. If one of them is close to what you need, Contact is the next step.",[["open:contact","Open Contact","p"],["work","How would we work together?"],MENU]];
-    return[(u.length<5?`You haven't opened ${pName(u[0])} yet. `:`Start with ${pName(u[0])}. `)+TEASE[u[0]],[["open:"+u[0],"Open "+pName(u[0]),"p"],["p:"+u[0],"Tell me about it first"],...(u[1]?[["open:"+u[1],"Show me "+pName(u[1])+" instead"]]:[]),MENU]]},
+  next:()=>{const u=unseen();if(!u.length)return["You've seen all five. If one of them is close to what you need, Contact is the next step.",[["contact","Open Contact","p"],["work","How would we work together?"],MENU],{at:ICO("contact")}];
+    const id=u[0];return[(u.length<5?`Here's ${pName(id)}. `:`Start with ${pName(id)}. `)+TEASE[id],[["p:"+id,"Tell me more","p"],["next","Next project"],MENU],{do:OPEN(id),at:W(id,".facts")}]},
+  contact:()=>["This is how to reach me. LinkedIn is the quickest.",[["av_money","What do you charge?","p"],MENU],{do:OPEN("contact"),at:W("contact",null)}],
   // Road Quest
-  "p:roadquest":()=>["Road Quest teaches the K53 learner's licence, then lets you drive a 3D copy of Pietermaritzburg's real roads in a phone browser, no install. It's live and taking payments.",[["rq_world","Why real roads?","p"],["rq_hard","What was the hardest part?"],["rq_money","How does it make money?"],["open:roadquest","Open it"],MENU]],
+  "p:roadquest":()=>["Road Quest teaches the K53 learner's licence, then lets you drive a 3D copy of Pietermaritzburg's real roads in a phone browser, no install. It's live and taking payments.",[["rq_world","Why real roads?","p"],["rq_hard","What was the hardest part?"],["rq_money","How does it make money?"],["open:roadquest","Open it"],MENU],{do:OPEN("roadquest"),at:W("roadquest",".facts"),go:"rq_world"}],
   rq_first:()=>["It covers the most ground: a 3D world built from open data, 760 lessons, payments and a WhatsApp bot, built solo and live. If you only look at one thing, look at that.",[["rq_world","How do you build a world from open data?","p"],["rq_hard","What was hardest?"],MENU]],
-  rq_world:()=>["Learners take the test on real roads, so practising on made-up ones felt pointless. The world comes from open data: OpenStreetMap roads, Overture buildings, Mapillary sign detections and real ground heights.",[["rq_terrain","How do map lines become roads?","p"],["rq_signs","Are the signs accurate?"],["rq_phone","On a phone?"],MENU]],
+  rq_world:()=>["Learners take the test on real roads, so practising on made-up ones felt pointless. The world comes from open data: OpenStreetMap roads, Overture buildings, Mapillary sign detections and real ground heights.",[["rq_terrain","How do map lines become roads?","p"],["rq_signs","Are the signs accurate?"],["rq_phone","On a phone?"],MENU],{at:W("roadquest",".pts"),go:"rq_terrain"}],
   rq_terrain:()=>["Map data gives you lines, not roads. A road has to sit on the ground, a bridge has to clear what's under it, and an interchange has to join without a step. I wrote my own terrain solver that grades every road, bridge and interchange to the real ground.",[["rq_phone","And that runs on a phone?","p"],["rq_signs","What about the signs?"],MENU]],
-  rq_signs:()=>["They're drawn and placed to SARTSM, the South African sign manual. Even the traffic light, the robot, is built to SARTSM Volume 3. Positions come from Mapillary detections, so signs stand where the real ones do.",[["rq_cards","And the theory side?","p"],["rq_phone","How do you drive it on a phone?"],MENU]],
-  rq_phone:()=>["Learners study on their phones, so that was the brief. Touch pedals, tilt steering, a manual gearbox on a touchscreen, mirrors, taxis, pedestrians and drivers who hoot.",[["rq_money","How does it make money?","p"],["rq_cards","What about the theory?"],MENU]],
-  rq_cards:()=>["760 lesson cards. Each one explains the jargon in plain words before it tests you, because the official wording is what trips people up. Past test papers run in the real test's flow.",[["rq_hard","What was hardest to build?","p"],MENU]],
+  rq_signs:()=>["They're drawn and placed to SARTSM, the South African sign manual. Even the traffic light, the robot, is built to SARTSM Volume 3. Positions come from Mapillary detections, so signs stand where the real ones do.",[["rq_cards","And the theory side?","p"],["rq_phone","How do you drive it on a phone?"],MENU],{at:W("roadquest",".shot")}],
+  rq_phone:()=>["Learners study on their phones, so that was the brief. Touch pedals, tilt steering, a manual gearbox on a touchscreen, mirrors, taxis, pedestrians and drivers who hoot.",[["rq_money","How does it make money?","p"],["rq_cards","What about the theory?"],MENU],{at:W("roadquest",".shot")}],
+  rq_cards:()=>["760 lesson cards. Each one explains the jargon in plain words before it tests you, because the official wording is what trips people up. Past test papers run in the real test's flow.",[["rq_hard","What was hardest to build?","p"],MENU],{at:W("roadquest",".facts")}],
   rq_hard:()=>["Turning map lines into roads you can actually drive. Grading every road, bridge and interchange to real ground heights needed a solver I wrote myself. The driving was the easier half.",[["rq_terrain","How does the solver work?","p"],["hard","Something else that went wrong?"],MENU]],
-  rq_money:()=>["Payments are live on Peach Payments: Capitec Pay, Pay By Bank and 1Voucher, all through callCash, my own payments package. A WhatsApp bot and web push bring people back.",[["p:callcash","Tell me about callCash","p"],["open:roadquest","Open Road Quest"],MENU]],
+  rq_money:()=>["Payments are live on Peach Payments: Capitec Pay, Pay By Bank and 1Voucher, all through callCash, my own payments package. A WhatsApp bot and web push bring people back.",[["p:callcash","Tell me about callCash","p"],["open:roadquest","Open Road Quest"],MENU],{at:W("roadquest","[data-web]")}],
   // Construction agents
-  "p:agents":()=>["Back-office AI agents for a construction company, SmartQS / Ascent Construction. You email one, WhatsApp it a voice note or type in the app. It reads, applies the company's rules, does the work, and waits for a person to press Send.",[["ag_send","Why wait for a person?","p"],["ag_tender","What does the Tender Officer do?"],["ag_rel","How do you stop an AI getting numbers wrong?"],["ag_site","And the Site Clerk?"],MENU]],
+  "p:agents":()=>["Back-office AI agents for a construction company, SmartQS / Ascent Construction. You email one, WhatsApp it a voice note or type in the app. It reads, applies the company's rules, does the work, and waits for a person to press Send.",[["ag_send","Why wait for a person?","p"],["ag_tender","What does the Tender Officer do?"],["ag_rel","How do you stop an AI getting numbers wrong?"],["ag_site","And the Site Clerk?"],MENU],{do:OPEN("agents"),at:W("agents",".facts"),go:"ag_tender"}],
   ag_send:()=>["Because what it writes goes to clients and to government. Drafting is where the hours go, so that's what the agent takes off people. The decision, and the Send button, stay with a person.",[["ag_rel","How do you trust what it drafts?","p"],["ag_tender","Show me one agent"],MENU]],
-  ag_tender:()=>["It reads government tender packs and checks them against the company's own papers, tax clearance, CIDB grade, B-BBEE and CSD, before the tender closes. A 235-page tender took 46 minutes to review by hand. Now it's 7 to 17.",[["ag_rel","How reliable is it?","p"],["ag_how","How is it built?"],MENU]],
+  ag_tender:()=>["It reads government tender packs and checks them against the company's own papers, tax clearance, CIDB grade, B-BBEE and CSD, before the tender closes. A 235-page tender took 46 minutes to review by hand. Now it's 7 to 17.",[["ag_rel","How reliable is it?","p"],["ag_how","How is it built?"],MENU],{at:W("agents",".pts"),go:"ag_rel"}],
   ag_rel:()=>["One rule: the model reads, code decides. Models turn messy documents into structured facts, and every date, number and deadline is then worked out in tested code, never by the model. Three real-model test batteries, 135 runs, zero failures.",[["ag_how","What's it built on?","p"],["work","Do you use AI to write code too?"],MENU]],
-  ag_how:()=>["Python and FastAPI on Postgres, with row-level security so each company, person and site only sees its own data. Every company has a monthly model allowance, so costs can't run away. It's in invite-only testing, which is why you get screenshots, not a link.",[["ag_site","What else can it do?","p"],MENU]],
+  ag_how:()=>["Python and FastAPI on Postgres, with row-level security so each company, person and site only sees its own data. Every company has a monthly model allowance, so costs can't run away. It's in invite-only testing, which is why you get screenshots, not a link.",[["ag_site","What else can it do?","p"],MENU],{at:W("agents",".chips")}],
   ag_site:()=>["It turns notes, photos and voice notes from site into a signed daily diary, flags things that could become delay claims, and warns about heavy rain the afternoon before.",[["ag_rel","How do you keep it accurate?","p"],MENU]],
   // callCash
-  "p:callcash":()=>["One function call for South African payments. It opens a checkout on Yoco, Netcash, Paystack or Peach, and every result comes back as the same verified event. It takes Road Quest's payments in production.",[["cc_why","Why build your own?","p"],["cc_trust","How do you know a payment is real?"],["cc_bug","Any surprises?"],MENU]],
-  cc_why:()=>["Every gateway here does the same job differently, and I didn't want my products to care which one sits underneath. There's no callCash server in the money path either: it runs inside your server on your own keys. It's on npm, MIT licensed.",[["cc_trust","How does it check payments?","p"],["cc_bug","What surprised you?"],MENU]],
-  cc_trust:()=>["It only believes the gateway. A webhook needs a valid signature and a recent timestamp, or callCash asks the gateway's own status endpoint, before anything is marked paid. Events fire exactly once, a double click still makes one payment, and a refund can't exceed what was paid. 76 tests cover it.",[["cc_bug","Did a gateway ever surprise you?","p"],MENU]],
+  "p:callcash":()=>["One function call for South African payments. It opens a checkout on Yoco, Netcash, Paystack or Peach, and every result comes back as the same verified event. It takes Road Quest's payments in production.",[["cc_why","Why build your own?","p"],["cc_trust","How do you know a payment is real?"],["cc_bug","Any surprises?"],MENU],{do:OPEN("callcash"),at:W("callcash",".facts"),go:"cc_trust"}],
+  cc_why:()=>["Every gateway here does the same job differently, and I didn't want my products to care which one sits underneath. There's no callCash server in the money path either: it runs inside your server on your own keys. It's on npm, MIT licensed.",[["cc_trust","How does it check payments?","p"],["cc_bug","What surprised you?"],MENU],{at:W("callcash",".chips")}],
+  cc_trust:()=>["It only believes the gateway. A webhook needs a valid signature and a recent timestamp, or callCash asks the gateway's own status endpoint, before anything is marked paid. Events fire exactly once, a double click still makes one payment, and a refund can't exceed what was paid. 76 tests cover it.",[["cc_bug","Did a gateway ever surprise you?","p"],MENU],{at:W("callcash",".pts"),go:"cc_bug"}],
   cc_bug:()=>["Peach's status call returns flat keys like \"result.code\", not the nested shape its own docs describe. I only found it by reading the raw replies. Absorbing that kind of thing is the whole reason the package exists.",[["hard","Another thing that went wrong?","p"],MENU]],
   // Givvy
-  "p:givvy":()=>["Birthday reminders inside WhatsApp, and each one carries what that person actually wants, from a wishlist they wrote in their own words.",[["gv_ban","What was the worst moment?","p"],["gv_switch","How did you change providers?"],["gv_ai","Where's the AI?"],MENU]],
-  gv_ban:()=>["Meta banned the WhatsApp account. I deleted the feature that got flagged, wrote a compliance rulebook for every message it sends, and put a second guard on the AI gift suggestions. Today all 20 of its message templates are approved, which took six days.",[["gv_switch","And moving off Twilio?","p"],["hard","Something else that went wrong?"],MENU]],
+  "p:givvy":()=>["Birthday reminders inside WhatsApp, and each one carries what that person actually wants, from a wishlist they wrote in their own words.",[["gv_ban","What was the worst moment?","p"],["gv_switch","How did you change providers?"],["gv_ai","Where's the AI?"],MENU],{do:OPEN("givvy"),at:W("givvy",".facts"),go:"gv_ban"}],
+  gv_ban:()=>["Meta banned the WhatsApp account. I deleted the feature that got flagged, wrote a compliance rulebook for every message it sends, and put a second guard on the AI gift suggestions. Today all 20 of its message templates are approved, which took six days.",[["gv_switch","And moving off Twilio?","p"],["hard","Something else that went wrong?"],MENU],{at:W("givvy",".pts"),go:"gv_switch"}],
   gv_switch:()=>["It started on Twilio and moved to Meta's Cloud API in one contained job, because the core never knew which provider it was talking to. That separation costs almost nothing on day one and a lot to add later.",[["gv_ai","Where's the AI?","p"],MENU]],
-  gv_ai:()=>["Gemini turns a sentence like \"anything for my bike, or a good novel\" into a clean list, and merges it with what's there instead of replacing it. Reminders respect time zones, and an idempotency key means a retried run never sends twice. 3 247 tests pass.",[["gv_ban","What went wrong?","p"],MENU]],
+  gv_ai:()=>["Gemini turns a sentence like \"anything for my bike, or a good novel\" into a clean list, and merges it with what's there instead of replacing it. Reminders respect time zones, and an idempotency key means a retried run never sends twice. 3 247 tests pass.",[["gv_ban","What went wrong?","p"],MENU],{at:W("givvy",".facts")}],
   // Kept In Print
-  "p:keptinprint":()=>["Upload a WhatsApp chat export and it lays the chat out as it looked on the phone, with bubbles, voice notes, photos and replies, on A5 pages ready for a press. Most people order one as an anniversary gift.",[["kp_parse","What's hard about a chat export?","p"],["kp_print","How does it get to a printer?"],["kp_fast","Six weeks to launch?"],MENU]],
-  kp_parse:()=>["A WhatsApp export is several formats pretending to be one. iOS and Android differ, there are 12 and 24-hour clocks, edited and deleted messages and system events, and every photo in the ZIP has to be matched back to its message.",[["kp_print","Then how is it printed?","p"],MENU]],
+  "p:keptinprint":()=>["Upload a WhatsApp chat export and it lays the chat out as it looked on the phone, with bubbles, voice notes, photos and replies, on A5 pages ready for a press. Most people order one as an anniversary gift.",[["kp_parse","What's hard about a chat export?","p"],["kp_print","How does it get to a printer?"],["kp_fast","Six weeks to launch?"],MENU],{do:OPEN("keptinprint"),at:W("keptinprint",".facts"),go:"kp_parse"}],
+  kp_parse:()=>["A WhatsApp export is several formats pretending to be one. iOS and Android differ, there are 12 and 24-hour clocks, edited and deleted messages and system events, and every photo in the ZIP has to be matched back to its message.",[["kp_print","Then how is it printed?","p"],MENU],{at:W("keptinprint",".pts"),go:"kp_print"}],
   kp_print:()=>["Rendering is a job, not a web request. Headless Chromium renders the pages on a serverless function, then pdf-lib arranges them into printer signatures so the PDF goes straight to a press. No bubble splits across a page break, and the spine width comes from the page count.",[["kp_fast","How did you ship it in six weeks?","p"],MENU]],
-  kp_fast:()=>["I shipped the smallest thing someone would pay for. The free preview does the selling, because you see your own chat as a book before you pay. Checkout is Yoco, and only a signed webhook can complete a purchase.",[["open:keptinprint","Open Kept In Print","p"],MENU]],
+  kp_fast:()=>["I shipped the smallest thing someone would pay for. The free preview does the selling, because you see your own chat as a book before you pay. Checkout is Yoco, and only a signed webhook can complete a purchase.",[["open:keptinprint","Open Kept In Print","p"],MENU],{at:W("keptinprint",".facts")}],
   // working together
   work:()=>["You tell me the problem and the deadline. I come back with a scope and a price, and you see working software early, on a link you can click, not mock-ups.",[["w_team","Do you only work alone?","p"],["w_ai","Do you use AI to write code?"],["w_stack","What do you build with?"],["avail","Are you available?"],MENU]],
   w_team:()=>["Road Quest and Kept In Print are solo builds, so I'm used to owning everything from design to deploy. That's what I'd bring to a team too: I don't hand a problem over the fence and wait.",[["avail","Are you available?","p"],["w_ai","How do you use AI?"],MENU]],
   w_ai:()=>["Yes, openly. AI writes a lot of first drafts. It doesn't decide what ships: I review it, test it and own it. It's the same rule I give my own agents, the model reads and code decides.",[["ag_rel","Tell me about that rule","p"],["w_stack","What's your stack?"],MENU]],
-  w_stack:()=>["Next.js, React and TypeScript most days, Python and FastAPI for the agents, Postgres under nearly everything. The Stack window has it by layer.",[["open:stack","Open Stack","p"],MENU]],
+  w_stack:()=>["Next.js, React and TypeScript most days, Python and FastAPI for the agents, Postgres under nearly everything. It's all in here, by layer.",[MENU],{do:OPEN("stack"),at:W("stack",null)}],
   avail:()=>["I'm in Durban, open to senior engineering, product design and founding-team roles, and to freelance work.",[["av_where","Remote or on-site?","p"],["av_money","What do you charge?"],["open:contact","How do I reach you?"],MENU]],
   av_where:()=>["How and where we'd work is worth a proper conversation, not a guess in a chat bubble. LinkedIn is the fastest way to start it.",[["open:contact","Open Contact","p"],MENU]],
   av_money:()=>["It depends on the scope, so I won't throw a number into a chat bubble. Send me the problem and a rough deadline and I'll come back with a scope and a price.",[["open:contact","Open Contact","p"],MENU]],
@@ -1936,34 +1942,39 @@ const D={
   site:()=>["The room and this desktop are one HTML file. The room is Three.js built from primitives, no 3D models. The desktop is plain JavaScript, no framework.",[["site_why","Why build a portfolio like this?","p"],["site_s0","What broke while you built it?"],MENU]],
   site_why:()=>["A CV says I can build things. This lets you check. Every window is real software you can poke at, and that should be quicker to judge than reading about it.",[["site_s0","What broke along the way?","p"],MENU]],
   // first time in an app
-  "f:roadquest":()=>["This is the one I'd show first. Ask me how a phone browser drives a 3D copy of real roads.",[["rq_world","Go on then","p"],LATER,EXPLORE]],
-  "f:agents":()=>["It's invite-only, so these screenshots are all you'll see. The interesting part is how you stop an AI getting the numbers wrong.",[["ag_rel","How?","p"],LATER,EXPLORE]],
+  "f:roadquest":()=>["This is the one I'd show first. That button loads the real app, right here in the window.",[["rq_world","How does a phone drive real roads?","p"],LATER,EXPLORE],{at:W("roadquest","[data-web]")}],
+  "f:agents":()=>["It's invite-only, so these numbers are all you'll see. The interesting one is zero failures in 135 runs.",[["ag_rel","How?","p"],LATER,EXPLORE],{at:W("agents",".facts")}],
   "f:callcash":()=>["The boring part that has to work. Ask me about the payments API that didn't match its own docs.",[["cc_bug","Which one?","p"],LATER,EXPLORE]],
   "f:givvy":()=>["Meta banned this one's WhatsApp account once. Want that story?",[["gv_ban","Yes","p"],LATER,EXPLORE]],
   "f:keptinprint":()=>["Six weeks from idea to selling. Ask me why a WhatsApp export is harder to print than it looks.",[["kp_parse","Why?","p"],LATER,EXPLORE]],
   "f:projects":()=>["Five products, all shipped. Want me to point you at the one closest to what you need?",[["cl_pick","Yes","p"],LATER,EXPLORE]],
-  "f:web":()=>["It really browses. Google too, though Google needed a trick.",[["f_g","What trick?","p"],LATER]],
+  "f:web":()=>["Type anything up here. Google works too, though Google needed a trick.",[["f_g","What trick?","p"],LATER],{at:W("web",".wurl")}],
   f_g:()=>[STORIES[0]+" Sites that refuse to load inside other pages get a button to open them in a new tab instead of a blank box.",[["site_s1","More stories like that","p"],MENU]],
-  "f:code":()=>["Write HTML, CSS and JS, then press F5. Break something on purpose and the console tells you the line.",[["pad_how","How does it run my code?","p"],LATER]],
+  "f:code":()=>["Write HTML, CSS and JS, then press Run. Break something on purpose and the console tells you the line.",[["pad_how","How does it run my code?","p"],LATER],{at:W("code",'[data-a="run"]')}],
   pad_how:()=>["Your three files are stitched into one page and run in a sandboxed frame, so nothing you write can touch this desktop. Console output comes back through postMessage, and errors are mapped to the right line in script.js.",[["site_s1","What else broke while you built this?","p"],MENU]],
-  "f:terminal":()=>["Type help. Some commands aren't listed.",[["f_t","Which ones?","p"],LATER]],
+  "f:terminal":()=>["Type down here. Help lists the commands, and some aren't listed.",[["f_t","Which ones?","p"],LATER],{at:W("terminal",".ln")}],
   f_t:()=>["Where's the fun in me telling you? Start with neofetch, and try sudo.",[["close","Fine","p"],MENU]],
-  "f:contact":()=>["LinkedIn reaches me fastest. Not sure what to write? The problem and a rough deadline is plenty.",[["av_money","What do you charge?","p"],["close","Got it"]]],
+  "f:contact":()=>["LinkedIn reaches me fastest. Not sure what to write? The problem and a rough deadline is plenty.",[["av_money","What do you charge?","p"],["close","Got it"]],{at:W("contact",null)}],
   "f:binw":()=>["Nothing important in there. Probably.",[["close","Okay","p"]]],
   cl_pick:()=>["What's your problem closest to?",[["p:callcash","Payments","p"],["p:agents","AI and automation"],["p:givvy","WhatsApp"],["p:keptinprint","A product from scratch"],["p:roadquest","3D, maps or games"]]],
   three:()=>{const u=unseen();return["That's three of five. "+(u.length===2?`Still to see: ${pName(u[0])} and ${pName(u[1])}.`:""),[...u.slice(0,2).map((id,i)=>["open:"+id,"Open "+pName(id),i?"":"p"]),LATER]]},
-  idle:()=>{const n=D.next();return["Still there? "+n[0],n[1]]},
+  idle:()=>{const u=unseen();return u.length?[`Still there? You haven't seen ${pName(u[0])} yet. `+TEASE[u[0]],[["next","Show me","p"],MENU,EXPLORE]]:["Still there? If you've seen enough, Contact is the next step, and I'm down here if you have questions.",[["contact","Open Contact","p"],MENU,EXPLORE]]},
   hint:()=>["You've been here a while, so here's a clue for the easter egg. I throw things away, but not everything I throw away is rubbish.",[["close","I'll find it","p"],["hint2","I give up, tell me"]]],
-  hint2:()=>["Open the Recycle Bin and look for the file that insists it's rubbish. Or, if you grew up with consoles, there's a famous code.",[["open:binw","Open the Recycle Bin","p"],["close","I'll do it myself"]]],
+  hint2:()=>["That bin. Open it and look for the file that insists it's rubbish. Or, if you grew up with consoles, there's a famous code.",[["open:binw","Open the Recycle Bin","p"],["close","I'll do it myself"]],{at:ICO("bin")}],
   // after the boot, carrying on from the room
-  "hi:hire":()=>["Road Quest is open. I'm down here, so ask me about anything while you look.",[["rq_first","Why that one first?","p"],["hard","Tell me about something that went wrong"],["w_team","How are you on a team?"],EXPLORE]],
-  "hi:founder":()=>["Road Quest's open. Since you're building something, want the honest version of how I take a product from idea to paying users?",[["fd_how","Yes","p"],["open:keptinprint","Show me Kept In Print"],EXPLORE]],
-  fd_how:()=>["Ship the smallest thing someone will pay for, then let real use decide what's next. Kept In Print launched in six weeks with a free preview, because seeing your own chat as a book sells it better than any copy I could write.",[["fd_what","What would you take on for us?","p"],["kp_fast","More on Kept In Print"],MENU]],
-  fd_what:()=>["Usually one of three: an MVP from zero to first payment, a hard piece inside your product like payments, AI agents or maps and 3D, or a design pass that makes it feel enterprise-grade. Tell me which and I'll say honestly if I'm the right fit.",[["open:contact","Let's talk","p"],MENU]],
-  "hi:client":()=>["Projects is open. Each one leads with what it did, not how it's built. Want me to point you at the one closest to your problem?",[["cl_pick","Yes","p"],["work","How would we work together?"],EXPLORE]],
-  "hi:hr":()=>["About and Contact are open. Anything you need that isn't there, ask me here.",[["avail","Are you available?","p"],["w_team","How do you work with a team?"],["work","How do you work?"],EXPLORE]],
-  "hi:dev":()=>["neofetch is running. Ask me how anything here is built, there's more to it than the terminal.",[["site","How is this site built?","p"],["hard","What's the hardest bug you've hit?"],EXPLORE]],
-  "hi:":()=>["I'm down here if you want to talk. Ask me about any project, or how I work.",[["next","What should I look at?","p"],["work","How do you work?"],EXPLORE]],
+  "hi:hire":()=>["Road Quest is open. Start with these four numbers: it's live, it takes payments, and it has 760 lessons.",[],{do:OPEN("roadquest"),at:W("roadquest",".facts"),go:"t_h2"}],
+  t_h2:()=>["This button loads the real app right here, so you can try it, not just read about it.",[],{at:W("roadquest","[data-web]"),go:"t_h3"}],
+  t_h3:()=>["Next, Kept In Print. Six weeks from idea to selling, and it turns a WhatsApp chat into a printed book.",[],{do:OPEN("keptinprint"),at:W("keptinprint",".facts"),go:"t_h4"}],
+  t_h4:()=>["That's the AI agent platform. It's invite-only, so its window is screenshots and real numbers.",[],{at:ICO("agents"),go:"t_h5"}],
+  t_h5:()=>["When you're ready, Contact is here. And I'm down here if you want to ask anything.",[["p:roadquest","Tell me more about Road Quest","p"],["hard","What went wrong along the way?"],["w_team","How are you on a team?"],EXPLORE],{at:ICO("contact")}],
+  "hi:founder":()=>["Road Quest is open. Since you're building something, here's how I take a product from idea to paying users.",[],{do:OPEN("roadquest"),at:W("roadquest",".facts"),go:"fd_how"}],
+  fd_how:()=>["Ship the smallest thing someone will pay for, then let real use decide what's next. Kept In Print launched in six weeks with a free preview, because seeing your own chat as a book sells it better than any copy I could write.",[],{do:OPEN("keptinprint"),at:W("keptinprint",".facts"),go:"fd_what"}],
+  fd_what:()=>["Usually one of three: an MVP from zero to first payment, a hard piece inside your product like payments, AI agents or maps and 3D, or a design pass that makes it feel enterprise-grade. Tell me which and I'll say honestly if I'm the right fit.",[["contact","Let's talk","p"],MENU,EXPLORE],{at:ICO("contact")}],
+  "hi:client":()=>["Every project here is shipped work, and each one leads with what it did, not how it's built. What's your problem closest to?",[["p:callcash","Payments","p"],["p:agents","AI and automation"],["p:givvy","WhatsApp"],["p:keptinprint","A product from scratch"],["p:roadquest","3D, maps or games"],EXPLORE],{at:".ico[data-id=roadquest]"}],
+  "hi:hr":()=>["About and Contact are open. The practical bits are in about, and LinkedIn is the quickest way to reach me.",[["avail","Are you available?","p"],["w_team","How do you work with a team?"],["work","How do you work?"],EXPLORE],{do:()=>{open("about");open("contact")},at:W("contact",null)}],
+  "hi:dev":()=>["neofetch is running. It's a real terminal: type down here, and try sudo.",[],{do:OPEN("terminal"),at:W("terminal",".ln"),go:"t_d2"}],
+  t_d2:()=>["The whole room and this desktop are one HTML file. No framework, no 3D models.",[["site","How is it built?","p"],["hard","What's the hardest bug you've hit?"],EXPLORE],{at:ICO("stack")}],
+  "hi:":()=>["I'm down here if you want to talk. Want me to show you around? It takes a minute and you won't have to click anything.",[["hi:hire","Show me around","p"],["next","Just the projects"],EXPLORE],{at:"#shb"}],
   back:()=>["Welcome back. Pick up where you left off?",[["next","What haven't I seen?","p"],MENU,EXPLORE]],
   // the easter egg's prize: the stories that don't go on a CV
   egg:()=>["You found it. Your prize is the director's cut: seven stories from building this desktop that never make it onto a CV.",[["x0","Let's hear them","p"],["close","Later"]]]
@@ -1988,15 +1999,47 @@ function shVUi(){const on=shVoOn();shVB.innerHTML=on?G.spk:G.mute;shVB.setAttrib
 shVUi();
 shVB.onclick=e=>{e.stopPropagation();const on=!shVoOn();try{localStorage.setItem("sos-voice",on?"1":"0")}catch(_){}shVUi();if(!on)shStop()};
 function shStop(){if(shA){shA.onended=null;shA.pause();shA=null}}
+/* the marker: like a pen on a glass board over the screen. He circles what he's talking about and
+   draws an arrow to it from the balloon, so nobody has to hunt for where to look or press. */
+const ink=document.createElementNS("http://www.w3.org/2000/svg","svg");ink.id="ink";ink.setAttribute("aria-hidden","true");$("#os").appendChild(ink);
+let inkT=0,shNext=0,shGoTo=null;
+function inkClear(){clearTimeout(inkT);ink.innerHTML=""}
+function inkStroke(d,delay,w){const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);if(w)p.setAttribute("stroke-width",w);ink.appendChild(p);
+  if(!still){const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition=`stroke-dashoffset ${Math.min(.7,.25+L/1600)}s ease-out ${delay}s`;p.style.strokeDashoffset=0}}
+function inkAt(el){
+  inkClear();if(!el||!el.isConnected)return;if(el.closest(".wb"))el.scrollIntoView({block:"nearest"});const r=el.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;
+  const big=r.width>innerWidth*.6||r.height>innerHeight*.5,j=()=>(Math.random()-.5);
+  const cx=r.left+r.width/2,cy=r.top+r.height/2,rx=Math.min(r.width/2+14,innerWidth/2-4),ry=Math.min(r.height/2+10,innerHeight/2-4);
+  let d="";
+  if(big){const y=Math.min(innerHeight-60,r.bottom+6);d=`M${r.left+10} ${y+j()*3}Q${cx} ${y+5+j()*4} ${r.right-10} ${y+j()*3}`}
+  else{const N=30,a0=-2.4;for(let i=0;i<=N+4;i++){const a=a0+i/N*Math.PI*2,k=1+j()*.05+(i>N?(i-N)*.03:0);d+=(i?"L":"M")+(cx+Math.cos(a)*rx*k).toFixed(1)+" "+(cy+Math.sin(a)*ry*k).toFixed(1)}}
+  inkStroke(d,0);
+  // the arrow, from the balloon to the edge of the circle
+  const b=shEl.getBoundingClientRect();if(!b.width)return;
+  const sx=b.left+Math.min(40,b.width/2),sy=b.top-8,tx=big?cx:cx-(cx-sx)/Math.hypot(cx-sx,cy-sy)*rx*.9,ty=big?Math.min(innerHeight-60,r.bottom+14):cy-(cy-sy)/Math.hypot(cx-sx,cy-sy)*ry*1.05;
+  const dist=Math.hypot(tx-sx,ty-sy);if(dist<50)return;
+  // bow the arrow upward, away from the balloon
+  let qx=(sx+tx)/2+(ty-sy)*.2,qy=(sy+ty)/2-(tx-sx)*.2;if(qy>(sy+ty)/2){qx=(sx+tx)/2-(ty-sy)*.2;qy=(sy+ty)/2+(tx-sx)*.2}inkStroke(`M${sx|0} ${sy|0}Q${qx|0} ${qy|0} ${tx|0} ${ty|0}`,.45);
+  const ux=tx-qx,uy=ty-qy,ul=Math.hypot(ux,uy)||1,bx=ux/ul,by=uy/ul;
+  inkStroke(`M${tx-bx*16-by*9} ${ty-by*16+bx*9}L${tx} ${ty}L${tx-bx*16+by*9} ${ty-by*16-bx*9}`,.95);
+}
+addEventListener("resize",inkClear);
+addEventListener("pointerdown",e=>{if(!e.target.closest("#sh,#shb"))inkClear()},true);
 function shShow(id,auto){
-  const n=D[id];if(!n)return;const [text,opts]=n();
-  clearInterval(shTy);clearTimeout(shHide);shStop();shAuto=auto?1:0;
+  const n=D[id];if(!n)return;let [text,opts,x={}]=n();
+  clearInterval(shTy);clearTimeout(shHide);clearTimeout(shNext);shStop();inkClear();shAuto=auto?1:0;shGoTo=x.go||null;
+  // he does it himself (opens the window, runs the command), then points at it once it's drawn
+  if(x.do){shSelf=1;try{x.do()}catch(_){}shSelf=0}
+  if(x.at)inkT=setTimeout(()=>{try{inkAt(typeof x.at==="string"?$(x.at):x.at())}catch(_){}},x.do?420:120);
   shEl.classList.add("on");shB.setAttribute("aria-expanded","true");shO.innerHTML="";shPlace();
   let fin=0;const done=()=>{if(fin++)return;shL.textContent=text;
+    // a line that leads somewhere carries on by itself; replies only where there's a real choice
+    if(x.go){const wasV=shVoOn()&&shGest&&shVO&&shVO[text]&&!still;opts=[["@next","Next","p"],["close","Stop","q"]];
+      shNext=setTimeout(()=>{if(shEl.classList.contains("on")&&shGoTo===x.go)shShow(x.go,false)},wasV?1100:Math.max(2600,text.length*55))}
     shO.innerHTML=opts.map(([t,l,c])=>`<button class="b98 ${c||""}" data-t="${esc(t)}">${esc(l)}</button>`).join("");
     shO.querySelectorAll("button").forEach(x=>x.onclick=()=>shGo(x.dataset.t));
     shPlace();
-    if(auto)shHide=setTimeout(()=>{if(shAuto&&!shEl.matches(":hover,:focus-within"))shClose()},16000)};
+    if(auto&&!x.go)shHide=setTimeout(()=>{if(shAuto&&!shEl.matches(":hover,:focus-within"))shClose()},16000)};
   const v=shVO&&shVO[text];
   if(v&&shVoOn()&&shGest&&!still){
     // the text reveals in step with the voice; the replies appear once the line is fully shown
@@ -2013,12 +2056,13 @@ function shShow(id,auto){
 function shGo(t){
   shAuto=0;
   if(t==="close")return shClose();
+  if(t==="@next"){if(shGoTo)shShow(shGoTo,false);return}
   if(t==="quiet"){shQuiet=true;LS.set("shq",true);shB.classList.add("zz");shB.title="Shaun is quiet. Click to talk to him";shClose();toast("Shaun will stay quiet. Click his face in the taskbar if you want him back.",4500);return}
   if(t.startsWith("open:")){const a=t.slice(5);shClose();open(a);return}
   if(t.startsWith("url:")){window.open(t.slice(4),"_blank","noopener");return}
   shShow(t,false);shO.firstElementChild&&shO.firstElementChild.focus({preventScroll:true});
 }
-function shClose(){shStop();clearInterval(shTy);clearTimeout(shHide);shEl.classList.remove("on");shB.setAttribute("aria-expanded","false");shAuto=0}
+function shClose(){shStop();inkClear();clearTimeout(shNext);shGoTo=null;clearInterval(shTy);clearTimeout(shHide);shEl.classList.remove("on");shB.setAttribute("aria-expanded","false");shAuto=0}
 const shBusy=()=>inScene||gi>=0||document.hidden||$(".menu.on")||(()=>{const t=topWin();return t&&APPS[t.id]&&APPS[t.id].dlg})()||$("#saver.on");
 // he speaks up on his own only through here: queued until nothing else needs the visitor's attention
 function shPush(id,force){if(shQuiet&&!force)return;shPend=id}
@@ -2034,7 +2078,7 @@ setInterval(()=>{
 addEventListener("pointerdown",()=>shAct=Date.now(),true);addEventListener("keydown",()=>shAct=Date.now(),true);
 function shOpened(id){
   const fresh=!shSeen.has(id);shSeen.add(id);LS.set("shseen",[...shSeen]);
-  if(!fresh||shQuiet)return;
+  if(!fresh||shQuiet||shSelf)return;
   const seenP=SHP.filter(x=>shSeen.has(x)).length;
   if(SHP.includes(id)&&seenP===3)shPush("three");
   else if(D["f:"+id])shPush("f:"+id);
