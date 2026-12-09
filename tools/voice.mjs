@@ -13,7 +13,16 @@ const root = new URL("../", import.meta.url), dir = new URL("audio/", root);
 mkdirSync(dir, { recursive: true });
 
 const html = readFileSync(new URL("os.html", root), "utf8");
-const lines = [...new Set([...html.matchAll(/sayLine\("((?:[^"\\]|\\.)*)"/g)].map((m) => JSON.parse(`"${m[1]}"`)))];
+// the room's lines, plus the desktop balloon's fixed lines (each node's "=>[\"text\"" and the STORIES list)
+const q = (m) => JSON.parse(`"${m[1]}"`);
+const shBlock = html.slice(html.indexOf("/* ---- Shaun, inside the PC"), html.indexOf("/* ---- keys ---- */"));
+const stories = shBlock.slice(shBlock.indexOf("const STORIES=["), shBlock.indexOf("];", shBlock.indexOf("const STORIES=[")));
+const lines = [...new Set([
+  ...[...html.matchAll(/sayLine\("((?:[^"\\]|\\.)*)"/g)].map(q),
+  ...[...shBlock.matchAll(/=>\["((?:[^"\\]|\\.)*)"/g)].map(q),
+  ...[...stories.matchAll(/^  "((?:[^"\\]|\\.)*)"/gm)].map(q),
+].filter((l) => l.length > 12))];
+if (process.env.DRY) { console.log(lines.length + " lines, " + lines.join("").length + " chars"); lines.forEach((l) => console.log("- " + l.slice(0, 70))); process.exit(0); }
 const indexUrl = new URL("lines.json", dir);
 const prev = existsSync(indexUrl) ? JSON.parse(readFileSync(indexUrl, "utf8")) : {};
 const out = {};

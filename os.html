@@ -569,6 +569,26 @@ select.f98{padding:1px}
 @keyframes nudge{50%{transform:translateX(-7px)}}
 #confetti{position:absolute;inset:0;z-index:9850;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Shaun, still talking once you're inside the PC: a balloon from his tray icon */
+#sh{position:absolute;right:6px;bottom:calc(var(--tbh,30px) + 10px);z-index:9700;width:330px;max-width:calc(100vw - 12px);background:#ffffe1;color:#000;border:1px solid #000;box-shadow:2px 2px 0 rgba(0,0,0,.35);font-size:12px;line-height:1.45;padding:8px 10px 10px;display:none}
+#sh.on{display:block;animation:shIn .18s ease-out}
+@keyframes shIn{from{opacity:0;transform:translateY(6px)}}
+#sh:after{content:"";position:absolute;right:var(--shx,70px);bottom:-9px;width:12px;height:9px;background:#000;clip-path:polygon(0 0,100% 0,100% 100%)}
+#sh:before{content:"";position:absolute;right:calc(var(--shx,70px) + 1px);bottom:-7px;width:10px;height:8px;background:#ffffe1;clip-path:polygon(0 0,100% 0,100% 100%);z-index:1}
+#sh header{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+#sh header b{flex:1}
+#sh header .g{width:20px;height:20px}
+#sh .shx{width:20px;height:20px;border:1px solid transparent;background:none;padding:0;font:bold 14px/1 Tahoma,sans-serif;cursor:pointer}
+#sh .shx:hover,#sh .shv:hover{border-color:#000}
+#sh .shv{width:20px;height:20px;border:1px solid transparent;background:none;padding:0;display:grid;place-items:center;cursor:pointer}#sh .shv .g{width:16px;height:16px}
+#sh .shl{margin:0;min-height:1.45em}
+#sh .sho{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+#sh .sho:empty{display:none}
+#sh .sho button{min-width:0;height:auto;min-height:23px;padding:3px 10px;justify-content:flex-start;text-align:left}
+#sh .sho button.p{font-weight:bold}
+#sh .sho button.q{background:none;box-shadow:none;text-decoration:underline;color:#000080;min-height:20px;padding:0 2px}
+#shb.zz{opacity:.5}
+@media(max-width:700px),(pointer:coarse){#sh{font-size:14px;width:auto;left:6px}#sh .sho button{min-height:36px}}
 </style>
 </head>
 <body>
@@ -626,11 +646,13 @@ select.f98{padding:1px}
   <div id="ring"></div>
   <div id="guide" role="dialog" aria-live="polite"></div>
   <div id="toast" role="status"></div>
+  <div id="sh" role="dialog" aria-label="Shaun"><header><span class="shf"></span><b>Shaun</b><button class="shv" aria-pressed="true"></button><button class="shx" title="Close" aria-label="Close">×</button></header><p class="shl" aria-live="polite"></p><div class="sho"></div></div>
   <div id="tbar">
     <button id="start" title="Click here to begin" aria-label="Start menu" aria-haspopup="menu"></button>
     <span class="tsep" aria-hidden="true"></span>
     <div id="tasks"></div>
     <div id="tray">
+      <button id="shb" title="Talk to Shaun" aria-label="Talk to Shaun" aria-expanded="false"></button>
       <button id="snd" title="Sound: off" aria-label="Sound off" aria-pressed="false"></button>
       <button id="gbtn" title="What can I do here?" aria-label="What can I do here?"></button>
       <div id="clock" title="Durban (SAST)"><span id="ct">--:--</span><span id="cd" hidden></span></div>
@@ -661,7 +683,7 @@ function enter(){
     setTimeout(()=>{inScene=false;entering=false;room()&&room().pause();booted()},still?0:420)};
   room()?room().dive(show):show();
 }
-function shutdown(){
+function shutdown(){shClose();
   SFX.off&&SFX.off();closeMenus();endGuide(false);
   const os=$("#os");os.classList.remove("vis");inScene=true;scene.classList.remove("gone");
   history.replaceState(null,"",location.pathname+location.search);
@@ -699,6 +721,7 @@ const G={
   binFull:px(`<path d="M8.5 10.5h15l-2 18h-11z" fill="#dcdcdc" stroke="#000"/><path d="M10 6h5l3 3h-9zM17 4h6v5h-6z" fill="#fff" stroke="#000" stroke-width=".8"/><path d="M7.5 8.5h17v2h-17z" fill="#a8a8a8" stroke="#000"/><path d="M12 13l1 13M16 13v13M20 13l-1 13" stroke="#808080"/>`),
   display:px(`<rect x="4.5" y="4.5" width="23" height="17" fill="#c0c0c0" stroke="#000"/><rect x="7" y="7" width="18" height="12" fill="#008080"/><rect x="11.5" y="21.5" width="9" height="3" fill="#c0c0c0" stroke="#000"/><rect x="7.5" y="24.5" width="17" height="3" fill="#c0c0c0" stroke="#000"/>`),
   run:px(`<rect x="3.5" y="7.5" width="25" height="18" fill="#c0c0c0" stroke="#000"/><rect x="4" y="8" width="24" height="3" fill="#000080"/><rect x="7" y="16" width="14" height="5" fill="#fff" stroke="#808080"/><path d="M22 18h5M25 16l2 2-2 2" stroke="#000"/>`),
+  face:px(`<path d="M9 13c0-6 14-6 14 0v6c0 5-3 9-7 9s-7-4-7-9z" fill="#8a5a40" stroke="#000"/><path d="M8.5 14c-1-8 4-10.5 7.5-10.5S24.5 6 23.5 14c-1-3-2-4-3-4.5-2 1-6 1-8.5 0-1 .5-2.5 1.5-3.5 4.5z" fill="#1b1410" stroke="#000"/><path d="M12 17h2M18 17h2" stroke="#000" stroke-width="2"/><path d="M13.5 23c1.5 1.2 3.5 1.2 5 0" stroke="#000" fill="none"/><path d="M8 29c1-2 4-3 8-3s7 1 8 3" fill="#2c3644" stroke="#000"/>`),
   help:px(`<path d="M5.5 4.5h17l4 4v19h-21z" fill="#ffffe1" stroke="#000"/><path d="M13 11a3 3 0 1 1 4 3c-1 .5-1 1-1 2v1M16 20v2" stroke="#000080" stroke-width="2" fill="none"/>`),
   power:px(`<rect x="4.5" y="4.5" width="23" height="17" fill="#c0c0c0" stroke="#000"/><rect x="7" y="7" width="18" height="12" fill="#000"/><circle cx="16" cy="13" r="3.5" fill="none" stroke="#ff0"/><path d="M16 8v5" stroke="#ff0"/><rect x="7.5" y="24.5" width="17" height="3" fill="#c0c0c0" stroke="#000"/>`),
   clock:px(`<circle cx="16" cy="16" r="11.5" fill="#fff" stroke="#000"/><path d="M16 8v8h6" stroke="#000" stroke-width="2" fill="none"/>`),
@@ -1192,6 +1215,7 @@ function egg(){
   }
   if(wins.welcome){const ww=wins.welcome;welcome(ww.el.querySelector(".wb"),ww)}
   setTimeout(()=>msgBox("You found it",`<b>Easter egg found.</b><br><br>Most people never go looking. You did, which tells me you poke around until things make sense. I like working with people like that.<br><br>Send me "I found the egg" on LinkedIn.`,"egg",[["Message Shaun",()=>window.open("https://www.linkedin.com/in/khulekani-shaun-mpanza1","_blank","noopener")],["Close"]]),still?0:600);
+  shPush("egg",true);
 }
 function explorer(b){
   b.innerHTML=`<div class="addr"><span class="u" style="color:#17181b">~/projects</span><span class="mute">${P.length} items</span></div>
@@ -1430,6 +1454,7 @@ function open(id){
   if(small()){w.hist=true;try{history.pushState({sosw:id},"",location.href)}catch(_){}}
   focus(id);
   const f=el.querySelector("[autofocus]");f&&f.focus({preventScroll:true});
+  shOpened(id);
 }
 function focus(id){
   const w=wins[id];if(!w)return;w.el.style.zIndex=++zTop;
@@ -1828,13 +1853,206 @@ function booted(){postDone();renderIcons();idleReset();SFX.boot();
     try{localStorage.setItem("os-guided","1")}catch(_){}
     plan.open.forEach((id,i)=>setTimeout(()=>{open(id);if(plan.run&&id==="terminal"&&wins.terminal&&wins.terminal.run)wins.terminal.run(plan.run)},still?0:200+i*280));
     if(plan.steps&&!small())setTimeout(()=>startGuide(plan.steps),still?0:700+plan.open.length*280);
-    setTimeout(()=>toast("New here? The ? button in the taskbar shows everything you can do, and there's an easter egg to find.",7000),still?0:(plan.steps&&!small()?9000:1500));
+    shStart(LS.get("role",""),true);
     return;
   }
   let seen=false;try{seen=localStorage.getItem("os-guided")==="1"}catch(_){}
   if(!seen||LS.get("welcome",false)){try{localStorage.setItem("os-guided","1")}catch(_){}setTimeout(()=>open("welcome"),still?0:250)}
   else $('.ico[data-id="roadquest"]').focus({preventScroll:true});
+  shStart("",false);
 }
+
+/* ---- Shaun, inside the PC ----
+   The room conversation carries on here, from a balloon by his tray icon. Every line ends in
+   replies, and most replies go a level deeper. He speaks up on his own only when something new
+   happens (first time in an app, idle for a while), never over a dialog or the guide, and
+   "Explore by myself" keeps him quiet until the visitor clicks his icon. */
+const SHP=["roadquest","keptinprint","agents","callcash","givvy"];
+const shEl=$("#sh"),shL=shEl.querySelector(".shl"),shO=shEl.querySelector(".sho"),shB=$("#shb");
+shEl.querySelector(".shf").innerHTML=G.face;shB.innerHTML=G.face;
+let shQuiet=LS.get("shq",false),shTy=0,shAuto=0,shHide=0,shPend=null,shLast=0,shIdle=0,shNudges=0,shAct=Date.now(),shHint=false;
+const shSeen=new Set(LS.get("shseen",[]));
+const shRole=()=>LS.get("role","");
+const pName=id=>{const p=P.find(x=>x.id===id);return p?p.name:id};
+const unseen=()=>{const r=shRole(),o=r==="founder"?["roadquest","keptinprint","givvy","callcash","agents"]:r==="client"?["keptinprint","agents","callcash","roadquest","givvy"]:SHP;return o.filter(id=>!shSeen.has(id))};
+const EXPLORE=["quiet","Explore by myself","q"],MENU=["menu","Ask something else"],LATER=["close","Not now","q"];
+const TEASE={roadquest:"It's the widest thing I've built: a 3D world from open data, 760 lessons and live payments.",keptinprint:"Six weeks from idea to selling, and it turns a WhatsApp chat into a printed book.",agents:"AI agents that do back-office work for a construction company, with a person pressing Send.",callcash:"My payments package. It takes Road Quest's money in production.",givvy:"Birthday reminders inside WhatsApp. Meta banned it once, and it came back."};
+const STORIES=[
+  "Google refuses to load inside other websites. There is exactly one parameter it allows for that, and it's how the browser on this desktop opens Google.",
+  "There are no 3D models in the room. The chair, the city and me are all boxes and cylinders placed in code, and my arms are solved with two-bone IK every frame so they reach where they should.",
+  "The voice in the room is mine, cloned from recordings with ElevenLabs. Each line's word timings are saved, so the text types out in step with the audio.",
+  "The wallpaper is the view out of the room's window. In the first cut the moon sat right behind the desktop icons and you couldn't read them, so I flipped the picture.",
+  "ShaunPad++ stitches your three files into one page. Errors first pointed at the wrong line, line 50 of the combined page, so it now maps them back to the line in script.js.",
+  "The whole desktop lives in one script tag, and a closing script tag anywhere inside it, even inside a string, ends the script early. So every time this code needs one, it's written in two halves.",
+  "My sites are saved inside this one. If one goes down, the browser here notices and shows the saved copy instead of an error page."];
+// each node: text, then replies [target, label, class]. targets: node id, open:app, url:link, close, quiet
+const D={
+  menu:()=>{const t=topWin(),pid=t&&SHP.includes(t.id)?t.id:null;
+    return["What would you like to know?",[...(pid?[["p:"+pid,"Tell me about "+pName(pid),"p"]]:[]),["next","What should I look at?"],["work","How do you work?"],["avail","Are you available?"],["hard","Tell me about something that went wrong"],["site","How was this site built?"],EXPLORE]]},
+  next:()=>{const u=unseen();if(!u.length)return["You've opened all five. If one of them is close to what you need, Contact is the next step.",[["open:contact","Open Contact","p"],["work","How would we work together?"],MENU]];
+    return[(u.length<5?`You haven't opened ${pName(u[0])} yet. `:`Start with ${pName(u[0])}. `)+TEASE[u[0]],[["open:"+u[0],"Open "+pName(u[0]),"p"],["p:"+u[0],"Tell me about it first"],...(u[1]?[["open:"+u[1],"Show me "+pName(u[1])+" instead"]]:[]),MENU]]},
+  // Road Quest
+  "p:roadquest":()=>["Road Quest teaches the K53 learner's licence, then lets you drive a 3D copy of Pietermaritzburg's real roads in a phone browser, no install. It's live and taking payments.",[["rq_world","Why real roads?","p"],["rq_hard","What was the hardest part?"],["rq_money","How does it make money?"],["open:roadquest","Open it"],MENU]],
+  rq_first:()=>["It covers the most ground: a 3D world built from open data, 760 lessons, payments and a WhatsApp bot, built solo and live. If you only look at one thing, look at that.",[["rq_world","How do you build a world from open data?","p"],["rq_hard","What was hardest?"],MENU]],
+  rq_world:()=>["Learners take the test on real roads, so practising on made-up ones felt pointless. The world comes from open data: OpenStreetMap roads, Overture buildings, Mapillary sign detections and real ground heights.",[["rq_terrain","How do map lines become roads?","p"],["rq_signs","Are the signs accurate?"],["rq_phone","On a phone?"],MENU]],
+  rq_terrain:()=>["Map data gives you lines, not roads. A road has to sit on the ground, a bridge has to clear what's under it, and an interchange has to join without a step. I wrote my own terrain solver that grades every road, bridge and interchange to the real ground.",[["rq_phone","And that runs on a phone?","p"],["rq_signs","What about the signs?"],MENU]],
+  rq_signs:()=>["They're drawn and placed to SARTSM, the South African sign manual. Even the traffic light, the robot, is built to SARTSM Volume 3. Positions come from Mapillary detections, so signs stand where the real ones do.",[["rq_cards","And the theory side?","p"],["rq_phone","How do you drive it on a phone?"],MENU]],
+  rq_phone:()=>["Learners study on their phones, so that was the brief. Touch pedals, tilt steering, a manual gearbox on a touchscreen, mirrors, taxis, pedestrians and drivers who hoot.",[["rq_money","How does it make money?","p"],["rq_cards","What about the theory?"],MENU]],
+  rq_cards:()=>["760 lesson cards. Each one explains the jargon in plain words before it tests you, because the official wording is what trips people up. Past test papers run in the real test's flow.",[["rq_hard","What was hardest to build?","p"],MENU]],
+  rq_hard:()=>["Turning map lines into roads you can actually drive. Grading every road, bridge and interchange to real ground heights needed a solver I wrote myself. The driving was the easier half.",[["rq_terrain","How does the solver work?","p"],["hard","Something else that went wrong?"],MENU]],
+  rq_money:()=>["Payments are live on Peach Payments: Capitec Pay, Pay By Bank and 1Voucher, all through callCash, my own payments package. A WhatsApp bot and web push bring people back.",[["p:callcash","Tell me about callCash","p"],["open:roadquest","Open Road Quest"],MENU]],
+  // Construction agents
+  "p:agents":()=>["Back-office AI agents for a construction company, SmartQS / Ascent Construction. You email one, WhatsApp it a voice note or type in the app. It reads, applies the company's rules, does the work, and waits for a person to press Send.",[["ag_send","Why wait for a person?","p"],["ag_tender","What does the Tender Officer do?"],["ag_rel","How do you stop an AI getting numbers wrong?"],["ag_site","And the Site Clerk?"],MENU]],
+  ag_send:()=>["Because what it writes goes to clients and to government. Drafting is where the hours go, so that's what the agent takes off people. The decision, and the Send button, stay with a person.",[["ag_rel","How do you trust what it drafts?","p"],["ag_tender","Show me one agent"],MENU]],
+  ag_tender:()=>["It reads government tender packs and checks them against the company's own papers, tax clearance, CIDB grade, B-BBEE and CSD, before the tender closes. A 235-page tender took 46 minutes to review by hand. Now it's 7 to 17.",[["ag_rel","How reliable is it?","p"],["ag_how","How is it built?"],MENU]],
+  ag_rel:()=>["One rule: the model reads, code decides. Models turn messy documents into structured facts, and every date, number and deadline is then worked out in tested code, never by the model. Three real-model test batteries, 135 runs, zero failures.",[["ag_how","What's it built on?","p"],["work","Do you use AI to write code too?"],MENU]],
+  ag_how:()=>["Python and FastAPI on Postgres, with row-level security so each company, person and site only sees its own data. Every company has a monthly model allowance, so costs can't run away. It's in invite-only testing, which is why you get screenshots, not a link.",[["ag_site","What else can it do?","p"],MENU]],
+  ag_site:()=>["It turns notes, photos and voice notes from site into a signed daily diary, flags things that could become delay claims, and warns about heavy rain the afternoon before.",[["ag_rel","How do you keep it accurate?","p"],MENU]],
+  // callCash
+  "p:callcash":()=>["One function call for South African payments. It opens a checkout on Yoco, Netcash, Paystack or Peach, and every result comes back as the same verified event. It takes Road Quest's payments in production.",[["cc_why","Why build your own?","p"],["cc_trust","How do you know a payment is real?"],["cc_bug","Any surprises?"],MENU]],
+  cc_why:()=>["Every gateway here does the same job differently, and I didn't want my products to care which one sits underneath. There's no callCash server in the money path either: it runs inside your server on your own keys. It's on npm, MIT licensed.",[["cc_trust","How does it check payments?","p"],["cc_bug","What surprised you?"],MENU]],
+  cc_trust:()=>["It only believes the gateway. A webhook needs a valid signature and a recent timestamp, or callCash asks the gateway's own status endpoint, before anything is marked paid. Events fire exactly once, a double click still makes one payment, and a refund can't exceed what was paid. 76 tests cover it.",[["cc_bug","Did a gateway ever surprise you?","p"],MENU]],
+  cc_bug:()=>["Peach's status call returns flat keys like \"result.code\", not the nested shape its own docs describe. I only found it by reading the raw replies. Absorbing that kind of thing is the whole reason the package exists.",[["hard","Another thing that went wrong?","p"],MENU]],
+  // Givvy
+  "p:givvy":()=>["Birthday reminders inside WhatsApp, and each one carries what that person actually wants, from a wishlist they wrote in their own words.",[["gv_ban","What was the worst moment?","p"],["gv_switch","How did you change providers?"],["gv_ai","Where's the AI?"],MENU]],
+  gv_ban:()=>["Meta banned the WhatsApp account. I deleted the feature that got flagged, wrote a compliance rulebook for every message it sends, and put a second guard on the AI gift suggestions. Today all 20 of its message templates are approved, which took six days.",[["gv_switch","And moving off Twilio?","p"],["hard","Something else that went wrong?"],MENU]],
+  gv_switch:()=>["It started on Twilio and moved to Meta's Cloud API in one contained job, because the core never knew which provider it was talking to. That separation costs almost nothing on day one and a lot to add later.",[["gv_ai","Where's the AI?","p"],MENU]],
+  gv_ai:()=>["Gemini turns a sentence like \"anything for my bike, or a good novel\" into a clean list, and merges it with what's there instead of replacing it. Reminders respect time zones, and an idempotency key means a retried run never sends twice. 3 247 tests pass.",[["gv_ban","What went wrong?","p"],MENU]],
+  // Kept In Print
+  "p:keptinprint":()=>["Upload a WhatsApp chat export and it lays the chat out as it looked on the phone, with bubbles, voice notes, photos and replies, on A5 pages ready for a press. Most people order one as an anniversary gift.",[["kp_parse","What's hard about a chat export?","p"],["kp_print","How does it get to a printer?"],["kp_fast","Six weeks to launch?"],MENU]],
+  kp_parse:()=>["A WhatsApp export is several formats pretending to be one. iOS and Android differ, there are 12 and 24-hour clocks, edited and deleted messages and system events, and every photo in the ZIP has to be matched back to its message.",[["kp_print","Then how is it printed?","p"],MENU]],
+  kp_print:()=>["Rendering is a job, not a web request. Headless Chromium renders the pages on a serverless function, then pdf-lib arranges them into printer signatures so the PDF goes straight to a press. No bubble splits across a page break, and the spine width comes from the page count.",[["kp_fast","How did you ship it in six weeks?","p"],MENU]],
+  kp_fast:()=>["I shipped the smallest thing someone would pay for. The free preview does the selling, because you see your own chat as a book before you pay. Checkout is Yoco, and only a signed webhook can complete a purchase.",[["open:keptinprint","Open Kept In Print","p"],MENU]],
+  // working together
+  work:()=>["You tell me the problem and the deadline. I come back with a scope and a price, and you see working software early, on a link you can click, not mock-ups.",[["w_team","Do you only work alone?","p"],["w_ai","Do you use AI to write code?"],["w_stack","What do you build with?"],["avail","Are you available?"],MENU]],
+  w_team:()=>["Road Quest and Kept In Print are solo builds, so I'm used to owning everything from design to deploy. That's what I'd bring to a team too: I don't hand a problem over the fence and wait.",[["avail","Are you available?","p"],["w_ai","How do you use AI?"],MENU]],
+  w_ai:()=>["Yes, openly. AI writes a lot of first drafts. It doesn't decide what ships: I review it, test it and own it. It's the same rule I give my own agents, the model reads and code decides.",[["ag_rel","Tell me about that rule","p"],["w_stack","What's your stack?"],MENU]],
+  w_stack:()=>["Next.js, React and TypeScript most days, Python and FastAPI for the agents, Postgres under nearly everything. The Stack window has it by layer.",[["open:stack","Open Stack","p"],MENU]],
+  avail:()=>["I'm in Durban, open to senior engineering, product design and founding-team roles, and to freelance work.",[["av_where","Remote or on-site?","p"],["av_money","What do you charge?"],["open:contact","How do I reach you?"],MENU]],
+  av_where:()=>["How and where we'd work is worth a proper conversation, not a guess in a chat bubble. LinkedIn is the fastest way to start it.",[["open:contact","Open Contact","p"],MENU]],
+  av_money:()=>["It depends on the scope, so I won't throw a number into a chat bubble. Send me the problem and a rough deadline and I'll come back with a scope and a price.",[["open:contact","Open Contact","p"],MENU]],
+  // things that went wrong, and this site
+  hard:()=>["Pick one. Things going wrong is where the real answers are.",[["gv_ban","A ban from Meta","p"],["cc_bug","A payments API that didn't match its docs"],["rq_terrain","Turning map lines into drivable roads"],["site_s0","Bugs in this very site"],MENU]],
+  site:()=>["The room and this desktop are one HTML file. The room is Three.js built from primitives, no 3D models. The desktop is plain JavaScript, no framework.",[["site_why","Why build a portfolio like this?","p"],["site_s0","What broke while you built it?"],MENU]],
+  site_why:()=>["A CV says I can build things. This lets you check. Every window is real software you can poke at, and that should be quicker to judge than reading about it.",[["site_s0","What broke along the way?","p"],MENU]],
+  // first time in an app
+  "f:roadquest":()=>["This is the one I'd show first. Ask me how a phone browser drives a 3D copy of real roads.",[["rq_world","Go on then","p"],LATER,EXPLORE]],
+  "f:agents":()=>["It's invite-only, so these screenshots are all you'll see. The interesting part is how you stop an AI getting the numbers wrong.",[["ag_rel","How?","p"],LATER,EXPLORE]],
+  "f:callcash":()=>["The boring part that has to work. Ask me about the payments API that didn't match its own docs.",[["cc_bug","Which one?","p"],LATER,EXPLORE]],
+  "f:givvy":()=>["Meta banned this one's WhatsApp account once. Want that story?",[["gv_ban","Yes","p"],LATER,EXPLORE]],
+  "f:keptinprint":()=>["Six weeks from idea to selling. Ask me why a WhatsApp export is harder to print than it looks.",[["kp_parse","Why?","p"],LATER,EXPLORE]],
+  "f:projects":()=>["Five products, all shipped. Want me to point you at the one closest to what you need?",[["cl_pick","Yes","p"],LATER,EXPLORE]],
+  "f:web":()=>["It really browses. Google too, though Google needed a trick.",[["f_g","What trick?","p"],LATER]],
+  f_g:()=>[STORIES[0]+" Sites that refuse to load inside other pages get a button to open them in a new tab instead of a blank box.",[["site_s1","More stories like that","p"],MENU]],
+  "f:code":()=>["Write HTML, CSS and JS, then press F5. Break something on purpose and the console tells you the line.",[["pad_how","How does it run my code?","p"],LATER]],
+  pad_how:()=>["Your three files are stitched into one page and run in a sandboxed frame, so nothing you write can touch this desktop. Console output comes back through postMessage, and errors are mapped to the right line in script.js.",[["site_s1","What else broke while you built this?","p"],MENU]],
+  "f:terminal":()=>["Type help. Some commands aren't listed.",[["f_t","Which ones?","p"],LATER]],
+  f_t:()=>["Where's the fun in me telling you? Start with neofetch, and try sudo.",[["close","Fine","p"],MENU]],
+  "f:contact":()=>["LinkedIn reaches me fastest. Not sure what to write? The problem and a rough deadline is plenty.",[["av_money","What do you charge?","p"],["close","Got it"]]],
+  "f:binw":()=>["Nothing important in there. Probably.",[["close","Okay","p"]]],
+  cl_pick:()=>["What's your problem closest to?",[["p:callcash","Payments","p"],["p:agents","AI and automation"],["p:givvy","WhatsApp"],["p:keptinprint","A product from scratch"],["p:roadquest","3D, maps or games"]]],
+  three:()=>{const u=unseen();return["That's three of five. "+(u.length===2?`Still to see: ${pName(u[0])} and ${pName(u[1])}.`:""),[...u.slice(0,2).map((id,i)=>["open:"+id,"Open "+pName(id),i?"":"p"]),LATER]]},
+  idle:()=>{const n=D.next();return["Still there? "+n[0],n[1]]},
+  hint:()=>["You've been here a while, so here's a clue for the easter egg. I throw things away, but not everything I throw away is rubbish.",[["close","I'll find it","p"],["hint2","I give up, tell me"]]],
+  hint2:()=>["Open the Recycle Bin and look for the file that insists it's rubbish. Or, if you grew up with consoles, there's a famous code.",[["open:binw","Open the Recycle Bin","p"],["close","I'll do it myself"]]],
+  // after the boot, carrying on from the room
+  "hi:hire":()=>["Road Quest is open. I'm down here, so ask me about anything while you look.",[["rq_first","Why that one first?","p"],["hard","Tell me about something that went wrong"],["w_team","How are you on a team?"],EXPLORE]],
+  "hi:founder":()=>["Road Quest's open. Since you're building something, want the honest version of how I take a product from idea to paying users?",[["fd_how","Yes","p"],["open:keptinprint","Show me Kept In Print"],EXPLORE]],
+  fd_how:()=>["Ship the smallest thing someone will pay for, then let real use decide what's next. Kept In Print launched in six weeks with a free preview, because seeing your own chat as a book sells it better than any copy I could write.",[["fd_what","What would you take on for us?","p"],["kp_fast","More on Kept In Print"],MENU]],
+  fd_what:()=>["Usually one of three: an MVP from zero to first payment, a hard piece inside your product like payments, AI agents or maps and 3D, or a design pass that makes it feel enterprise-grade. Tell me which and I'll say honestly if I'm the right fit.",[["open:contact","Let's talk","p"],MENU]],
+  "hi:client":()=>["Projects is open. Each one leads with what it did, not how it's built. Want me to point you at the one closest to your problem?",[["cl_pick","Yes","p"],["work","How would we work together?"],EXPLORE]],
+  "hi:hr":()=>["About and Contact are open. Anything you need that isn't there, ask me here.",[["avail","Are you available?","p"],["w_team","How do you work with a team?"],["work","How do you work?"],EXPLORE]],
+  "hi:dev":()=>["neofetch is running. Ask me how anything here is built, there's more to it than the terminal.",[["site","How is this site built?","p"],["hard","What's the hardest bug you've hit?"],EXPLORE]],
+  "hi:":()=>["I'm down here if you want to talk. Ask me about any project, or how I work.",[["next","What should I look at?","p"],["work","How do you work?"],EXPLORE]],
+  back:()=>["Welcome back. Pick up where you left off?",[["next","What haven't I seen?","p"],MENU,EXPLORE]],
+  // the easter egg's prize: the stories that don't go on a CV
+  egg:()=>["You found it. Your prize is the director's cut: seven stories from building this desktop that never make it onto a CV.",[["x0","Let's hear them","p"],["close","Later"]]]
+};
+STORIES.forEach((s,i)=>{
+  D["site_s"+i]=()=>[s,[...(i<STORIES.length-1?[["site_s"+(i+1),"Another one","p"]]:[]),MENU]];
+  D["x"+i]=()=>[s,i<STORIES.length-1?[["x"+(i+1),"Next story","p"],["close","Enough for now","q"]]:[["xend","That's all?","p"]]]});
+D.xend=()=>["That's the lot. If you liked those, you'd probably like working with me. Send me \"I found the egg\" on LinkedIn and tell me which story you liked.",[["url:https://www.linkedin.com/in/khulekani-shaun-mpanza1","Message me on LinkedIn","p"],["close","Close"]]];
+
+function shPlace(){
+  shEl.style.bottom=$("#tbar").offsetHeight+10+"px";
+  const b=shB.getBoundingClientRect(),r=shEl.getBoundingClientRect();
+  shEl.style.setProperty("--shx",Math.max(10,Math.min(r.width-24,r.right-(b.left+b.width/2)-6))+"px");
+}
+// his voice: the same takes as the room (audio/lines.json, made by tools/voice.mjs), shared mute setting
+let shVO=null,shA=null,shGest=false;
+fetch("audio/lines.json").then(r=>r.ok?r.json():null).then(j=>{shVO=j}).catch(()=>{});
+addEventListener("pointerdown",()=>{shGest=true},{capture:true});addEventListener("keydown",()=>{shGest=true},{capture:true});
+const shVoOn=()=>{try{return localStorage.getItem("sos-voice")!=="0"}catch(_){return true}};
+const shVB=shEl.querySelector(".shv");
+function shVUi(){const on=shVoOn();shVB.innerHTML=on?G.spk:G.mute;shVB.setAttribute("aria-pressed",String(on));const l=(on?"Mute":"Unmute")+" Shaun's voice";shVB.title=l;shVB.setAttribute("aria-label",l)}
+shVUi();
+shVB.onclick=e=>{e.stopPropagation();const on=!shVoOn();try{localStorage.setItem("sos-voice",on?"1":"0")}catch(_){}shVUi();if(!on)shStop()};
+function shStop(){if(shA){shA.onended=null;shA.pause();shA=null}}
+function shShow(id,auto){
+  const n=D[id];if(!n)return;const [text,opts]=n();
+  clearInterval(shTy);clearTimeout(shHide);shStop();shAuto=auto?1:0;
+  shEl.classList.add("on");shB.setAttribute("aria-expanded","true");shO.innerHTML="";shPlace();
+  let fin=0;const done=()=>{if(fin++)return;shL.textContent=text;
+    shO.innerHTML=opts.map(([t,l,c])=>`<button class="b98 ${c||""}" data-t="${esc(t)}">${esc(l)}</button>`).join("");
+    shO.querySelectorAll("button").forEach(x=>x.onclick=()=>shGo(x.dataset.t));
+    shPlace();
+    if(auto)shHide=setTimeout(()=>{if(shAuto&&!shEl.matches(":hover,:focus-within"))shClose()},16000)};
+  const v=shVO&&shVO[text];
+  if(v&&shVoOn()&&shGest&&!still){
+    // the text reveals in step with the voice; the replies appear once the line is fully shown
+    const a=new Audio("audio/"+v.f);shA=a;shL.textContent="";
+    a.play().then(()=>{shTy=setInterval(()=>{if(shA!==a){clearInterval(shTy);return}
+      const ct=a.currentTime;let k=0;if(v.t){while(k<v.t.length&&v.t[k]<=ct+.05)k++}else k=Math.floor(text.length*ct/v.d);
+      shL.textContent=text.slice(0,k);if(k>=text.length||a.ended){clearInterval(shTy);done()}},40)}).catch(()=>{shA=null;done()});
+    a.onended=()=>{if(shA===a){shA=null;clearInterval(shTy);done()}};
+    if(auto){clearTimeout(shHide)}
+    return}
+  if(still){done();return}
+  let i=0;shL.textContent="";shTy=setInterval(()=>{i+=3;shL.textContent=text.slice(0,i);if(i>=text.length){clearInterval(shTy);done()}},14);
+}
+function shGo(t){
+  shAuto=0;
+  if(t==="close")return shClose();
+  if(t==="quiet"){shQuiet=true;LS.set("shq",true);shB.classList.add("zz");shB.title="Shaun is quiet. Click to talk to him";shClose();toast("Shaun will stay quiet. Click his face in the taskbar if you want him back.",4500);return}
+  if(t.startsWith("open:")){const a=t.slice(5);shClose();open(a);return}
+  if(t.startsWith("url:")){window.open(t.slice(4),"_blank","noopener");return}
+  shShow(t,false);shO.firstElementChild&&shO.firstElementChild.focus({preventScroll:true});
+}
+function shClose(){shStop();clearInterval(shTy);clearTimeout(shHide);shEl.classList.remove("on");shB.setAttribute("aria-expanded","false");shAuto=0}
+const shBusy=()=>inScene||gi>=0||document.hidden||$(".menu.on")||(()=>{const t=topWin();return t&&APPS[t.id]&&APPS[t.id].dlg})()||$("#saver.on");
+// he speaks up on his own only through here: queued until nothing else needs the visitor's attention
+function shPush(id,force){if(shQuiet&&!force)return;shPend=id}
+setInterval(()=>{
+  if(inScene)return;
+  if(shPend&&!shBusy()&&(!shEl.classList.contains("on")||shAuto)&&Date.now()-shLast>2500){const id=shPend;shPend=null;shLast=Date.now();shShow(id,true);return}
+  const idle=Date.now()-shAct;
+  if(!shQuiet&&!shPend&&!shEl.classList.contains("on")&&!shBusy()){
+    if(idle>45000&&shNudges<2&&Date.now()-shLast>60000){shNudges++;shPush("idle")}
+    else if(!shHint&&!LS.get("egg",false)&&performance.now()-shIdle>240000&&Date.now()-shLast>30000){shHint=true;shPush("hint")}
+  }
+},1000);
+addEventListener("pointerdown",()=>shAct=Date.now(),true);addEventListener("keydown",()=>shAct=Date.now(),true);
+function shOpened(id){
+  const fresh=!shSeen.has(id);shSeen.add(id);LS.set("shseen",[...shSeen]);
+  if(!fresh||shQuiet)return;
+  const seenP=SHP.filter(x=>shSeen.has(x)).length;
+  if(SHP.includes(id)&&seenP===3)shPush("three");
+  else if(D["f:"+id])shPush("f:"+id);
+}
+function shStart(role,fromRoom){
+  shIdle=performance.now();shQuiet=LS.get("shq",false);if(shQuiet){shB.classList.add("zz");shB.title="Shaun is quiet. Click to talk to him";return}
+  if(fromRoom)shPush("hi:"+(D["hi:"+role]?role:""));
+  else shPush(LS.get("shmet",false)?"back":"hi:");
+  LS.set("shmet",true);
+}
+shB.onclick=e=>{e.stopPropagation();if(shEl.classList.contains("on")&&!shAuto){shClose();return}
+  if(shQuiet){shQuiet=false;LS.set("shq",false);shB.classList.remove("zz");shB.title="Talk to Shaun"}
+  shShow("menu",false);shO.firstElementChild&&shO.firstElementChild.focus({preventScroll:true})};
+shEl.querySelector(".shx").onclick=()=>shClose();
+shEl.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();shClose();shB.focus()}});
+shEl.addEventListener("pointerdown",()=>{shAuto=0;clearTimeout(shHide)});
+addEventListener("resize",()=>{if(shEl.classList.contains("on"))shPlace()});
+if(shQuiet)shB.classList.add("zz");
 
 /* ---- keys ---- */
 addEventListener("keydown",e=>{
@@ -2463,8 +2681,11 @@ function sayLine(text,opts){
 const BACK=["start","Someone else","bk"];
 // every answer is a branch: what he says next, and what the desktop opens with
 function answer(id){
+  if(["hire","founder","client","hr","dev","look"].includes(id))try{localStorage.setItem("sos-role",JSON.stringify(id))}catch(_){}
+  // the visitor who wants no tour: straight to the desktop, and Shaun stays quiet until asked
+  if(id==="solo"){try{localStorage.setItem("sos-shq","true")}catch(_){}window.__plan={open:[]};endTalk();setTimeout(()=>window.__os&&window.__os.enter(),still?0:400);return}
   if(id==="start"){
-    sayLine("Hey, I'm Shaun. Welcome to my desk. Who am I talking to?",[["hire","I'm hiring"],["founder","I'm a founder"],["client","I need work done"],["hr","I'm in HR"],["dev","I'm a developer"],["look","Just looking around","bk"]]);
+    sayLine("Hey, I'm Shaun. Welcome to my desk. Who am I talking to?",[["hire","I'm hiring"],["founder","I'm a founder"],["client","I need work done"],["hr","I'm in HR"],["dev","I'm a developer"],["look","Just looking around","bk"],["solo","Explore by myself","bk"]]);
   }else if(id==="hire"){
     sayLine("Good to meet you. Short version: I've designed, built and shipped five products end to end, from payments on npm to a 3D driving game. I'd start with Road Quest.",[["go:hire","Show me the work","p"],["hire2","Give me the one-liner"],BACK]);
   }else if(id==="hire2"){
