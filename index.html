@@ -249,6 +249,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   nav.top a.hide2{display:none}
   .stack .bw{width:86%}
 }
+@media(max-width:620px){
+  .logo{white-space:nowrap}
+  .kpis .kpi:last-child:nth-child(odd){grid-column:1/-1}
+  .tabs button{padding:10px 11px}
+  .tabs .fi{display:none}
+  .cp{margin-right:4px;padding:5px 6px}
+}
+@media(hover:none),(max-width:620px){.kb{display:none}}
+@media(max-width:380px){.logo{font-size:15px}}
 /* ---- touches ---- */
 .prog{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--ac);z-index:30}
 nav.top a.l.on{color:var(--ink);background:var(--card)}
