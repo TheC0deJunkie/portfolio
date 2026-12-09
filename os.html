@@ -1984,7 +1984,7 @@ function answer(id){
   if(id==="start"){
     sayLine("Hey, I'm Shaun. Welcome to my desk. Who am I talking to?",[["hire","I'm hiring"],["founder","I'm a founder"],["client","I need work done"],["hr","I'm in HR"],["dev","I'm a developer"],["look","Just looking around","bk"]]);
   }else if(id==="hire"){
-    sayLine("Good to meet you. Short version: I've built five products end to end. Four are live and the fifth is with its first customer. I'd start with Road Quest.",[["go:hire","Show me the work","p"],["hire2","Give me the one-liner"],BACK]);
+    sayLine("Good to meet you. Short version: I've designed, built and shipped five products end to end, from payments on npm to a 3D driving game. I'd start with Road Quest.",[["go:hire","Show me the work","p"],["hire2","Give me the one-liner"],BACK]);
   }else if(id==="hire2"){
     sayLine("I design and build the whole thing: product, front end, back end, infra and tests. I'm in Durban, open to senior engineering, product design and founding-team roles.",[["go:hire","Show me the work","p"],["go:contact","How do I reach you?"],BACK]);
   }else if(id==="hr"){
@@ -1998,7 +1998,7 @@ function answer(id){
   }else if(id==="founder2"){
     sayLine("Usually one of three: an MVP from zero to first payment, a hard piece inside your product like payments, AI agents or maps and 3D, or a design pass that makes it feel enterprise-grade. Tell me which and I'll say honestly if I'm the right fit.",[["go:contact","Let's talk","p"],["go:founder","Show me the work first"],BACK]);
   }else if(id==="client"){
-    sayLine("Happy to help. I do freelance and contract work: web apps, dashboards, payments, AI agents and product design. Everything on this desktop is live or with a real customer, so you can judge the quality first.",[["go:client","Show me the work","p"],["client2","How would we work together?"],BACK]);
+    sayLine("Happy to help. I do freelance and contract work: web apps, dashboards, payments, AI agents and product design. Everything on this desktop is real, shipped work, so you can judge the quality first.",[["go:client","Show me the work","p"],["client2","How would we work together?"],BACK]);
   }else if(id==="client2"){
     sayLine("You tell me the problem and the deadline, I come back with a scope and a price. You see working software early, on a link you can click, not mock-ups. Contact has the quickest ways to reach me.",[["go:contact","Get in touch","p"],["go:client","Show me the work"],BACK]);
   }else if(id==="look"){
