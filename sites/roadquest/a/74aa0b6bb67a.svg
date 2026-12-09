@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Road Quest</title>
+  <rect width="512" height="512" fill="#111318"/>
+  <g transform="translate(256 256) scale(0.86) translate(-256 -256)">
+  <g transform="translate(256 286) scale(1.2) translate(-256 -286)">
+    <path d="M168 132H344" stroke="#f4f5f7" stroke-width="9" stroke-linecap="round" opacity="0.75"/>
+    <path d="M250 132h12L402 440H110Z" fill="#f0b429"/>
+    <g fill="#111318">
+      <path d="M244 440l1-44h22l1 44z"/>
+      <path d="M248.5 364l1-34h13l1 34z"/>
+      <path d="M251.5 302l0.6-24h7.8l0.6 24z"/>
+      <path d="M253.5 254l0.4-16h4.2l0.4 16z"/>
+      <path d="M254.8 222l0.3-11h1.8l0.3 11z"/>
+    </g>
+  </g>
+  </g>
+</svg>

@@ -476,6 +476,93 @@ select.f98{padding:1px}
 .wb .wblock b{font-size:15px}
 .wb .wblock .b98{text-decoration:none;color:#000;display:inline-block}
 @media(max-width:700px){.wb .wblock{grid-template-columns:1fr}.wb .wtool [data-k=home],.wb .wlogo{display:none}}
+/* web browser: info bar and home page */
+.wb .winfo{display:none;align-items:center;gap:8px;padding:3px 4px 3px 8px;background:#ffffe1;border-bottom:1px solid #808080;font-size:12px;color:#000}
+.wb .winfo.on{display:flex}
+.wb .winfo a{color:#000080}
+.wb .winfo button{margin-left:auto;flex:none;width:22px;height:20px;border:0;background:none;font:16px/1 Tahoma,sans-serif;color:#000}
+.wb .wblock.one{grid-template-columns:minmax(0,520px)}
+.wb .whome{position:absolute;inset:2px;overflow:auto;background:#fff;font:13px/1.5 Tahoma,Verdana,sans-serif;color:#000}
+.wb .wh-in{max-width:640px;margin:0 auto;padding:28px 18px 24px}
+.wb .wh-logo{display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;margin-bottom:16px}
+.wb .wh-logo .g,.wb .wh-logo svg{width:32px;height:32px}
+.wb .wh-s{display:flex;gap:6px;margin:0 0 24px}
+.wb .wh-s input{flex:1;min-width:0;height:28px;font-size:14px}
+.wb .wh-s .b98{height:28px}
+.wb .whome h4{margin:0 0 8px;font-size:12px;font-weight:400;color:#555}
+.wb .wh-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-bottom:20px}
+.wb .wh-g button{display:flex;align-items:center;gap:8px;min-width:0;padding:8px;border:0;background:var(--face);box-shadow:var(--raise);text-align:left;font:inherit;color:#000}
+.wb .wh-g button:active{box-shadow:var(--sink)}
+.wb .wh-g button>span{display:flex;flex-direction:column;min-width:0}
+.wb .wh-g small{font-size:11px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb .wh-g i{width:24px;height:24px;flex:none;display:grid;place-items:center;font:700 13px Tahoma,sans-serif;font-style:normal;color:#fff}
+.wb .wh-g .g{width:24px;height:24px}
+.wb .wh-n{margin:0;font-size:12px;color:#555}
+
+/* ShaunPad++ */
+.wb.cp{display:flex;flex-direction:column;overflow:hidden;background:var(--face);color:#000}
+.cp .ctool{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:3px 3px 4px}
+.cp .ctool .b98{min-width:0;padding:0 10px}
+.cp .ctool label{display:flex;align-items:center;gap:4px;margin:0 2px}
+.cp .ctool select{height:23px;max-width:190px}
+.cp .csep{width:2px;height:20px;box-shadow:inset 1px 0 #808080,inset -1px 0 #fff;margin:0 2px}
+.cp .cview{display:none}
+.cp .split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;padding:0 3px 3px}
+.cp .cleft{display:flex;flex-direction:column;min-height:0;min-width:0}
+.cp .ctabs{display:flex;align-items:flex-end;gap:2px;height:25px;padding:0 2px}
+.cp .ctabs button{height:22px;display:flex;align-items:center;gap:6px;padding:0 12px;border:0;background:#d4d0c8;box-shadow:inset 1px 1px #fff,inset -1px 0 #808080;font:inherit;color:#000}
+.cp .ctabs button.on{height:25px;background:#fff;box-shadow:inset 0 3px #f29d1f,inset 1px 0 #fff,inset -1px 0 #808080}
+.cp .ctabs i{width:8px;height:8px;flex:none}
+.cp .d-html{background:#e34c26}.cp .d-css{background:#2965f1}.cp .d-js{background:#d6b500}
+.cp .ed{flex:1;min-height:0;display:flex;background:#fff;box-shadow:var(--sink);padding:2px;overflow:hidden}
+.cp .gut,.cp .area pre,.cp .area textarea{font:13px/18px Consolas,"Lucida Console","Courier New",monospace;tab-size:2}
+.cp .gut{flex:none;width:42px;padding:4px 6px 4px 0;text-align:right;white-space:pre;overflow:hidden;background:#e8e8e8;color:#808080;border-right:1px solid #c0c0c0;user-select:none}
+.cp .area{position:relative;flex:1;min-width:0}
+.cp .area pre,.cp .area textarea{position:absolute;inset:0;margin:0;padding:4px 8px;border:0;outline:0;white-space:pre;overflow:auto;word-wrap:normal}
+.cp .area pre{pointer-events:none;color:#000;background:#fff;scrollbar-width:none}
+.cp .area pre::-webkit-scrollbar{display:none}
+.cp .area textarea{z-index:1;resize:none;background:transparent;color:transparent;caret-color:#000;-webkit-text-fill-color:transparent;user-select:text;-webkit-user-select:text}
+.cp .area textarea::selection{background:rgba(0,90,200,.28)}
+.cp .k-tag{color:#0000c8}.cp .k-att{color:#c00000}.cp .k-val{color:#8000b0}.cp .k-com{color:#008000}.cp .k-kw{color:#0000c8}.cp .k-str{color:#8a6d00}.cp .k-num{color:#e05a00}.cp .k-fn{color:#7a3e00}.cp .k-prop{color:#005f9e}.cp .k-sel{color:#8000b0}
+.cp .pv{display:flex;flex-direction:column;min-height:0;min-width:0;gap:3px}
+.cp .pbar{height:22px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 4px 2px;font-size:12px}
+.cp .pst{color:#c00000}
+.cp .pf{position:relative;flex:1;min-height:0;background:#fff;box-shadow:var(--sink)}
+.cp .pf iframe{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);border:0;background:#fff}
+.cp .con{flex:none;height:84px;overflow:auto;padding:3px 6px;background:#000;color:#c0c0c0;font:12px/1.45 Consolas,"Lucida Console",monospace;box-shadow:var(--sink);white-space:pre-wrap;word-break:break-word}
+.cp .con:empty::before{content:"Console: console.log output and errors show up here.";color:#808080}
+.cp .con .e{color:#ff6b6b}.cp .con .w{color:#ffd75e}
+@media(max-width:700px){.cp .split{grid-template-columns:minmax(0,1fr)}.cp .pv{display:none}.cp.showpv .pv{display:flex}.cp.showpv .cleft{display:none}.cp .cview{display:inline-flex}.cp .ctool [data-a=tab],.cp .csep{display:none}}
+@media(pointer:coarse){.cp .gut,.cp .area pre,.cp .area textarea{font-size:16px;line-height:22px}}
+
+/* Welcome */
+.wel{display:flex;max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px)}
+.wl-side{width:136px;flex:none;display:flex;flex-direction:column;gap:2px;padding:14px 12px;background:linear-gradient(180deg,#000080,#1084d0);color:#fff}
+.wl-side small{font-size:12px}
+.wl-side span{font-size:22px;font-weight:700;line-height:1.1}
+.wl-side span b{color:#ffff80}
+.wl-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;padding:10px 12px 12px;overflow:auto}
+.wl-h{margin:0;font-weight:700}
+.wl-list{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.wl-list button{display:flex;align-items:flex-start;gap:8px;padding:6px;border:0;background:none;text-align:left;font:inherit;color:#000}
+.wl-list button:hover,.wl-list button:focus-visible{background:#000080;color:#fff;outline:none}
+.wl-list button:hover small,.wl-list button:focus-visible small{color:#dfe6ff}
+.wl-list .g{width:32px;height:32px}
+.wl-list button>span{display:flex;flex-direction:column;min-width:0}
+.wl-list small{font-size:11px;line-height:1.35;color:#444}
+.wl-egg{margin:0;padding:6px 10px 8px;border:0;box-shadow:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #808080,inset 2px 2px #fff}
+.wl-egg legend{display:flex;align-items:center;gap:4px;padding:0 3px}
+.wl-egg legend .g{width:16px;height:16px}
+.wl-egg p{margin:0;font-size:12px}
+.wl-egg.found{background:#ffffe1}
+.wl-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.wl-foot label{display:flex;align-items:center;gap:6px}
+.wl-foot span{display:flex;gap:6px}
+@media(max-width:700px){.wl-side{display:none}.wl-list{grid-template-columns:1fr}}
+.ico[data-id="code"] span{white-space:nowrap;margin:0 -8px}
+.ico.dance{animation:dance .5s steps(4) 3}
+@keyframes dance{50%{transform:translateY(-10px) rotate(-6deg)}}
+#confetti{position:absolute;inset:0;z-index:9850;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -540,7 +627,7 @@ select.f98{padding:1px}
     <div id="tasks"></div>
     <div id="tray">
       <button id="snd" title="Sound: off" aria-label="Sound off" aria-pressed="false"></button>
-      <button id="gbtn" title="Show the guide" aria-label="Show the guide"></button>
+      <button id="gbtn" title="What can I do here?" aria-label="What can I do here?"></button>
       <div id="clock" title="Durban (SAST)"><span id="ct">--:--</span><span id="cd" hidden></span></div>
     </div>
   </div>
@@ -703,6 +790,8 @@ How I work
 Open to senior engineering, product design and founding-team roles.
 `;
 
+G.pad=px(`<path d="M6.5 2.5h14l5 5v22h-19z" fill="#fff" stroke="#000"/><path d="M20.5 2.5v5h5" fill="#c0c0c0" stroke="#000"/><path d="M12.5 12.5l-3.5 3.5 3.5 3.5M19.5 12.5l3.5 3.5-3.5 3.5" fill="none" stroke="#000080" stroke-width="1.6"/><path d="M17.5 11l-3 10" stroke="#c01818" stroke-width="1.6"/><rect x="9" y="24" width="14" height="2" fill="#f29d1f"/>`);
+G.egg=px(`<ellipse cx="16" cy="17.5" rx="8.5" ry="11" fill="#fff6d5" stroke="#000"/><path d="M8 15.5l3-2 2.5 2 2.5-2 2.5 2 2.5-2 3 2" fill="none" stroke="#c01818" stroke-width="1.5"/><path d="M8.5 21l2.5 1.5 2.5-1.5 2.5 1.5 2.5-1.5 2.5 1.5 2.5-1.5" fill="none" stroke="#000080" stroke-width="1.5"/>`);
 const APPS={
   projects:{t:"Projects",i:G.folder,w:780,h:540,r:explorer,st:P.length+" object(s)"},
   photos:{t:"Photos",i:G.photos,w:880,h:580,r:photos},
@@ -711,10 +800,12 @@ const APPS={
   stack:{t:"Stack",i:G.stack,w:780,h:540,r:stack},
   contact:{t:"Contact",i:G.contact,w:460,h:430,r:contact},
   bugs:{t:"Bug Squash",i:G.bug,w:470,h:440,r:(b,w)=>bugs(b,w),st:"Press New game"},
-  web:{t:"Web Browser",i:G.web,w:980,h:660,r:(b,w)=>web(b,w),st:"Done",st2:"Internet"}
+  web:{t:"Web Browser",i:G.web,w:980,h:660,r:(b,w)=>web(b,w),st:"Done",st2:"Internet"},
+  code:{t:"ShaunPad++",i:G.pad,w:1040,h:640,r:(b,w)=>pad(b,w)},
+  welcome:{t:"Welcome",i:G.logo,w:600,dlg:1,r:(b,w)=>welcome(b,w)}
 };
 P.forEach(p=>APPS[p.id]={t:p.full||p.name,i:p.icon,w:800,h:600,r:b=>project(b,p),st:"Done",st2:p.host});
-const DESK=["roadquest","agents","callcash","givvy","keptinprint","web","projects","photos","terminal","about","stack","contact","classic"];
+const DESK=["roadquest","agents","callcash","givvy","keptinprint","web","code","projects","photos","terminal","about","stack","contact","classic"];
 
 function project(b,p){
   b.innerHTML=`<div class="addr"><span class="u"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>${esc(p.host)}</span>${p.url?EMBED[p.id]?`<button class="btn" data-web="${p.id}">View live</button><a class="btn" href="${p.url}" target="_blank" rel="noopener">New tab</a>`:`<a class="btn" href="${p.url}" target="_blank" rel="noopener">Open live site</a>`:`<span class="btn off" title="Customer platform, invite-only">Invite-only</span>`}</div>
@@ -725,46 +816,378 @@ function project(b,p){
   <div class="chips">${p.stack.split(",").map(chip).join("")}</div></div>`;
   b.querySelector("[data-web]")?.addEventListener("click",()=>openWeb(p.id));
 }
-/* ---- Web Browser: the live sites, framed where the site allows it.
-   Checked 9 Dec 2026: Road Quest, callCash and Givvy send no frame headers; Kept In Print
-   sends X-Frame-Options: DENY (worth keeping), and the agent platform is invite-only. */
+/* ---- Web Browser: any site that allows framing, plus Shaun's own.
+   Checked 9 Dec 2026: Road Quest, callCash and Givvy send no frame headers, so they load live.
+   Kept In Print sends X-Frame-Options: DENY, so it shows the copy in sites/ (tools/snapshot.mjs).
+   If a live site doesn't answer, its saved copy loads instead. */
 const EMBED={roadquest:1,callcash:1,givvy:1};
+const COPY={roadquest:1,callcash:1,keptinprint:1},COPY_DATE="9 Dec 2026";
+const NOFRAME=/(^|\.)(youtube\.com|x\.com|twitter\.com|facebook\.com|instagram\.com|linkedin\.com|github\.com|reddit\.com|bing\.com|duckduckgo\.com|chatgpt\.com|openai\.com|amazon\.com|netflix\.com|tiktok\.com|whatsapp\.com|keptinprint\.co\.za)$/i;
+const QUICK=[["Google","https://www.google.com/webhp?igu=1","G","#2f6fd0","google.com"],["Wikipedia","https://en.m.wikipedia.org/wiki/Main_Page","W","#3a3a3a","wikipedia.org"],["Map of Durban","https://www.openstreetmap.org/export/embed.html?bbox=30.98%2C-29.90%2C31.08%2C-29.82&layer=mapnik","M","#2e8b2e","openstreetmap.org"]];
+const gsearch=v=>({u:"https://www.google.com/search?igu=1&q="+encodeURIComponent(v)});
+function webTarget(v){
+  v=String(v||"").trim();if(!v)return null;
+  const low=v.toLowerCase().replace(/^https?:\/\//,"").replace(/\/$/,"");
+  if(low==="about:home"||low==="home")return{home:1};
+  const p=P.find(x=>x.host===low||x.id===low||x.name.toLowerCase()===low);if(p)return{p:p.id};
+  let u=null;
+  if(/^https?:\/\//i.test(v))u=v;
+  else if(!/\s/.test(v)&&/^[\w-]+(\.[\w-]+)+(:\d+)?([\/?#].*)?$/.test(v))u="https://"+v;
+  if(!u)return gsearch(v);
+  try{const x=new URL(u);
+    // Google only allows framing with igu=1; YouTube only from /embed
+    if(/(^|\.)google\.[a-z.]+$/.test(x.hostname)&&!x.searchParams.has("igu")){x.searchParams.set("igu","1");if(x.pathname==="/")x.pathname="/webhp"}
+    if(/(^|\.)youtube\.com$/.test(x.hostname)&&x.searchParams.get("v"))return{u:"https://www.youtube.com/embed/"+encodeURIComponent(x.searchParams.get("v"))};
+    if(x.hostname==="youtu.be")return{u:"https://www.youtube.com/embed"+x.pathname};
+    return{u:x.href}}catch(_){return gsearch(v)}
+}
 function web(b,w){
   b.classList.add("web");
   b.innerHTML=`<div class="wtool"><button class="b98" data-k="back" disabled>&larr; Back</button><button class="b98" data-k="fwd" disabled>Forward &rarr;</button><button class="b98" data-k="re">Refresh</button><button class="b98" data-k="home">Home</button><span class="wlogo">${G.web}</span></div>
-  <div class="addr"><input class="f98 wurl" aria-label="Address" spellcheck="false" autocomplete="off"><button class="b98" data-k="go">Go</button></div>
+  <div class="addr"><input class="f98 wurl" aria-label="Address, or words to search Google" placeholder="Search Google or type a web address" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url"><button class="b98" data-k="go">Go</button></div>
   <div class="wlinks"><span>Links</span>${P.map(p=>`<button data-s="${p.id}">${p.icon}<span>${esc(p.name)}</span></button>`).join("")}</div>
+  <div class="winfo" role="status"><span class="wi-t"></span><button data-k="hideinfo" aria-label="Hide this message" title="Hide">&times;</button></div>
   <div class="wpage"></div>`;
-  const page=b.querySelector(".wpage"),url=b.querySelector(".wurl"),hist=[],fw=[];let cur=null;
-  const show=(id,push=true)=>{const p=P.find(x=>x.id===id);if(!p)return;
-    if(push&&cur&&cur!==id){hist.push(cur);fw.length=0}cur=id;
-    url.value=p.url||"https://"+p.host;
-    b.querySelectorAll(".wlinks button").forEach(x=>x.classList.toggle("on",x.dataset.s===id));
-    APPS.web.t=p.name+" - Web Browser";w.el.querySelector(".tb .t").textContent=APPS.web.t;w.el.setAttribute("aria-label",APPS.web.t);tasks();
-    if(EMBED[id]&&p.url){
-      page.innerHTML=`<iframe src="${p.url}" title="${esc(p.name)}, live" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock" allow="fullscreen; gamepad; accelerometer; gyroscope" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="wload"><span></span>Opening ${esc(p.host)}...</div>`;
-      w.status("Opening page "+p.url+"...","Internet");
-      page.querySelector("iframe").onload=()=>{w.status("Done","Internet");page.querySelector(".wload")?.remove()}}
-    else{
-      page.innerHTML=`<div class="wblock"><img src="${p.img}" alt="${esc(p.name)} screenshot"><div><b>${esc(p.name)} can't be shown inside another page.</b><p>${p.url?"The site tells browsers not to put it in a frame. That's a security setting worth keeping, so here's a screenshot instead.":"It's a customer platform and invite-only, so here's a screenshot instead."}</p><p>${p.url?`<a class="b98" href="${p.url}" target="_blank" rel="noopener">Open in a new tab</a> `:""}<button class="b98" data-o="${p.id}">Read about it</button></p></div></div>`;
-      w.status("Done","Internet");page.querySelector("[data-o]").onclick=()=>open(p.id)}
-    b.querySelector('[data-k="back"]').disabled=!hist.length;b.querySelector('[data-k="fwd"]').disabled=!fw.length};
-  const go=()=>{const v=url.value.trim().toLowerCase().replace(/^https?:\/\//,"").replace(/\/.*$/,"");
-    const p=P.find(x=>x.host===v||x.id===v||x.name.toLowerCase()===v);
-    if(p)show(p.id);else if(/^[\w-]+(\.[\w-]+)+$/.test(v)){window.open("https://"+v,"_blank","noopener");w.status("Opened "+v+" in a new tab","Internet")}
-    else w.status("Try one of the Links above","Internet")};
-  b.addEventListener("click",e=>{const s=e.target.closest("[data-s]");if(s){show(s.dataset.s);return}
+  const page=b.querySelector(".wpage"),url=b.querySelector(".wurl"),info=b.querySelector(".winfo"),hist=[],fw=[];let cur=null,probe=0;
+  const title=t=>{APPS.web.t=t+" - Web Browser";w.el.querySelector(".tb .t").textContent=APPS.web.t;w.el.setAttribute("aria-label",APPS.web.t);tasks()};
+  const note=h=>{info.querySelector(".wi-t").innerHTML=h||"";info.classList.toggle("on",!!h)};
+  const newTab=(u,t="open it in a new tab")=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
+  const frame=(src,label)=>{
+    page.innerHTML=`<iframe src="${esc(src)}" title="${esc(label)}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-pointer-lock" allow="fullscreen; gamepad; accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="wload"><span></span>Opening ${esc(label)}...</div>`;
+    w.status("Opening page "+src+"...","Internet");
+    page.querySelector("iframe").onload=()=>{w.status("Done","Internet");page.querySelector(".wload")?.remove()}};
+  const block=(p,down)=>{
+    page.innerHTML=`<div class="wblock"><img src="${p.img}" alt="${esc(p.name)} screenshot"><div><b>${esc(p.name)} ${down?"didn't answer just now.":"can't be shown here."}</b><p>${down?"Here's a screenshot while it comes back.":"It's a customer platform and invite-only, so here's a screenshot instead."}</p><p>${p.url?`<a class="b98" href="${p.url}" target="_blank" rel="noopener">Open in a new tab</a> `:""}<button class="b98" data-o="${p.id}">Read about it</button></p></div></div>`;
+    w.status("Done","Internet");page.querySelector("[data-o]").onclick=()=>open(p.id)};
+  const home=()=>{
+    page.innerHTML=`<div class="whome"><div class="wh-in"><div class="wh-logo">${G.web}<span>Shaun<b>OS</b> Web</span></div>
+    <form class="wh-s" role="search"><input class="f98" placeholder="Search Google or type a web address" aria-label="Search Google or type a web address" autocomplete="off" spellcheck="false" autocapitalize="off"><button class="b98 def">Search</button></form>
+    <h4>Around the web</h4><div class="wh-g">${QUICK.map(([n,u,l,c,h])=>`<button data-u="${esc(u)}"><i style="background:${c}">${l}</i><span>${n}<small>${h}</small></span></button>`).join("")}</div>
+    <h4>Built by Shaun</h4><div class="wh-g">${P.map(p=>`<button data-s="${p.id}">${p.icon}<span>${esc(p.name)}<small>${esc(p.host)}</small></span></button>`).join("")}</div>
+    <p class="wh-n">Sites that allow it open right here. The big ones that don't, like YouTube, GitHub, LinkedIn and most banks, get a button that opens them in a new tab.</p></div></div>`;
+    const f=page.querySelector("form");f.onsubmit=ev=>{ev.preventDefault();nav(webTarget(f.querySelector("input").value))};
+    if(!touch)setTimeout(()=>f.querySelector("input").focus({preventScroll:true}),0)};
+  const render=e=>{
+    const my=++probe;note("");
+    b.querySelectorAll(".wlinks button").forEach(x=>x.classList.toggle("on",!!e.p&&x.dataset.s===e.p));
+    if(e.home){url.value="";title("Home");home();w.status("Done","Internet");return}
+    if(e.p){
+      const p=P.find(x=>x.id===e.p);url.value=p.url||"https://"+p.host;title(p.name);
+      if(p.url&&EMBED[p.id]){
+        frame(p.url,p.host);
+        // if the live site doesn't answer, fall back to the saved copy (or a screenshot)
+        const ac=new AbortController(),t=setTimeout(()=>ac.abort(),8000);
+        fetch(p.url,{mode:"no-cors",cache:"no-store",signal:ac.signal}).then(()=>clearTimeout(t),()=>{clearTimeout(t);if(my!==probe)return;
+          if(COPY[p.id]){frame(`sites/${p.id}/index.html`,p.name+", saved copy");note(`${esc(p.host)} didn't answer, so this is the copy saved on ${COPY_DATE}. Links go to the live site.`)}
+          else block(p,true)});
+      }
+      else if(p.url&&COPY[p.id]){frame(`sites/${p.id}/index.html`,p.name);note(`${esc(p.name)} doesn't let other pages frame it, so this is the copy saved on ${COPY_DATE}. Buttons go to the live site, or ${newTab(p.url)}.`)}
+      else block(p,false);
+      return;
+    }
+    let x;try{x=new URL(e.u)}catch(_){return}
+    const shown=e.u.replace(/([?&])igu=1(&|$)/,"$1").replace(/[?&]$/,"");
+    url.value=shown;title(x.hostname.replace(/^www\./,""));
+    if(NOFRAME.test(x.hostname)&&!x.pathname.startsWith("/embed")){
+      page.innerHTML=`<div class="wblock one"><div><b>${esc(x.hostname)} won't open inside another page.</b><p>Big sites like YouTube, GitHub and LinkedIn tell browsers not to put them in a frame. It protects their users from clickjacking, so it's a good rule. Your own browser can open it normally.</p><p><a class="b98" href="${esc(shown)}" target="_blank" rel="noopener">Open in a new tab</a> <button class="b98" data-k="home">Back to Home</button></p></div></div>`;
+      w.status("Done","Internet");return}
+    frame(e.u,x.hostname);
+    note(`Some sites refuse to open inside another page. If this one stays blank, ${newTab(shown)}.`);
+  };
+  const same=(a,c)=>JSON.stringify(a)===JSON.stringify(c);
+  const upd=()=>{b.querySelector('[data-k="back"]').disabled=!hist.length;b.querySelector('[data-k="fwd"]').disabled=!fw.length};
+  const nav=(e,push=true)=>{if(!e)return;if(push&&cur&&!same(cur,e)){hist.push(cur);fw.length=0}cur=e;render(e);upd()};
+  b.addEventListener("click",e=>{
+    const s=e.target.closest("[data-s]");if(s){nav({p:s.dataset.s});return}
+    const u=e.target.closest("[data-u]");if(u){nav({u:u.dataset.u});return}
     const k=e.target.closest("[data-k]")?.dataset.k;
-    if(k==="back"&&hist.length){fw.push(cur);show(hist.pop(),false)}
-    else if(k==="fwd"&&fw.length){hist.push(cur);show(fw.pop(),false)}
-    else if(k==="re"){const c=cur;cur=null;show(c,false)}
-    else if(k==="home")show("roadquest");
-    else if(k==="go")go()});
-  url.addEventListener("keydown",e=>{if(e.key==="Enter")go()});
-  w.nav=show;show(window.__web||"roadquest");window.__web=null;
-  w.onClose=()=>{APPS.web.t="Web Browser"};
+    if(k==="back"&&hist.length){fw.push(cur);cur=hist.pop();render(cur);upd()}
+    else if(k==="fwd"&&fw.length){hist.push(cur);cur=fw.pop();render(cur);upd()}
+    else if(k==="re"&&cur)render(cur);
+    else if(k==="home")nav({home:1});
+    else if(k==="go")nav(webTarget(url.value));
+    else if(k==="hideinfo")note("")});
+  url.addEventListener("keydown",e=>{if(e.key==="Enter")nav(webTarget(url.value))});
+  url.addEventListener("focus",()=>url.select());
+  w.nav=x=>nav(typeof x==="string"?{p:x}:x);
+  nav(window.__web?{p:window.__web}:{home:1});window.__web=null;
+  w.onClose=()=>{APPS.web.t="Web Browser";probe++};
 }
-function openWeb(id){if(wins.web){wins.web.min?restore("web"):focus("web");wins.web.nav(id)}else{window.__web=id;open("web")}}
+function openWeb(id){if(wins.web){wins.web.min?restore("web"):focus("web");wins.web.nav(id)}else{window.__web=typeof id==="string"?id:null;open("web");if(typeof id!=="string"&&wins.web)wins.web.nav(id)}}
+
+/* ---- ShaunPad++: a code editor for HTML, CSS and JavaScript with a live preview ---- */
+const hE=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function hlRun(s,re,cls){let o="",i=0,m;re.lastIndex=0;
+  while((m=re.exec(s))){o+=hE(s.slice(i,m.index));let k=-1;for(let j=1;j<m.length;j++)if(m[j]!==undefined){k=j;break}
+    o+=k>0&&cls[k-1]?`<span class="k-${cls[k-1]}">${hE(m[0])}</span>`:hE(m[0]);i=m.index+m[0].length;if(!m[0].length)re.lastIndex++}
+  return o+hE(s.slice(i))}
+const RJS=/(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|`(?:\\[\s\S]|[^`\\])*`?)|\b(const|let|var|function|return|if|else|for|while|do|of|in|new|class|extends|import|export|from|async|await|try|catch|finally|throw|switch|case|break|continue|default|typeof|instanceof|this|null|undefined|true|false)\b|\b(\d+(?:\.\d+)?)\b|([A-Za-z_$][\w$]*)(?=\s*\()/g,JSC=["com","str","kw","num","fn"];
+const RCSS=/(\/\*[\s\S]*?(?:\*\/|$))|("[^"\n]*"?|'[^'\n]*'?)|(@[\w-]+)|([\w-]+)(?=\s*:(?!:)[^{};]*(?:;|\}|$))|(#[0-9a-fA-F]{3,8}\b|-?\d*\.?\d+(?:px|em|rem|%|vh|vw|s|ms|deg|fr)?\b)|([^{}\s;@][^{};]*?)(?=\s*\{)/g,CSSC=["com","str","kw","prop","num","sel"];
+const RHT=/<!-{2}[\s\S]*?(?:-{2}>|$)|<!doctype[^>]*>?|<(script|style)\b[^>]*>([\s\S]*?)(?=<\/\1\s*>|$)|<\/?[a-zA-Z][\w-]*[^>]*>?/gi;
+const RAT=/([^\s=<>"'\/]+)(?=\s*=)|("[^"]*"?|'[^']*'?)/g;
+function hTag(t){const m=t.match(/^(<\/?[\w-]+)([\s\S]*?)(\/?>)?$/);if(!m)return hE(t);
+  return`<span class="k-tag">${hE(m[1])}</span>${hlRun(m[2],RAT,["att","val"])}${m[3]?`<span class="k-tag">${hE(m[3])}</span>`:""}`}
+function hlHTML(s){let o="",i=0,m;RHT.lastIndex=0;
+  while((m=RHT.exec(s))){o+=hE(s.slice(i,m.index));const x=m[0];
+    if(x.startsWith("<!-"))o+=`<span class="k-com">${hE(x)}</span>`;
+    else if(x[1]==="!")o+=`<span class="k-kw">${hE(x)}</span>`;
+    else if(m[1]){const body=m[2]||"";o+=hTag(x.slice(0,x.length-body.length))+(m[1].toLowerCase()==="style"?hlRun(body,RCSS,CSSC):hlRun(body,RJS,JSC))}
+    else o+=hTag(x);
+    i=m.index+x.length}
+  return o+hE(s.slice(i))}
+const hlCSS=s=>hlRun(s,RCSS,CSSC),hlJS=s=>hlRun(s,RJS,JSC);
+// the preview reports console output and errors back to the editor
+const PAD_BRIDGE="<scr"+"ipt>(function(){function s(t,a){try{parent.postMessage({sp:1,t:t,m:Array.prototype.map.call(a,function(x){if(x instanceof Error)return x.message;if(x&&typeof x==='object'){try{return JSON.stringify(x)}catch(e){}}return String(x)}).join(' ')},'*')}catch(e){}}['log','info','warn','error'].forEach(function(k){var o=console[k];console[k]=function(){s(k,arguments);return o.apply(console,arguments)}});addEventListener('error',function(e){try{parent.postMessage({sp:1,t:'error',m:e.message,ln:e.lineno||0},'*')}catch(x){}});addEventListener('unhandledrejection',function(e){s('error',['Unhandled promise: '+(e.reason&&e.reason.message||e.reason)])})})()</scr"+"ipt>";
+function buildDoc(S,plain){
+  let h=S.html;const head=(plain?"":PAD_BRIDGE)+"<style>\n"+S.css+"\n</style>",js="<scr"+"ipt>\n"+S.js.replace(/<\/script/gi,"<\\/script")+"\n</scr"+"ipt>";
+  h=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,m=>m+head):/<html[^>]*>/i.test(h)?h.replace(/<html[^>]*>/i,m=>m+"<head>"+head+"</head>"):head+h;
+  h=/<\/body>/i.test(h)?h.replace(/<\/body>/i,()=>js+"</body>"):h+js;
+  if(!plain)buildDoc.off=(h.slice(0,h.lastIndexOf(js)).match(/\n/g)||[]).length+1;return h}
+const PAD_T={
+hello:{n:"Hello, world",html:`<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>My page</title>
+</head>
+<body>
+  <main>
+    <h1>Hello, world</h1>
+    <p>Edit the HTML, CSS and JS tabs. The preview updates as you type.</p>
+    <button id="btn">Clicked 0 times</button>
+  </main>
+</body>
+</html>`,css:`body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: system-ui, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+h1 {
+  letter-spacing: -0.02em;
+}
+
+button {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #38bdf8;
+  color: #0f172a;
+  font: inherit;
+  cursor: pointer;
+}`,js:`const btn = document.getElementById("btn");
+let n = 0;
+
+btn.addEventListener("click", () => {
+  n++;
+  btn.textContent = "Clicked " + n + (n === 1 ? " time" : " times");
+  console.log("click", n);
+});`},
+balls:{n:"Bouncing balls (canvas)",html:`<canvas id="c"></canvas>`,css:`html, body {
+  margin: 0;
+  height: 100%;
+  background: #111;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}`,js:`const c = document.getElementById("c");
+const g = c.getContext("2d");
+const balls = Array.from({ length: 24 }, () => ({
+  x: 40 + Math.random() * 200,
+  y: 40 + Math.random() * 120,
+  vx: (Math.random() - 0.5) * 6,
+  vy: (Math.random() - 0.5) * 6,
+  r: 6 + Math.random() * 14,
+  hue: Math.random() * 360
+}));
+
+function frame() {
+  c.width = innerWidth;
+  c.height = innerHeight;
+  for (const b of balls) {
+    b.x += b.vx;
+    b.y += b.vy;
+    if (b.x < b.r || b.x > c.width - b.r) b.vx *= -1;
+    if (b.y < b.r || b.y > c.height - b.r) b.vy *= -1;
+    g.fillStyle = "hsl(" + b.hue + " 80% 60%)";
+    g.beginPath();
+    g.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+    g.fill();
+  }
+  requestAnimationFrame(frame);
+}
+frame();`},
+todo:{n:"To-do list",html:`<main>
+  <h1>To do</h1>
+  <form id="f">
+    <input id="t" placeholder="Add a task" autocomplete="off">
+    <button>Add</button>
+  </form>
+  <ul id="list"></ul>
+</main>`,css:`body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #fafaf9;
+  color: #1c1917;
+}
+
+main {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+form {
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #d6d3d1;
+  border-radius: 6px;
+  font: inherit;
+}
+
+button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: #1c1917;
+  color: #fff;
+  font: inherit;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding: 8px 0;
+  border-bottom: 1px solid #e7e5e4;
+  cursor: pointer;
+}
+
+li.done {
+  color: #a8a29e;
+  text-decoration: line-through;
+}`,js:`const list = document.getElementById("list");
+const input = document.getElementById("t");
+
+document.getElementById("f").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!input.value.trim()) return;
+  const li = document.createElement("li");
+  li.textContent = input.value;
+  li.onclick = () => li.classList.toggle("done");
+  list.appendChild(li);
+  input.value = "";
+  console.log("added", li.textContent);
+});`},
+blank:{n:"Blank page",html:`<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Untitled</title>
+</head>
+<body>
+
+</body>
+</html>`,css:"",js:""}
+};
+function pad(b,w){
+  b.classList.add("cp");
+  let S=LS.get("pad",null);
+  if(!S||typeof S.html!=="string"){const t=PAD_T.hello;S={html:t.html,css:t.css,js:t.js,tab:"html",auto:true}}
+  const TABS=[["html","index.html"],["css","style.css"],["js","script.js"]];
+  b.innerHTML=`<div class="ctool"><button class="b98" data-a="run" title="Run (Ctrl+Enter)">&#9654; Run</button><label title="Re-run the preview as you type"><input type="checkbox" class="cauto"${S.auto?" checked":""}> Live preview</label><span class="csep"></span><select class="f98 ctpl" aria-label="Start from a template"><option value="">Start from a template...</option>${Object.entries(PAD_T).map(([k,t])=>`<option value="${k}">${t.n}</option>`).join("")}</select><button class="b98" data-a="save" title="Download your page as one .html file">Save as .html</button><button class="b98" data-a="tab" title="Open the page in its own browser tab">Open in new tab</button><button class="b98 cview" data-a="view">Show preview</button></div>
+  <div class="split"><div class="cleft"><div class="ctabs" role="tablist">${TABS.map(([k,n])=>`<button role="tab" data-t="${k}"><i class="d-${k}"></i>${n}</button>`).join("")}</div>
+  <div class="ed"><div class="gut" aria-hidden="true"></div><div class="area"><pre aria-hidden="true"></pre><textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code"></textarea></div></div></div>
+  <div class="pv"><div class="pbar"><span>Preview</span><span class="pst"></span></div><div class="pf"><iframe sandbox="allow-scripts allow-modals allow-forms" title="Preview of your page"></iframe></div><div class="con" aria-label="Console"></div></div></div>`;
+  const ta=b.querySelector("textarea"),pre=b.querySelector("pre"),gut=b.querySelector(".gut"),fr=b.querySelector("iframe"),con=b.querySelector(".con"),pst=b.querySelector(".pst");
+  const HL={html:hlHTML,css:hlCSS,js:hlJS};let tab=S.tab||"html",runT=0,saveT=0,errs=0;
+  const sync=()=>{pre.scrollTop=ta.scrollTop;pre.scrollLeft=ta.scrollLeft;gut.scrollTop=ta.scrollTop};
+  const paint=()=>{pre.innerHTML=HL[tab](ta.value)+"\n ";const n=ta.value.split("\n").length;let g="";for(let i=1;i<=n;i++)g+=i+"\n";gut.textContent=g+" ";sync()};
+  const pos=()=>{const v=ta.value.slice(0,ta.selectionStart).split("\n");w.status(`${TABS.find(t=>t[0]===tab)[1]}, ${ta.value.split("\n").length} lines`,`Ln ${v.length}, Col ${v[v.length-1].length+1}`)};
+  const save=()=>{S[tab]=ta.value;LS.set("pad",S)};
+  const pick=k=>{S[tab]=ta.value;tab=S.tab=k;ta.value=S[k];
+    b.querySelectorAll(".ctabs button").forEach(x=>{const on=x.dataset.t===k;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});
+    ta.scrollTop=0;ta.setSelectionRange(0,0);paint();pos()};
+  const log=(t,m)=>{const d=document.createElement("div");d.className=t==="error"?"e":t==="warn"?"w":"";d.textContent=(t==="error"?"x ":t==="warn"?"! ":"> ")+m;con.appendChild(d);
+    while(con.childNodes.length>200)con.firstChild.remove();con.scrollTop=con.scrollHeight;if(t==="error"){errs++;pst.textContent=errs+" error"+(errs>1?"s":"")}};
+  const run=()=>{S[tab]=ta.value;con.textContent="";errs=0;pst.textContent="";fr.srcdoc=buildDoc(S)};
+  const onMsg=e=>{if(e.source!==fr.contentWindow||!e.data||!e.data.sp)return;const d=e.data,ln=+d.ln||0,off=buildDoc.off||0;
+    log(d.t,String(d.m).slice(0,500)+(ln?ln>off?" (script.js line "+(ln-off)+")":" (index.html)":""))};
+  addEventListener("message",onMsg);
+  w.onClose=()=>{save();removeEventListener("message",onMsg)};
+  const ins=t=>{if(!document.execCommand("insertText",false,t)){ta.setRangeText(t,ta.selectionStart,ta.selectionEnd,"end");ta.dispatchEvent(new Event("input"))}};
+  ta.addEventListener("input",()=>{paint();pos();clearTimeout(saveT);saveT=setTimeout(save,400);if(S.auto){clearTimeout(runT);runT=setTimeout(run,600)}});
+  ta.addEventListener("scroll",sync);["keyup","click"].forEach(t=>ta.addEventListener(t,pos));
+  ta.addEventListener("keydown",e=>{e.stopPropagation();
+    if(e.key==="Tab"&&!e.shiftKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();ins("  ")}
+    else if(e.key==="F5"||(e.key==="Enter"&&(e.ctrlKey||e.metaKey))){e.preventDefault();run()}
+    else if(e.key==="Enter"&&!e.shiftKey){const s=ta.value.slice(0,ta.selectionStart),line=s.slice(s.lastIndexOf("\n")+1),ind=line.match(/^\s*/)[0],t=line.trimEnd();
+      e.preventDefault();ins("\n"+ind+(/[{(\[]$/.test(t)||(/<[a-z][^>]*>$/i.test(t)&&!/<\/[^>]*>$/.test(t)&&!/<(br|hr|img|input|meta|link)\b/i.test(t))?"  ":""))}
+    else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();toast("Saved in this browser.")}});
+  b.querySelector(".ctabs").addEventListener("click",e=>{const t=e.target.closest("[data-t]");if(t){pick(t.dataset.t);ta.focus({preventScroll:true})}});
+  b.querySelector(".cauto").onchange=e=>{S.auto=e.target.checked;save();if(S.auto)run()};
+  b.querySelector(".ctpl").onchange=e=>{const k=e.target.value;e.target.value="";if(!k)return;
+    msgBox("ShaunPad++",`Replace your HTML, CSS and JS with the "${esc(PAD_T[k].n)}" template?`,"warn",[["Replace",()=>{const t=PAD_T[k];S.html=t.html;S.css=t.css;S.js=t.js;ta.value=S[tab];paint();pos();save();run()}],["Cancel"]])};
+  const file=()=>{S[tab]=ta.value;return URL.createObjectURL(new Blob([buildDoc(S,true)],{type:"text/html"}))};
+  b.querySelector(".ctool").addEventListener("click",e=>{const btn=e.target.closest("[data-a]");if(!btn)return;const a=btn.dataset.a;
+    if(a==="run")run();
+    else if(a==="save"){const u=file(),l=document.createElement("a");l.href=u;l.download="index.html";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);toast("Saved index.html with your CSS and JS inside it.")}
+    else if(a==="tab"){const u=file();window.open(u,"_blank","noopener");setTimeout(()=>URL.revokeObjectURL(u),60000)}
+    else if(a==="view"){const on=b.classList.toggle("showpv");btn.textContent=on?"Show code":"Show preview";if(on)run()}});
+  w.focusIn=()=>{if(!b.classList.contains("showpv"))ta.focus({preventScroll:true})};
+  ta.value=S[tab];pick(tab);run();
+}
+
+/* ---- Welcome: what you can do here, and a hint about the egg ---- */
+function welcome(b,w){
+  const found=LS.get("egg",false);
+  const rows=[["projects",G.folder,"See the work","Five products I designed, built and shipped. Their live sites open right here."],
+    ["web",G.web,"Browse the web","Google, Wikipedia, or any site that allows it, in the Web Browser."],
+    ["code",G.pad,"Build a website","ShaunPad++: write HTML, CSS and JavaScript and watch it run as you type."],
+    ["terminal",G.term,"Use the terminal","A DOS-style prompt. Type help to see what it can do."],
+    ["bugs",G.bug,"Play Bug Squash","Squash the bugs before they ship. You get 30 seconds."],
+    ["disp",G.display,"Make it yours","Change the wallpaper and screensaver. Right-click the desktop for more."],
+    ["contact",G.contact,"Get in touch","Open to senior engineering, product design and founding-team roles."]];
+  b.innerHTML=`<div class="wel"><div class="wl-side"><small>Welcome to</small><span>Shaun<b>OS</b></span></div>
+  <div class="wl-main"><p class="wl-h">What you can do here</p>
+  <div class="wl-list">${rows.map(([id,i,t,d])=>`<button data-o="${id}">${i}<span><b>${t}</b><small>${d}</small></span></button>`).join("")}</div>
+  <fieldset class="wl-egg${found?" found":""}"><legend>${G.egg} Easter egg</legend><p>${found?"You found it. Most people never go looking. Tell me on LinkedIn that you found the egg.":"There's an easter egg hidden on this desktop, and no menu leads to it. Here's a hint: I throw things away, but not everything I throw away is rubbish."}</p></fieldset>
+  <div class="wl-foot"><label><input type="checkbox" class="wl-show"${LS.get("welcome",false)?" checked":""}> Show this every time ShaunOS starts</label><span><button class="b98" data-k="tour">Take the tour</button><button class="b98 def" data-k="ok" autofocus>Close</button></span></div></div></div>`;
+  b.querySelector(".wl-show").onchange=e=>LS.set("welcome",e.target.checked);
+  b.addEventListener("click",e=>{const o=e.target.closest("[data-o]");if(o){close("welcome");o.dataset.o==="web"?openWeb({home:1}):open(o.dataset.o);return}
+    const k=e.target.closest("[data-k]")?.dataset.k;if(k==="ok")close("welcome");if(k==="tour"){close("welcome");startGuide()}});
+  // centre on its real height once it is laid out
+  requestAnimationFrame(()=>{if(!w.el.isConnected)return;w.el.style.top=Math.max(4,(vh()-w.el.offsetHeight)/2)+"px"});
+}
+
+/* ---- the easter egg: the file in the Recycle Bin, or the Konami code ---- */
+function egg(){
+  LS.set("egg",true);
+  if(SND)tone([[523.3,0,.18,"square",.05],[659.3,.12,.18,"square",.05],[784,.24,.18,"square",.05],[1046.5,.36,.6,"square",.05]]);
+  if(!still){
+    $$(".ico").forEach((x,i)=>{x.classList.remove("dance");void x.offsetWidth;x.style.animationDelay=i*45+"ms";x.classList.add("dance")});
+    const c=document.createElement("canvas");c.id="confetti";$("#os").appendChild(c);const g=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+    const C=["#000080","#1084d0","#ff0000","#ffff00","#00a000","#ff00ff","#fff"],B=Array.from({length:160},()=>({x:Math.random()*c.width,y:-Math.random()*c.height*.6,v:2+Math.random()*3,d:(Math.random()-.5)*1.5,s:4+(Math.random()*4|0),c:C[Math.random()*C.length|0]}));
+    const t0=performance.now();(function f(t){g.clearRect(0,0,c.width,c.height);for(const p of B){p.y+=p.v;p.x+=p.d;g.fillStyle=p.c;g.fillRect(p.x|0,p.y|0,p.s,p.s)}
+      if(t-t0<4200)requestAnimationFrame(f);else c.remove()})(t0);
+  }
+  if(wins.welcome){const ww=wins.welcome;welcome(ww.el.querySelector(".wb"),ww)}
+  setTimeout(()=>msgBox("You found it",`<b>Easter egg found.</b><br><br>Most people never go looking. You did, which tells me you poke around until things make sense. I like working with people like that.<br><br>Send me "I found the egg" on LinkedIn.`,"egg",[["Message Shaun",()=>window.open("https://www.linkedin.com/in/khulekani-shaun-mpanza1","_blank","noopener")],["Close"]]),still?0:600);
+}
 function explorer(b){
   b.innerHTML=`<div class="addr"><span class="u" style="color:#17181b">~/projects</span><span class="mute">${P.length} items</span></div>
   <div class="xp">${P.map(p=>`<button data-o="${p.id}" style="--p:${p.c}"><img src="${p.img}" alt=""><b><i></i>${esc(p.full||p.name)}</b><small>${p.tag}</small></button>`).join("")}</div>
@@ -794,7 +1217,7 @@ const FILES={"about.txt":ABOUT,
 "contact.vcf":`BEGIN:VCARD\nVERSION:4.0\nFN:Shaun Madondo\nTITLE:Developer and product designer\nADR:;;;Durban;KwaZulu-Natal;;South Africa\nURL:https://github.com/TheC0deJunkie\nURL:https://www.linkedin.com/in/khulekani-shaun-mpanza1\nEND:VCARD`,
 "stack.json":JSON.stringify(Object.fromEntries(STACK.map(([h,,,l])=>[h,l.split(",").map(s=>NM[s]||s)])),null,2)};
 const CMDS=["help","about","ls","dir","cd","cls","ver","play","cat","open","projects","photos","stack","contact","neofetch","whoami","date","uptime","history","clear","echo","pwd","classic","exit"];
-const TARGETS=[...P.map(p=>p.id),"web","projects","photos","stack","contact","about","terminal"];
+const TARGETS=[...P.map(p=>p.id),"web","code","projects","photos","stack","contact","about","terminal"];
 /* Bug Squash: bugs crawl out of the code, squash them before they ship. 30 seconds. */
 function bugs(b,w){
   b.classList.add("bugs");
@@ -1001,7 +1424,7 @@ function open(id){
   if(small()&&!A_.dlg)toggleMax(id);
   if(small()){w.hist=true;try{history.pushState({sosw:id},"",location.href)}catch(_){}}
   focus(id);
-  const f=el.querySelector("[autofocus]");f&&f.focus();
+  const f=el.querySelector("[autofocus]");f&&f.focus({preventScroll:true});
 }
 function focus(id){
   const w=wins[id];if(!w)return;w.el.style.zIndex=++zTop;
@@ -1056,7 +1479,7 @@ function menubar(w,A_){
   const id=w.id,mb=w.el.querySelector(".mbar");
   const M=[["File",[...(A_.file?A_.file(w):[]),{t:"Close",f:()=>close(id)}]],
     ["View",[{t:"Maximize / Restore",f:()=>toggleMax(id)},{t:"Minimize",f:()=>minimise(id)}]],
-    ["Help",[{t:"Show the guide",f:()=>startGuide()},null,{t:"About ShaunOS",f:()=>open("aboutos")}]]];
+    ["Help",[{t:"What can I do here?",f:()=>open("welcome")},{t:"Show the guide",f:()=>startGuide()},null,{t:"About ShaunOS",f:()=>open("aboutos")}]]];
   mb.innerHTML=M.map(([t],i)=>`<button data-i="${i}" aria-label="${t}" aria-haspopup="menu"><u>${t[0]}</u>${t.slice(1)}</button>`).join("");
   mb.querySelectorAll("button").forEach(b=>b.onclick=e=>{e.stopPropagation();const on=b.classList.contains("on");closeMenus();if(on)return;
     b.classList.add("on");const r=b.getBoundingClientRect();showMenu(mdrop,M[b.dataset.i][1],r.left,r.bottom);mdrop.style.zIndex=zTop+1});
@@ -1081,7 +1504,7 @@ const binId="bin";
 const deskIds=()=>[...DESK,...FILES_U.map(f=>f.id),binId];
 const fileOf=id=>FILES_U.find(f=>f.id===id);
 const iconFor=id=>id==="classic"?G.classic:id===binId?(BIN.length?G.binFull:G.bin):fileOf(id)?G.doc:APPS[id].i;
-const labelFor=id=>{const f=fileOf(id);if(f)return f.name;return id==="web"?"Web Browser":id==="classic"?"Classic site":id==="about"?"about.txt":id===binId?"Recycle Bin":(P.find(p=>p.id===id)||{}).name||APPS[id].t};
+const labelFor=id=>{const f=fileOf(id);if(f)return f.name;return id==="web"?"Web Browser":id==="code"?"ShaunPad⁠+⁠+":id==="classic"?"Classic site":id==="about"?"about.txt":id===binId?"Recycle Bin":(P.find(p=>p.id===id)||{}).name||APPS[id].t};
 const rows=()=>Math.max(1,Math.floor((vh()-6)/CH));
 const cellXY=i=>({x:4+Math.floor(i/rows())*CW,y:4+(i%rows())*CH});
 function freeCell(taken){for(let i=0;i<400;i++){const c=cellXY(i);if(!taken.some(t=>t.x===c.x&&t.y===c.y))return c}return cellXY(0)}
@@ -1195,14 +1618,17 @@ function openFile(id){
 /* ---- Recycle Bin ---- */
 function refreshBin(){renderIcons();const w=wins.binw;if(w)binView(w.el.querySelector(".wb"),w)}
 function binView(b,w){
-  b.innerHTML=BIN.length?`<div class="bin"><div class="lst" style="min-height:120px">${BIN.map((f,i)=>`<button data-i="${i}">${G.doc}<span>${esc(f.name)}</span></button>`).join("")}</div>
-  <div class="row" style="display:flex;gap:6px;margin-top:8px"><button class="b98" id="brs" disabled>Restore</button><button class="b98" id="bem">Empty Recycle Bin</button></div></div>`
-  :`<div class="bin"><p>The Recycle Bin is empty. Files you make with New Text Document land here when you delete them.</p></div>`;
-  w.status(`${BIN.length} object(s)`);
+  b.innerHTML=`<div class="bin"><div class="lst" style="min-height:120px">${BIN.map((f,i)=>`<button data-i="${i}">${G.doc}<span>${esc(f.name)}</span></button>`).join("")}<button data-egg>${G.run}<span>definitely-rubbish.exe</span></button></div>
+  ${BIN.length?"":`<p style="margin:8px 0 0">Text files you make and then delete land here.</p>`}
+  <div class="row" style="display:flex;gap:6px;margin-top:8px"><button class="b98" id="brs" disabled>Restore</button><button class="b98" id="bem"${BIN.length?"":" disabled"}>Empty Recycle Bin</button></div></div>`;
+  w.status(`${BIN.length+1} object(s)`);
   let pick=-1;
-  b.querySelectorAll(".lst button").forEach(x=>x.onclick=()=>{pick=+x.dataset.i;b.querySelectorAll(".lst button").forEach(y=>y.classList.toggle("on",y===x));b.querySelector("#brs").disabled=false});
-  const rs=b.querySelector("#brs");rs&&(rs.onclick=()=>{if(pick<0)return;FILES_U.push(BIN.splice(pick,1)[0]);saveFiles();refreshBin()});
-  const em=b.querySelector("#bem");em&&(em.onclick=()=>msgBox("Confirm Multiple File Delete",`Are you sure you want to delete these ${BIN.length} item(s) for good?`,"warn",[["Yes",()=>{BIN=[];saveFiles();refreshBin()}],["No"]]));
+  b.querySelectorAll(".lst button").forEach(x=>x.onclick=()=>{b.querySelectorAll(".lst button").forEach(y=>y.classList.toggle("on",y===x));
+    if(x.hasAttribute("data-egg")){pick=-1;b.querySelector("#brs").disabled=true;if(touch)egg();return}
+    pick=+x.dataset.i;b.querySelector("#brs").disabled=false});
+  const eg=b.querySelector("[data-egg]");eg.ondblclick=()=>egg();eg.onkeydown=e=>{if(e.key==="Enter")egg()};
+  const rs=b.querySelector("#brs");rs.onclick=()=>{if(pick<0)return;FILES_U.push(BIN.splice(pick,1)[0]);saveFiles();refreshBin()};
+  const em=b.querySelector("#bem");em.onclick=()=>{if(BIN.length)msgBox("Confirm Multiple File Delete",`Are you sure you want to delete these ${BIN.length} item(s) for good?`,"warn",[["Yes",()=>{BIN=[];saveFiles();refreshBin()}],["No"]])};
 }
 
 /* ---- dialogs: Run, Shut Down, Display Properties, Date/Time, About ---- */
@@ -1254,7 +1680,7 @@ APPS.dt={t:"Date/Time Properties",i:G.clock,w:300,dlg:1,r:(b,w)=>{
   b.querySelector("button").onclick=()=>close("dt")}};
 
 /* ---- toast, used for small confirmations ---- */
-let toastT=0;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),2600)}
+let toastT=0;function toast(t,ms=2600){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),ms)}
 
 /* ---- Start menu ---- */
 $("#start").innerHTML=`${G.logo}<span>Start</span>`;
@@ -1270,7 +1696,7 @@ const SFX={boot:()=>tone([[392,0,1.6,"triangle",.09],[523.3,.12,1.5,"triangle",.
   squash:()=>tone([[180,0,.09,"square",.05],[90,.03,.12,"square",.04]])};
 function setSnd(v,quiet){SND=v;LS.set("snd",v);const b=$("#snd");b.innerHTML=v?G.spk:G.mute;b.title="Sound: "+(v?"on":"off");b.setAttribute("aria-label","Sound "+(v?"on":"off"));b.setAttribute("aria-pressed",String(v));if(v&&!quiet)SFX.ding()}
 setSnd(SND,1);$("#snd").onclick=()=>setSnd(!SND);
-const PROG=["roadquest","agents","callcash","givvy","keptinprint",null,"web","projects","photos","stack","contact",null,"terminal","about","bugs"];
+const PROG=["roadquest","agents","callcash","givvy","keptinprint",null,"web","code","projects","photos","stack","contact",null,"terminal","about","bugs",null,"welcome"];
 const item=(id,t)=>`<button role="menuitem" data-id="${id}">${iconFor(id)}<span>${esc(t||APPS[id].t)}</span></button>`;
 function fillProg(){$("#sprog").innerHTML=PROG.map(id=>id?item(id,id==="about"?"Notepad":labelFor(id)):"<hr>").join("");
   $$("#sprog button").forEach(b=>b.onclick=()=>{closeMenus();open(b.dataset.id)})}
@@ -1375,7 +1801,7 @@ function showStep(){
   const sk=$("#gskip");if(sk)sk.onclick=()=>endGuide();
   $("#gnext").focus({preventScroll:true});
 }
-$("#gbtn").onclick=startGuide;
+$("#gbtn").onclick=()=>open("welcome");
 addEventListener("resize",()=>{if(gi>=0)showStep()});
 
 function booted(){postDone();renderIcons();idleReset();SFX.boot();
@@ -1386,10 +1812,11 @@ function booted(){postDone();renderIcons();idleReset();SFX.boot();
     try{localStorage.setItem("os-guided","1")}catch(_){}
     plan.open.forEach((id,i)=>setTimeout(()=>{open(id);if(plan.run&&id==="terminal"&&wins.terminal&&wins.terminal.run)wins.terminal.run(plan.run)},still?0:200+i*280));
     if(plan.steps&&!small())setTimeout(()=>startGuide(plan.steps),still?0:700+plan.open.length*280);
+    setTimeout(()=>toast("New here? The ? button in the taskbar shows everything you can do, and there's an easter egg to find.",7000),still?0:(plan.steps&&!small()?9000:1500));
     return;
   }
   let seen=false;try{seen=localStorage.getItem("os-guided")==="1"}catch(_){}
-  if(!seen)setTimeout(startGuide,still?0:250);
+  if(!seen||LS.get("welcome",false)){try{localStorage.setItem("os-guided","1")}catch(_){}setTimeout(()=>open("welcome"),still?0:250)}
   else $('.ico[data-id="roadquest"]').focus({preventScroll:true});
 }
 
@@ -1404,6 +1831,10 @@ addEventListener("keydown",e=>{
   if(e.ctrlKey&&e.altKey&&e.key.toLowerCase()==="t"){e.preventDefault();open("terminal");return}
   if(e.key==="Escape"){if(gi>=0)endGuide();else if($(".menu.on"))closeMenus();else{const t=topWin();if(t&&APPS[t.id].dlg)close(t.id)}return}
 });
+
+/* the Konami code is the other way to the egg */
+{const K=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];let ki=0;
+addEventListener("keydown",e=>{if(inScene)return;const k=e.key.length===1?e.key.toLowerCase():e.key;ki=k===K[ki]?ki+1:k===K[0]?1:0;if(ki===K.length){ki=0;egg()}})}
 
 /* ---- go ---- */
 if(location.hash==="#desktop"){inScene=false;scene.classList.add("gone");const os=$("#os");os.classList.add("on","vis");booted()}
