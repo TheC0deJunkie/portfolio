@@ -1388,7 +1388,7 @@ let FILES_U=LS.get("files",[]),BIN=LS.get("bin",[]),IPOS=LS.get("ipos",{}),DISP=
 const saveFiles=()=>{LS.set("files",FILES_U);LS.set("bin",BIN)};
 
 /* ---- window manager ---- */
-const wins={},layer=$("#wins");let zTop=10,cascade=0;
+const wins={},layer=$("#wins");let zTop=10,cascade=0,reuseHist=0;
 const small=()=>innerWidth<700;
 let TB=30;const vw=()=>innerWidth,vh=()=>innerHeight-TB;
 const fitTB=()=>{const h=$("#tbar").offsetHeight;if(h){TB=h;Object.values(wins).forEach(o=>{if(o.max)o.el.style.height=`calc(100% - ${TB}px)`})}};
@@ -1453,7 +1453,8 @@ function open(id){
     const end=()=>{h.removeEventListener("pointermove",mv);h.removeEventListener("pointerup",end)};
     h.addEventListener("pointermove",mv);h.addEventListener("pointerup",end)}));
   if(small()&&!A_.dlg)toggleMax(id);
-  if(small()){w.hist=true;try{history.pushState({sosw:id},"",location.href)}catch(_){}}
+  // a window Shaun swaps in on a phone takes over the closed one's history entry, so Back still matches what you see
+  if(small()){w.hist=true;try{if(reuseHist){reuseHist=0;history.replaceState({sosw:id},"",location.href)}else history.pushState({sosw:id},"",location.href)}catch(_){}}
   focus(id);
   const f=el.querySelector("[autofocus]");f&&f.focus({preventScroll:true});
   shOpened(id);
@@ -1476,7 +1477,7 @@ function minimise(id){const w=wins[id];if(!w)return;const a=w.el.querySelector("
   const t=topWin();t?focus(t.id):tasks();zoom(a,taskRect(id))}
 function restore(id){const w=wins[id];if(!w)return;const b=taskRect(id);w.min=false;w.el.hidden=false;const a=w.el.querySelector(".tb").getBoundingClientRect();w.el.hidden=true;
   zoom(b,a,()=>{w.el.hidden=false;focus(id)})}
-function close(id,fromBack){const w=wins[id];if(!w)return;w.onClose&&w.onClose();w.el.remove();delete wins[id];const t=topWin();t?focus(t.id):tasks();
+function close(id,fromBack){const w=wins[id];if(!w)return;if(!shSelf&&shGoTo)shClose();w.onClose&&w.onClose();w.el.remove();delete wins[id];const t=topWin();t?focus(t.id):tasks();
   if(w.hist&&!fromBack){skipPop++;history.back()}}
 let skipPop=0;
 addEventListener("popstate",()=>{if(skipPop){skipPop--;return}
@@ -1853,7 +1854,7 @@ function booted(){postDone();renderIcons();idleReset();SFX.boot();
   const plan=window.__plan;window.__plan=null;
   if(plan){
     try{localStorage.setItem("os-guided","1")}catch(_){}
-    plan.open.forEach((id,i)=>setTimeout(()=>{open(id);if(plan.run&&id==="terminal"&&wins.terminal&&wins.terminal.run)wins.terminal.run(plan.run)},still?0:200+i*280));
+    (small()?plan.open.slice(0,1):plan.open).forEach((id,i)=>setTimeout(()=>{open(id);if(plan.run&&id==="terminal"&&wins.terminal&&wins.terminal.run)wins.terminal.run(plan.run)},still?0:200+i*280));
     if(false)setTimeout(()=>startGuide(plan.steps),still?0:700+plan.open.length*280);
     shStart(LS.get("role",""),true);
     return;
@@ -1971,7 +1972,7 @@ const D={
   fd_how:()=>["Ship the smallest thing someone will pay for, then let real use decide what's next. Kept In Print launched in six weeks with a free preview, because seeing your own chat as a book sells it better than any copy I could write.",[],{do:OPEN("keptinprint"),at:W("keptinprint",".facts"),go:"fd_what"}],
   fd_what:()=>["Usually one of three: an MVP from zero to first payment, a hard piece inside your product like payments, AI agents or maps and 3D, or a design pass that makes it feel enterprise-grade. Tell me which and I'll say honestly if I'm the right fit.",[["contact","Let's talk","p"],MENU,EXPLORE],{at:ICO("contact")}],
   "hi:client":()=>["Every project here is shipped work, and each one leads with what it did, not how it's built. What's your problem closest to?",[["p:callcash","Payments","p"],["p:agents","AI and automation"],["p:givvy","WhatsApp"],["p:keptinprint","A product from scratch"],["p:roadquest","3D, maps or games"],EXPLORE],{at:".ico[data-id=roadquest]"}],
-  "hi:hr":()=>["About and Contact are open. The practical bits are in about, and LinkedIn is the quickest way to reach me.",[["avail","Are you available?","p"],["w_team","How do you work with a team?"],["work","How do you work?"],EXPLORE],{do:()=>{open("about");open("contact")},at:W("contact",null)}],
+  "hi:hr":()=>["About and Contact are open. The practical bits are in about, and LinkedIn is the quickest way to reach me.",[["avail","Are you available?","p"],["w_team","How do you work with a team?"],["work","How do you work?"],EXPLORE],{do:()=>{if(!small())open("about");open("contact")},at:W("contact",null)}],
   "hi:dev":()=>["neofetch is running. It's a real terminal: type down here, and try sudo.",[],{do:OPEN("terminal"),at:W("terminal",".ln"),go:"t_d2"}],
   t_d2:()=>["The whole room and this desktop are one HTML file. No framework, no 3D models.",[["site","How is it built?","p"],["hard","What's the hardest bug you've hit?"],EXPLORE],{at:ICO("stack")}],
   "hi:":()=>["I'm down here if you want to talk. Want me to show you around? It takes a minute and you won't have to click anything.",[["hi:hire","Show me around","p"],["next","Just the projects"],EXPLORE],{at:"#shb"}],
@@ -2029,7 +2030,7 @@ function shShow(id,auto){
   const n=D[id];if(!n)return;let [text,opts,x={}]=n();
   clearInterval(shTy);clearTimeout(shHide);clearTimeout(shNext);shStop();inkClear();shAuto=auto?1:0;shGoTo=x.go||null;
   // he does it himself (opens the window, runs the command), then points at it once it's drawn
-  if(x.do){shSelf=1;try{x.do()}catch(_){}shSelf=0}
+  if(x.do){shSelf=1;try{if(small())Object.keys(wins).forEach(k=>{if(!APPS[k]||!APPS[k].dlg){if(wins[k].hist)reuseHist=1;close(k,true)}});x.do()}catch(_){}shSelf=0}
   if(x.at)inkT=setTimeout(()=>{try{inkAt(typeof x.at==="string"?$(x.at):x.at())}catch(_){}},x.do?420:120);
   shEl.classList.add("on");shB.setAttribute("aria-expanded","true");shO.innerHTML="";shPlace();
   let fin=0;const done=()=>{if(fin++)return;shL.textContent=text;
