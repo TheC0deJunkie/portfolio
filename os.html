@@ -252,7 +252,7 @@ select.f98{padding:1px}
 #smenu{bottom:calc(40px + env(safe-area-inset-bottom))}
 .menu button,.menu a{min-height:40px;font-size:14px}
 .tb{height:36px;font-size:14px;padding:0 3px}.tb .ti .g{width:20px;height:20px}
-.wc button{width:44px;height:30px}.wc button.x{margin-left:4px}.wc svg{width:12px;height:12px}
+.wc button{width:44px;height:30px;touch-action:manipulation}.wc button.x{margin-left:4px}.wc svg{width:12px;height:12px}
 .mbar button{padding:8px 12px}
 }
 @media(max-width:700px){.wc .mx{display:none}.win.max .sbar{display:none}.win.max{padding:0}}
@@ -1421,7 +1421,9 @@ function open(id){
   const mi=el.querySelector(".mi"),mx=el.querySelector(".mx");
   mi&&(mi.onclick=e=>{e.stopPropagation();minimise(id)});
   mx&&(mx.onclick=e=>{e.stopPropagation();toggleMax(id)});
-  el.querySelector(".x").onclick=e=>{e.stopPropagation();close(id)};
+  const xb=el.querySelector(".x");xb.onclick=e=>{e.stopPropagation();close(id)};
+  // a finger lifting on the X closes it there and then, without waiting for the click the browser may drop
+  xb.addEventListener("pointerup",e=>{if(e.pointerType==="touch"||e.pointerType==="pen"){e.stopPropagation();close(id)}});
   el.addEventListener("pointerdown",()=>focus(id),true);
   const tb=el.querySelector(".tb");
   if(!A_.dlg)tb.addEventListener("dblclick",e=>{if(!e.target.closest(".wc"))toggleMax(id)});
@@ -1456,13 +1458,13 @@ function open(id){
   // a window Shaun swaps in on a phone takes over the closed one's history entry, so Back still matches what you see
   if(small()){w.hist=true;try{if(reuseHist){reuseHist=0;history.replaceState({sosw:id},"",location.href)}else history.pushState({sosw:id},"",location.href)}catch(_){}}
   focus(id);
-  const f=el.querySelector("[autofocus]");f&&f.focus({preventScroll:true});
+  const f=el.querySelector("[autofocus]");if(f&&!(touch&&f.matches("input,textarea")))f.focus({preventScroll:true});
   shOpened(id);
 }
 function focus(id){
   const w=wins[id];if(!w)return;w.el.style.zIndex=++zTop;
   Object.values(wins).forEach(o=>o.el.classList.toggle("blur",o!==w));
-  w.focusIn&&w.focusIn();
+  if(!touch)w.focusIn&&w.focusIn();
   tasks();
 }
 // the caption zooms between the window and its taskbar button, as it did
