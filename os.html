@@ -589,7 +589,7 @@ select.f98{padding:1px}
 #sh .sho button.q{background:none;box-shadow:none;text-decoration:underline;color:#000080;min-height:20px;padding:0 2px}
 #shb.zz{opacity:.5}
 #ink{position:absolute;inset:0;width:100%;height:100%;z-index:9650;pointer-events:none;overflow:visible}
-#ink path{fill:none;stroke:#ff3d2e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.92;filter:drop-shadow(0 0 1px rgba(0,0,0,.5))}
+#ink path{pointer-events:none;fill:none;stroke:#ff3d2e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.92;filter:drop-shadow(0 0 1px rgba(0,0,0,.5))}
 @media(max-width:700px),(pointer:coarse){#sh{font-size:14px;width:auto;left:6px}#sh .sho button{min-height:36px}}
 </style>
 </head>
@@ -2004,10 +2004,13 @@ shVB.onclick=e=>{e.stopPropagation();const on=!shVoOn();try{localStorage.setItem
 function shStop(){if(shA){shA.onended=null;shA.pause();shA=null}}
 /* the marker: like a pen on a glass board over the screen. He circles what he's talking about and
    draws an arrow to it from the balloon, so nobody has to hunt for where to look or press. */
-const ink=document.createElementNS("http://www.w3.org/2000/svg","svg");ink.id="ink";ink.setAttribute("aria-hidden","true");$("#os").appendChild(ink);
+// The marker layer covers the whole screen, so it must never take a tap. iOS Safari still hit-tested
+// it (every window under it stopped responding), so it's only in the page while a mark is drawn,
+// and says pointer-events none three ways.
+const ink=document.createElementNS("http://www.w3.org/2000/svg","svg");ink.id="ink";ink.setAttribute("aria-hidden","true");ink.setAttribute("pointer-events","none");ink.style.pointerEvents="none";
 let inkT=0,shNext=0,shGoTo=null;
-function inkClear(){clearTimeout(inkT);ink.innerHTML=""}
-function inkStroke(d,delay,w){const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);if(w)p.setAttribute("stroke-width",w);ink.appendChild(p);
+function inkClear(){clearTimeout(inkT);ink.innerHTML="";ink.remove()}
+function inkStroke(d,delay,w){if(!ink.isConnected)$("#os").appendChild(ink);const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);if(w)p.setAttribute("stroke-width",w);ink.appendChild(p);
   if(!still){const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition=`stroke-dashoffset ${Math.min(.7,.25+L/1600)}s ease-out ${delay}s`;p.style.strokeDashoffset=0}}
 function inkAt(el){
   inkClear();if(!el||!el.isConnected)return;if(el.closest(".wb"))el.scrollIntoView({block:"nearest"});const r=el.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;
