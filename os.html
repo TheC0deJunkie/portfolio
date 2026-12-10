@@ -1196,7 +1196,7 @@ function welcome(b,w){
   b.innerHTML=`<div class="wel"><div class="wl-side"><small>Welcome to</small><span>Shaun<b>OS</b></span></div>
   <div class="wl-main"><p class="wl-h">What you can do here</p>
   <div class="wl-list">${rows.map(([id,i,t,d])=>`<button data-o="${id}">${i}<span><b>${t}</b><small>${d}</small></span></button>`).join("")}</div>
-  <fieldset class="wl-egg${found?" found":""}"><legend>${G.egg} Easter egg</legend><p>${found?"You found it. Most people never go looking. Tell me on LinkedIn that you found the egg.":"There's an easter egg hidden on this desktop, and no menu leads to it. Here's a hint: I throw things away, but not everything I throw away is rubbish."}</p></fieldset>
+  <fieldset class="wl-egg${found?" found":""}"><legend>${G.egg} Easter egg</legend><p>${found?"You found it. Most people never go looking. Tell me on WhatsApp that you found the egg.":"There's an easter egg hidden on this desktop, and no menu leads to it. Here's a hint: I throw things away, but not everything I throw away is rubbish."}</p></fieldset>
   <div class="wl-foot"><label><input type="checkbox" class="wl-show"${LS.get("welcome",false)?" checked":""}> Show this every time ShaunOS starts</label><span><button class="b98" data-k="tour">Take the tour</button><button class="b98 def" data-k="ok" autofocus>Close</button></span></div></div></div>`;
   b.querySelector(".wl-show").onchange=e=>LS.set("welcome",e.target.checked);
   b.addEventListener("click",e=>{const o=e.target.closest("[data-o]");if(o){close("welcome");o.dataset.o==="web"?openWeb({home:1}):open(o.dataset.o);return}
@@ -1217,7 +1217,7 @@ function egg(){
       if(t-t0<4200)requestAnimationFrame(f);else c.remove()})(t0);
   }
   if(wins.welcome){const ww=wins.welcome;welcome(ww.el.querySelector(".wb"),ww)}
-  setTimeout(()=>msgBox("You found it",`<b>Easter egg found.</b><br><br>Most people never go looking. You did, which tells me you poke around until things make sense. I like working with people like that.<br><br>Send me "I found the egg" on LinkedIn.`,"egg",[["Message Shaun",()=>window.open("https://www.linkedin.com/in/khulekani-shaun-mpanza1","_blank","noopener")],["Close"]]),still?0:600);
+  setTimeout(()=>msgBox("You found it",`<b>Easter egg found.</b><br><br>Most people never go looking. You did, which tells me you poke around until things make sense. I like working with people like that.<br><br>Send me "I found the egg" on WhatsApp.`,"egg",[["Message Shaun",()=>window.open("https://wa.me/27680815781?text=I%20found%20the%20egg","_blank","noopener")],["Close"]]),still?0:600);
   shPush("egg",true);
 }
 function explorer(b){
@@ -1240,13 +1240,13 @@ function photos(b){
 function stack(b){b.innerHTML=`<div class="st">${STACK.map(([h,c,d,l])=>`<div><h4>${h} <code>${c}</code></h4><p>${d}</p><div class="chips">${l.split(",").map(chip).join("")}</div></div>`).join("")}</div>`}
 function contact(b){
   b.innerHTML=`<div class="ct"><span class="av">SM</span><h2>Shaun Madondo</h2><p>Open to senior engineering, product design and founding-team roles: full-stack, payments and AI agents.</p>
-  <div class="row"><a class="btn" href="https://www.linkedin.com/in/khulekani-shaun-mpanza1" target="_blank" rel="noopener">Message me on LinkedIn</a><a class="btn sec2" href="https://github.com/TheC0deJunkie" target="_blank" rel="noopener">GitHub</a></div>
-  <dl><dt>Based in</dt><dd>Durban, KwaZulu-Natal, South Africa</dd><dt>Time zone</dt><dd>SAST, UTC+2</dd><dt>Building since</dt><dd>2017</dd></dl></div>`;
+  <div class="row"><a class="btn" href="https://wa.me/27680815781?text=Hi%20Shaun%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">WhatsApp me</a><a class="btn sec2" href="https://www.linkedin.com/in/khulekani-shaun-mpanza1" target="_blank" rel="noopener">LinkedIn</a><a class="btn sec2" href="https://github.com/TheC0deJunkie" target="_blank" rel="noopener">GitHub</a></div>
+  <dl><dt>WhatsApp</dt><dd>068 081 5781</dd><dt>Based in</dt><dd>Durban, KwaZulu-Natal, South Africa</dd><dt>Time zone</dt><dd>SAST, UTC+2</dd><dt>Building since</dt><dd>2017</dd></dl></div>`;
 }
 
 /* ---- terminal ---- */
 const FILES={"about.txt":ABOUT,
-"contact.vcf":`BEGIN:VCARD\nVERSION:4.0\nFN:Shaun Madondo\nTITLE:Developer and product designer\nADR:;;;Durban;KwaZulu-Natal;;South Africa\nURL:https://github.com/TheC0deJunkie\nURL:https://www.linkedin.com/in/khulekani-shaun-mpanza1\nEND:VCARD`,
+"contact.vcf":`BEGIN:VCARD\nVERSION:4.0\nFN:Shaun Madondo\nTITLE:Developer and product designer\nADR:;;;Durban;KwaZulu-Natal;;South Africa\nTEL;TYPE=cell:+27680815781\nURL:https://github.com/TheC0deJunkie\nURL:https://www.linkedin.com/in/khulekani-shaun-mpanza1\nEND:VCARD`,
 "stack.json":JSON.stringify(Object.fromEntries(STACK.map(([h,,,l])=>[h,l.split(",").map(s=>NM[s]||s)])),null,2)};
 const CMDS=["help","about","ls","dir","cd","cls","ver","play","cat","open","projects","photos","stack","contact","neofetch","whoami","date","uptime","history","clear","echo","pwd","classic","exit"];
 const TARGETS=[...P.map(p=>p.id),"web","code","projects","photos","stack","contact","about","terminal"];
@@ -1333,7 +1333,7 @@ function terminal(b,win){
     projects:()=>say(P.map(p=>`<b>${(p.full||p.name).padEnd(30)}</b><span class="d">${p.tag.padEnd(24)}</span>${p.url?`<a href="${p.url}" target="_blank" rel="noopener">${p.host}</a>`:`<span class="d">invite-only</span>`}`).join("\n")+`\n<span class="d">open any of them:</span> <span class="y">open roadquest</span>`),
     photos:()=>{say(`<span class="d">opening photos...</span>`);open("photos")},
     stack:()=>say(STACK.map(([h,,,l])=>`<span class="y">${h.padEnd(22)}</span>${l.split(",").map(s=>NM[s]||s).join(", ")}`).join("\n")),
-    contact:()=>say(`LinkedIn  <a href="https://www.linkedin.com/in/khulekani-shaun-mpanza1" target="_blank" rel="noopener">linkedin.com/in/khulekani-shaun-mpanza1</a>\nGitHub    <a href="https://github.com/TheC0deJunkie" target="_blank" rel="noopener">github.com/TheC0deJunkie</a>\nBased in  Durban, KwaZulu-Natal, South Africa`),
+    contact:()=>say(`WhatsApp  <a href="https://wa.me/27680815781" target="_blank" rel="noopener">068 081 5781</a> (quickest)\nLinkedIn  <a href="https://www.linkedin.com/in/khulekani-shaun-mpanza1" target="_blank" rel="noopener">linkedin.com/in/khulekani-shaun-mpanza1</a>\nGitHub    <a href="https://github.com/TheC0deJunkie" target="_blank" rel="noopener">github.com/TheC0deJunkie</a>\nBased in  Durban, KwaZulu-Natal, South Africa`),
     neofetch:()=>say(`<span class="p">  ____    </span><b>shaun</b>@<b>durban</b>
 <span class="p">/ ___|    </span><span class="d">-------------</span>
 <span class="p">\\___ \\    </span><span class="y">Role</span>      developer and product designer
@@ -1905,7 +1905,7 @@ const D={
     return["What would you like to know?",[...(pid?[["p:"+pid,"Tell me about "+pName(pid),"p"]]:[]),["next","What should I look at?"],["work","How do you work?"],["avail","Are you available?"],["hard","Tell me about something that went wrong"],["site","How was this site built?"],EXPLORE]]},
   next:()=>{const u=unseen();if(!u.length)return["You've seen all five. If one of them is close to what you need, Contact is the next step.",[["contact","Open Contact","p"],["work","How would we work together?"],MENU],{at:ICO("contact")}];
     const id=u[0];return[(u.length<5?`Here's ${pName(id)}. `:`Start with ${pName(id)}. `)+TEASE[id],[["p:"+id,"Tell me more","p"],["next","Next project"],MENU],{do:OPEN(id),at:W(id,".facts")}]},
-  contact:()=>["This is how to reach me. LinkedIn is the quickest.",[["av_money","What do you charge?","p"],MENU],{do:OPEN("contact"),at:W("contact",null)}],
+  contact:()=>["This is how to reach me. WhatsApp is the quickest. I check LinkedIn rarely.",[["av_money","What do you charge?","p"],MENU],{do:OPEN("contact"),at:W("contact",null)}],
   // Road Quest
   "p:roadquest":()=>["Road Quest teaches the K53 learner's licence, then lets you drive a 3D copy of Pietermaritzburg's real roads in a phone browser, no install. It's live and taking payments.",[["rq_world","Why real roads?","p"],["rq_hard","What was the hardest part?"],["rq_money","How does it make money?"],["open:roadquest","Open it"],MENU],{do:OPEN("roadquest"),at:W("roadquest",".facts"),go:"rq_world"}],
   rq_first:()=>["It covers the most ground: a 3D world built from open data, 760 lessons, payments and a WhatsApp bot, built solo and live. If you only look at one thing, look at that.",[["rq_world","How do you build a world from open data?","p"],["rq_hard","What was hardest?"],MENU]],
@@ -1944,7 +1944,7 @@ const D={
   w_ai:()=>["Yes, openly. AI writes a lot of first drafts. It doesn't decide what ships: I review it, test it and own it. It's the same rule I give my own agents, the model reads and code decides.",[["ag_rel","Tell me about that rule","p"],["w_stack","What's your stack?"],MENU]],
   w_stack:()=>["Next.js, React and TypeScript most days, Python and FastAPI for the agents, Postgres under nearly everything. It's all in here, by layer.",[MENU],{do:OPEN("stack"),at:W("stack",null)}],
   avail:()=>["I'm in Durban, open to senior engineering, product design and founding-team roles, and to freelance work.",[["av_where","Remote or on-site?","p"],["av_money","What do you charge?"],["open:contact","How do I reach you?"],MENU]],
-  av_where:()=>["How and where we'd work is worth a proper conversation, not a guess in a chat bubble. LinkedIn is the fastest way to start it.",[["open:contact","Open Contact","p"],MENU]],
+  av_where:()=>["How and where we'd work is worth a proper conversation, not a guess in a chat bubble. WhatsApp is the fastest way to start it.",[["open:contact","Open Contact","p"],MENU]],
   av_money:()=>["It depends on the scope, so I won't throw a number into a chat bubble. Send me the problem and a rough deadline and I'll come back with a scope and a price.",[["open:contact","Open Contact","p"],MENU]],
   // things that went wrong, and this site
   hard:()=>["Pick one. Things going wrong is where the real answers are.",[["gv_ban","A ban from Meta","p"],["cc_bug","A payments API that didn't match its docs"],["rq_terrain","Turning map lines into drivable roads"],["site_s0","Bugs in this very site"],MENU]],
@@ -1963,7 +1963,7 @@ const D={
   pad_how:()=>["Your three files are stitched into one page and run in a sandboxed frame, so nothing you write can touch this desktop. Console output comes back through postMessage, and errors are mapped to the right line in script.js.",[["site_s1","What else broke while you built this?","p"],MENU]],
   "f:terminal":()=>["Type down here. Help lists the commands, and some aren't listed.",[["f_t","Which ones?","p"],LATER],{at:W("terminal",".ln")}],
   f_t:()=>["Where's the fun in me telling you? Start with neofetch, and try sudo.",[["close","Fine","p"],MENU]],
-  "f:contact":()=>["LinkedIn reaches me fastest. Not sure what to write? The problem and a rough deadline is plenty.",[["av_money","What do you charge?","p"],["close","Got it"]],{at:W("contact",null)}],
+  "f:contact":()=>["WhatsApp reaches me fastest. Not sure what to write? The problem and a rough deadline is plenty.",[["av_money","What do you charge?","p"],["close","Got it"]],{at:W("contact",null)}],
   "f:binw":()=>["Nothing important in there. Probably.",[["close","Okay","p"]]],
   cl_pick:()=>["What's your problem closest to?",[["p:callcash","Payments","p"],["p:agents","AI and automation"],["p:givvy","WhatsApp"],["p:keptinprint","A product from scratch"],["p:roadquest","3D, maps or games"]]],
   three:()=>{const u=unseen();return["That's three of five. "+(u.length===2?`Still to see: ${pName(u[0])} and ${pName(u[1])}.`:""),[...u.slice(0,2).map((id,i)=>["open:"+id,"Open "+pName(id),i?"":"p"]),LATER]]},
@@ -1980,7 +1980,7 @@ const D={
   fd_how:()=>["Ship the smallest thing someone will pay for, then let real use decide what's next. Kept In Print launched in six weeks with a free preview, because seeing your own chat as a book sells it better than any copy I could write.",[],{do:OPEN("keptinprint"),at:W("keptinprint",".facts"),go:"fd_what"}],
   fd_what:()=>["Usually one of three: an MVP from zero to first payment, a hard piece inside your product like payments, AI agents or maps and 3D, or a design pass that makes it feel enterprise-grade. Tell me which and I'll say honestly if I'm the right fit.",[["contact","Let's talk","p"],MENU,EXPLORE],{at:ICO("contact")}],
   "hi:client":()=>["Every project here is shipped work, and each one leads with what it did, not how it's built. What's your problem closest to?",[["p:callcash","Payments","p"],["p:agents","AI and automation"],["p:givvy","WhatsApp"],["p:keptinprint","A product from scratch"],["p:roadquest","3D, maps or games"],EXPLORE],{at:".ico[data-id=roadquest]"}],
-  "hi:hr":()=>["About and Contact are open. The practical bits are in about, and LinkedIn is the quickest way to reach me.",[["avail","Are you available?","p"],["w_team","How do you work with a team?"],["work","How do you work?"],EXPLORE],{do:()=>{if(!small())open("about");open("contact")},at:W("contact",null)}],
+  "hi:hr":()=>["About and Contact are open. The practical bits are in about, and WhatsApp is the quickest way to reach me.",[["avail","Are you available?","p"],["w_team","How do you work with a team?"],["work","How do you work?"],EXPLORE],{do:()=>{if(!small())open("about");open("contact")},at:W("contact",null)}],
   "hi:dev":()=>["neofetch is running. It's a real terminal: type down here, and try sudo.",[],{do:OPEN("terminal"),at:W("terminal",".ln"),go:"t_d2"}],
   t_d2:()=>["The whole room and this desktop are one HTML file. No framework, no 3D models.",[["site","How is it built?","p"],["hard","What's the hardest bug you've hit?"],EXPLORE],{at:ICO("stack")}],
   "hi:":()=>["I'm down here if you want to talk. Want me to show you around? It takes a minute and you won't have to click anything.",[["hi:hire","Show me around","p"],["next","Just the projects"],EXPLORE],{at:"#shb"}],
@@ -1991,7 +1991,7 @@ const D={
 STORIES.forEach((s,i)=>{
   D["site_s"+i]=()=>[s,[...(i<STORIES.length-1?[["site_s"+(i+1),"Another one","p"]]:[]),MENU]];
   D["x"+i]=()=>[s,i<STORIES.length-1?[["x"+(i+1),"Next story","p"],["close","Enough for now","q"]]:[["xend","That's all?","p"]]]});
-D.xend=()=>["That's the lot. If you liked those, you'd probably like working with me. Send me \"I found the egg\" on LinkedIn and tell me which story you liked.",[["url:https://www.linkedin.com/in/khulekani-shaun-mpanza1","Message me on LinkedIn","p"],["close","Close"]]];
+D.xend=()=>["That's the lot. If you liked those, you'd probably like working with me. Send me \"I found the egg\" on WhatsApp and tell me which story you liked.",[["url:https://wa.me/27680815781?text=I%20found%20the%20egg","WhatsApp Shaun","p"],["close","Close"]]];
 
 function shPlace(){
   shEl.style.bottom=$("#tbar").offsetHeight+10+"px";
@@ -2785,13 +2785,13 @@ const PLANS={
   hire:{open:["roadquest"],steps:[
     {el:'.ico[data-id="agents"]',h:"Then the agent platform",p:"Back-office AI agents for a construction company. It's invite-only, so the screenshots and numbers are in its window."},
     {el:'.ico[data-id="keptinprint"]',h:"Two more that take money",p:"Kept In Print turns WhatsApp chats into printed books. callCash is the payments package behind Road Quest."},
-    {el:'.ico[data-id="contact"]',h:"When you're ready",p:"LinkedIn and GitHub are in Contact."}]},
+    {el:'.ico[data-id="contact"]',h:"When you're ready",p:"WhatsApp is the quickest. GitHub and LinkedIn are there too."}]},
   contact:{open:["contact"]},
   hr:{open:["about","contact"],steps:[{el:'.ico[data-id="projects"]',h:"The work, when you want it",p:"Every project, with its real numbers, is in Projects."}]},
   dev:{open:["terminal"],run:"neofetch",steps:[{el:'.ico[data-id="stack"]',h:"The stack, by layer",p:"Everything in there has run in production. And try sudo in the terminal."}]},
   founder:{open:["roadquest"],steps:[
     {el:'.ico[data-id="keptinprint"]',h:"Shipped and selling",p:"Kept In Print went from idea to paying customers in six weeks. callCash is the payments package behind Road Quest."},
-    {el:'.ico[data-id="contact"]',h:"Tell me what you're building",p:"LinkedIn is the quickest way to reach me."}]},
+    {el:'.ico[data-id="contact"]',h:"Tell me what you're building",p:"WhatsApp is the quickest way to reach me."}]},
   client:{open:["projects"],steps:[
     {el:'.ico[data-id="keptinprint"]',h:"Real products, real customers",p:"Each one has its numbers and screenshots inside. Kept In Print and Road Quest both take payments."},
     {el:'.ico[data-id="contact"]',h:"When you're ready",p:"Send me the problem and a rough deadline."}]}
