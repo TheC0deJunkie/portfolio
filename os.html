@@ -252,7 +252,8 @@ select.f98{padding:1px}
 #smenu{bottom:calc(40px + env(safe-area-inset-bottom))}
 .menu button,.menu a{min-height:40px;font-size:14px}
 .tb{height:36px;font-size:14px;padding:0 3px}.tb .ti .g{width:20px;height:20px}
-.wc button{width:44px;height:30px;touch-action:manipulation}.wc button.x{margin-left:4px}.wc svg{width:12px;height:12px}
+.wc button{width:44px;height:30px}
+#os button,#os label,#os input,#os a{touch-action:manipulation}.wc button.x{margin-left:4px}.wc svg{width:12px;height:12px}
 .mbar button{padding:8px 12px}
 }
 @media(max-width:700px){.wc .mx{display:none}.win.max .sbar{display:none}.win.max{padding:0}}
@@ -1424,7 +1425,9 @@ function open(id){
   const xb=el.querySelector(".x");xb.onclick=e=>{e.stopPropagation();close(id)};
   // a finger lifting on the X closes it there and then, without waiting for the click the browser may drop
   xb.addEventListener("pointerup",e=>{if(e.pointerType==="touch"||e.pointerType==="pen"){e.stopPropagation();close(id)}});
-  el.addEventListener("pointerdown",()=>focus(id),true);
+  // iOS Safari drops the click if the page changes as the finger lands, so a touch on the window
+  // that's already in front changes nothing
+  el.addEventListener("pointerdown",()=>{if(topWin()!==w||el.classList.contains("blur"))focus(id)},true);
   const tb=el.querySelector(".tb");
   if(!A_.dlg)tb.addEventListener("dblclick",e=>{if(!e.target.closest(".wc"))toggleMax(id)});
   tb.addEventListener("pointerdown",e=>{
@@ -1494,9 +1497,12 @@ function toggleMax(id){
   const mx=w.el.querySelector(".mx");if(mx){mx.innerHTML=w.max?GL.res:GL.max;mx.title=mx.ariaLabel=w.max?"Restore":"Maximize"}
 }
 function activeId(){const v=topWin();return v&&v.id}
+let tasksH="";
 function tasks(){
-  const act=activeId();
-  $("#tasks").innerHTML=Object.values(wins).map(w=>`<button class="task${w.id===act?" on":""}" data-id="${w.id}" title="${esc(APPS[w.id].t)}">${APPS[w.id].i}<span>${esc(APPS[w.id].t)}</span></button>`).join("");
+  const act=activeId(),T=$("#tasks");
+  const h=Object.values(wins).map(w=>`<button class="task${w.id===act?" on":""}" data-id="${w.id}" title="${esc(APPS[w.id].t)}">${APPS[w.id].i}<span>${esc(APPS[w.id].t)}</span></button>`).join("");
+  if(tasksH===h)return; // same buttons: leave the DOM alone (see the iOS note in open())
+  T.innerHTML=h;tasksH=h;
   $$("#tasks .task").forEach(b=>b.onclick=()=>{const id=b.dataset.id,w=wins[id];if(w.min)restore(id);else if(id===act)minimise(id);else focus(id)});
 }
 
@@ -1519,7 +1525,7 @@ function menubar(w,A_){
   mb.querySelectorAll("button").forEach(b=>b.onclick=e=>{e.stopPropagation();const on=b.classList.contains("on");closeMenus();if(on)return;
     b.classList.add("on");const r=b.getBoundingClientRect();showMenu(mdrop,M[b.dataset.i][1],r.left,r.bottom);mdrop.style.zIndex=zTop+1});
 }
-function closeMenus(){$$(".menu").forEach(m=>{m.classList.remove("on");m.style.zIndex=""});$("#start").classList.remove("on");$$(".mbar button.on,#sls button.open").forEach(b=>b.classList.remove("on","open"))}
+function closeMenus(){$$(".menu.on").forEach(m=>{m.classList.remove("on");m.style.zIndex=""});$$("#start.on").forEach(b=>b.classList.remove("on"));$$(".mbar button.on,#sls button.open").forEach(b=>b.classList.remove("on","open"))}
 
 /* ---- message boxes ---- */
 let msgN=0;
@@ -1766,7 +1772,7 @@ $$("#sls button").forEach(b=>{
 });
 $("#start").onclick=()=>{const m=$("#smenu"),on=!m.classList.contains("on");closeMenus();if(on){fillProg();m.classList.add("on");$("#start").classList.add("on");m.querySelector("button").focus()}};
 $("#os").addEventListener("pointerdown",e=>{
-  if(!e.target.closest(".ico")&&!e.ctrlKey&&!e.metaKey)$$(".ico").forEach(x=>x.classList.remove("sel"));
+  if(!e.target.closest(".ico")&&!e.ctrlKey&&!e.metaKey)$$(".ico.sel").forEach(x=>x.classList.remove("sel"));
   if(!e.target.closest(".menu,#start,.mbar"))closeMenus();
 });
 
@@ -2103,6 +2109,18 @@ shEl.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();shC
 shEl.addEventListener("pointerdown",()=>{shAuto=0;clearTimeout(shHide)});
 addEventListener("resize",()=>{if(shEl.classList.contains("on"))shPlace()});
 if(shQuiet)shB.classList.add("zz");
+
+/* ---- iOS Safari sometimes drops the click after a tap (it decides the tap was a hover). A finger
+   that lifts on a button, checkbox or label without moving gets its click within 450 ms: from the
+   browser if it sends one, otherwise from here. A click that does arrive cancels this one. */
+if(touch){let pd=null,pend=null,pt=0;
+  addEventListener("pointerdown",e=>{pd=e.pointerType==="mouse"?null:{x:e.clientX,y:e.clientY}},true);
+  addEventListener("pointerup",e=>{if(!pd||e.pointerType==="mouse"||inScene)return;
+    const c=e.target.closest&&e.target.closest("#os button,#os label,#os input[type=checkbox],#os input[type=radio]");
+    if(!c||c.disabled||Math.hypot(e.clientX-pd.x,e.clientY-pd.y)>10)return;
+    clearTimeout(pt);pend=c;pt=setTimeout(()=>{if(pend===c&&c.isConnected){pend=null;c.click()}},450)},true);
+  addEventListener("click",e=>{if(pend&&(e.target===pend||pend.contains(e.target)||e.target.contains(pend))){clearTimeout(pt);pend=null}},true);
+}
 
 /* ---- keys ---- */
 addEventListener("keydown",e=>{
