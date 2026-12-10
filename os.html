@@ -1333,7 +1333,7 @@ function terminal(b,win){
     projects:()=>say(P.map(p=>`<b>${(p.full||p.name).padEnd(30)}</b><span class="d">${p.tag.padEnd(24)}</span>${p.url?`<a href="${p.url}" target="_blank" rel="noopener">${p.host}</a>`:`<span class="d">invite-only</span>`}`).join("\n")+`\n<span class="d">open any of them:</span> <span class="y">open roadquest</span>`),
     photos:()=>{say(`<span class="d">opening photos...</span>`);open("photos")},
     stack:()=>say(STACK.map(([h,,,l])=>`<span class="y">${h.padEnd(22)}</span>${l.split(",").map(s=>NM[s]||s).join(", ")}`).join("\n")),
-    contact:()=>say(`WhatsApp  <a href="https://wa.me/27680815781" target="_blank" rel="noopener">068 081 5781</a> (quickest)\nLinkedIn  <a href="https://www.linkedin.com/in/khulekani-shaun-mpanza1" target="_blank" rel="noopener">linkedin.com/in/khulekani-shaun-mpanza1</a>\nGitHub    <a href="https://github.com/TheC0deJunkie" target="_blank" rel="noopener">github.com/TheC0deJunkie</a>\nBased in  Durban, KwaZulu-Natal, South Africa`),
+    contact:()=>say(`WhatsApp  <a href="https://wa.me/27680815781?text=Hi%20Shaun%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">068 081 5781</a> (quickest)\nLinkedIn  <a href="https://www.linkedin.com/in/khulekani-shaun-mpanza1" target="_blank" rel="noopener">linkedin.com/in/khulekani-shaun-mpanza1</a>\nGitHub    <a href="https://github.com/TheC0deJunkie" target="_blank" rel="noopener">github.com/TheC0deJunkie</a>\nBased in  Durban, KwaZulu-Natal, South Africa`),
     neofetch:()=>say(`<span class="p">  ____    </span><b>shaun</b>@<b>durban</b>
 <span class="p">/ ___|    </span><span class="d">-------------</span>
 <span class="p">\\___ \\    </span><span class="y">Role</span>      developer and product designer
